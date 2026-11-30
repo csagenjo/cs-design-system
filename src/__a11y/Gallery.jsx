@@ -39,7 +39,7 @@ import { FieldLabel } from '../components/FieldLabel';
 import { ValidationMessage } from '../components/ValidationMessage';
 import { Icon } from '../components/Icon';
 import { IconButton } from '../components/IconButton';
-import { Image } from '../components/Image';
+import { Image, ImageExpandedView } from '../components/Image';
 import { Video } from '../components/Video';
 import { Logo } from '../components/Logo';
 import { BottomNavigationItem } from '../components/BottomNavigationItem';
@@ -728,6 +728,18 @@ export default function Gallery({ mode, theme = 'retail' }) {
           <div style={{ width: '37rem' }}>
             <Image size="16:9" fit="contain" src={heroShapeImg} alt="Portrait used as a sample figure"
               caption={<><strong>Figure title</strong><br />A description of what the figure shows, in regular weight.</>} />
+          </div>
+        </Row>
+        <Row>
+          {/* expandable — cerrado (Enlarge) y abierto (vista ampliada estática, sin capa modal) */}
+          <div style={{ width: '37rem' }}>
+            <Image size="16:9" fit="contain" expandable src={heroShapeImg} alt="Portrait used as a sample figure"
+              caption={{ title: 'Checkout in three steps', description: 'Cart, delivery and payment on one screen, with the order summary always visible.' }} />
+          </div>
+          <div style={{ width: '37rem', height: '28rem' }}>
+            <ImageExpandedView modal={false} size="16:9" src={heroShapeImg} alt="Portrait used as a sample figure"
+              title="Checkout in three steps (expanded)"
+              description="Cart, delivery and payment on one screen, with the order summary always visible." onClose={noop} />
           </div>
         </Row>
       </Section>

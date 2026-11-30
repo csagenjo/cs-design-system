@@ -3356,11 +3356,11 @@ An empty surface that groups related content: background, radius and shadow. Wha
 ## Image
 
 **Group:** Data
-**Figma:** 🟢 Image page → `Image` set (Variant Rounded Corners / Circle (only 1:1) × Size 1:1 / 3:2 / 4:3 / 16:9 × Fit Cover / Contain; Show Caption, Caption) · frame *Image — How to use & Accessibility* (11/11, Fit 17/11)
+**Figma:** 🟢 Image page → `Image` set (Variant Rounded Corners / Circle (only 1:1) × Size 1:1 / 3:2 / 4:3 / 16:9 × Fit Cover / Contain; Show Caption, Caption, Expandable) · frames *Image — Expanded view · Desktop / Mobile* (30/11) · frame *Image — How to use & Accessibility* (11/11, Fit 17/11, Expandable 30/11)
 **Code:** `src/components/Image.jsx` (atom)
 **Tokens:** `--ds-image-*` (`image/all/*`)
 
-A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an optional caption (plain text, or a bold title and a description).
+A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an optional caption (plain text, or a bold title and a description). Expandable figures open full screen.
 
 ## How to use
 
@@ -3369,6 +3369,7 @@ A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an opt
 **When to use**
 - A photo or illustration that supports the content: a featured item in a menu, an empty state, an avatar
 - A screenshot, diagram or illustration that must be seen whole → Fit Contain
+- A figure with details people need to read (a screenshot, a diagram) → Expandable, so it opens full screen
 - A logo → Logo (24/11) · an image in a shape → ShapeMedia
 - Icons → Icon · flags → CountryFlag
 
@@ -3378,27 +3379,32 @@ A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an opt
 - Fit → Cover (default, photos) · Contain (screenshots, diagrams)
 - Resize the instance and the frame keeps its ratio (18/11)
 - Show Caption + Caption
+- Expandable → shows an Enlarge button (Icon Button, Primary, Small, icon maximize-2) 8 from the bottom-right corner; not for Circle
 
 **Behaviour**
 - Cover: the image fills the frame and what overflows is cropped
 - Contain: the whole image shows and the grey frame stays around it
 - Grey bg/subtle while it loads or without an image
+- Expandable: the button or a click on the image opens it full screen over a Scrim, with a header (figure title + Close) and the caption below. Esc, Close or a click on the Scrim closes it. On phones it takes the whole screen and allows pinch zoom. Examples in the Image documentation frame (Expandable)
 
 **Sizing**
 - Radius 4 (borderRadius/sm) · Circle 50 % · frame → caption 8 · caption body sm, fg/body/subtle
+- Expanded view: desktop panel 48 from the window, radius 12, body padding 0 / 32 / 32; below 1024 full screen, radius 0, body padding 0 / 16 / 16. Header = Dialog header Default Standard (no Back)
 
 ### Developers · React
 
 **Import**
-- `import { Image } from './components/Image'`
+- `import { Image } from './components/Image'` (`ImageExpandedView`: the expanded view alone, `modal={false}` only for documentation)
 
 **Props**
-- size '1:1'|'3:2'|'4:3'|'16:9', variant 'roundedCorners'|'circle', fit 'cover'|'contain' ('cover' by default), src, alt ('' by default = decorative), caption (text or nodes: `<><strong>Title</strong><br />Description</>` for the Figma figure caption, bold title + regular description, one `<figcaption>`), showCaption, className, style
+- size '1:1'|'3:2'|'4:3'|'16:9', variant 'roundedCorners'|'circle', fit 'cover'|'contain' ('cover' by default), src, alt ('' by default = decorative), caption (text, nodes, or `{ title, description }` for the Figma figure caption: bold title + regular description, one `<figcaption>`), showCaption, className, style
+- expandable (false) · expandLabel ("Enlarge figure") · closeLabel ("Close") · title (header of the expanded view; defaults to the caption title). Not with variant="circle"
 
 **Example**
 - `<Image size="16:9" src={photo} alt="Team at the Madrid office" caption="Our Madrid office" />`
 - `<Image size="1:1" variant="circle" src={avatar} alt="Laura Pérez" showCaption={false} />`
 - `<Image size="16:9" fit="contain" src={flow} alt="Checkout flow in four screens" caption={<><strong>Checkout flow</strong><br />Four screens from cart to confirmation.</>} />`
+- `<Image size="16:9" fit="contain" expandable src={figure} alt="…" caption={{ title: "Pipeline pass A", description: "…" }} />`
 
 ### AI agents · Claude Code
 
@@ -3412,6 +3418,7 @@ A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an opt
 - Always decide alt; alt="" only when the image adds nothing to the text around it
 - circle only with 1:1
 - fit="contain" for screenshots and diagrams; fit="cover" for photos
+- expandable for figures with readable detail (screens, diagrams, tables); never for photos that only illustrate
 
 ## Images
 
@@ -3468,6 +3475,7 @@ Figma: 🟢 Image page → frame *Creating images* (`33139:283`), linked from *M
 
 **Built in**
 - With a caption it's a figure: the caption is linked to the image
+- Expandable: the Enlarge button is visible, not only a click on the image, so keyboard and touch users find it; the expanded view repeats the same alt
 
 **Your job**
 - Write the alt for every meaningful image in the spec; mark decorative ones
@@ -3480,6 +3488,7 @@ Figma: 🟢 Image page → frame *Creating images* (`33139:283`), linked from *M
 
 **Keyboard**
 - Not focusable (if it's inside a link, the link carries the name)
+- expandable: Enlarge is a real `<button>` (`aria-haspopup="dialog"`, `aria-expanded`); a click on the image also opens it (mouse only). The expanded view is a modal dialog (`role="dialog"`, `aria-modal`, `aria-labelledby` = title) via `_useModal`: focus moves to Close, Tab stays inside, the page is inert and doesn't scroll, Esc / Close / Scrim close, focus returns to Enlarge. No animation with `prefers-reduced-motion: reduce`; pinch zoom not blocked
 
 **Known gaps**
 - None
@@ -3488,6 +3497,7 @@ Figma: 🟢 Image page → frame *Creating images* (`33139:283`), linked from *M
 
 **Check before shipping**
 - Every non-decorative image has a meaningful alt (not the file name, not "image of")
+- Expandable: Enlarge and Close reachable with the keyboard, visible focus ring; Esc closes; focus returns to Enlarge
 
 **Don't**
 - Don't use the caption as a replacement for alt

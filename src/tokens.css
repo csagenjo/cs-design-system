@@ -2188,6 +2188,16 @@
   --ds-image-gap-generic:                       var(--ds-spacing-md);      /* 8 — image/all/gap/generic (11/11; antes 9 suelto en Figma y código) */
   --ds-image-border-radius-frame-rounded-corners:       var(--ds-border-radius-sm);/* 4 — image/all/borderRadius/frame/roundedCorners (11/11; antes reusaba el de Card) */
   --ds-image-bg-frame-generic:          var(--ds-bg-subtle);       /* image/all/bg/frame/generic — gris mientras carga o sin src (11/11; antes bg-subtle directo en JSX) */
+  /* Expandable (30/11): botón Enlarge y vista ampliada. Solo código: en Figma el
+     Enlarge va en posición absoluta (constraints MAX/MAX) y la vista ampliada son
+     frames de documentación sin variables enlazables. */
+  --ds-image-inset-enlarge-generic:          var(--ds-spacing-md);         /* 8 — Enlarge a 8 de la esquina inferior derecha (igual que Pause de Video) */
+  --ds-image-bg-expanded-generic:            var(--ds-bg-container);       /* panel de la vista ampliada (mismo var() que dialog/all/bg/default) */
+  --ds-image-border-radius-expanded-generic: var(--ds-border-radius-xl);   /* 12 — panel en escritorio; 0 por debajo de 1024 */
+  --ds-image-inset-expanded-generic:         calc(2 * var(--ds-spacing-2xl)); /* 48 — margen del panel a la ventana en escritorio */
+  --ds-image-padding-expanded-desktop:       var(--ds-spacing-3xl);        /* 32 — padding lateral e inferior del cuerpo (≥ 1024) */
+  --ds-image-padding-expanded-mobile:        var(--ds-spacing-xl);         /* 16 — padding lateral e inferior del cuerpo (< 1024) */
+  --ds-image-z-index-expanded:               40;                           /* capa, no es un valor de diseño (igual que BottomSheet) */
 
   /* ══ COMPONENT TOKENS — Video (video/all/*) · 24/11 ══
      Mismos var() que sus equivalentes de Image. Sustituye a videoplayer/all/gap/generic (6), dado de baja. */
