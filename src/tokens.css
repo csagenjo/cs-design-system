@@ -2293,6 +2293,7 @@
   --ds-hero-cover-height-min-desktop: 584px; /* alto del Cover en Figma (Desktop), sin variable — múltiplo de 8 */
   --ds-hero-cover-height-min-stacked: 600px; /* alto del Cover en Figma (Stacked), sin variable */
   --ds-hero-cover-height-fade-stacked: 160px; /* Gradient en Stacked: alto del degradado encima del bloque de texto, sin variable */
+  --ds-hero-height-media-stacked: 304px; /* Stacked (Shape): alto máximo de la foto en forma. Figma Hero Stacked: Media 301,28 → 304 en rejilla de 8, sin variable. Por encima (Tablet) la forma no crece: queda centrada y sin deformarse (30/11, Carol) */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Shape Media (shapeMedia/*) — 18/11/2026
@@ -2314,6 +2315,7 @@
   --ds-content-block-width-max-generic:   var(--ds-layout-max-width); /* contentBlock/all/width/max/generic → layout/maxWidth */
   --ds-content-block-gap-generic:         var(--ds-layout-gutter); /* contentBlock/all/gap/generic — texto ↔ imagen */
   --ds-content-block-gap-text-generic:    var(--ds-spacing-xl);    /* 16 — contentBlock/all/gap/text/generic */
+  --ds-content-block-height-media-stacked: 304px; /* Stacked: alto máximo de la foto en forma, como Hero (Figma: Media 301,28 → 304), sin variable */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Media Card (mediaCard/all/*) — 18/11/2026

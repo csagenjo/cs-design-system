@@ -5422,7 +5422,7 @@ The opening block of a page: eyebrow, the page title (h1) and an introduction, w
 - Or a Logo instead of buttons: the client of a case study (24/11). Wordmark 40 or Symbol 56 high, width from the file; no buttons next to it
 
 **Sizing**
-- Title Headline display (40/48 · 48/56 · 64/72) · introduction Paragraph 24/32 · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · actions gap spacing/md · Cover min height 584 (Desktop) / 600 (Stacked)
+- Title Headline display (40/48 · 48/56 · 64/72) · introduction Paragraph 24/32 · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · actions gap spacing/md · Cover min height 584 (Desktop) / 600 (Stacked) · Shape in Stacked: the shape scales with the width up to 304 high (Figma: Media 301.28), then stays centred at its own proportion (Tablet)
 
 ### Developers · React
 
@@ -5685,7 +5685,7 @@ A page section with a title (h2), its text and a photo in a shape: a feature or 
 - Shape Media (exposed) → Shape, Backdrop (Default grey by default · Secondary · Primary · Tertiary), Show backdrop, Pop out (Pill only)
 
 **Sizing**
-- Title Headline 2xl (32/40 · 40/48 · 48/64) · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl
+- Title Headline 2xl (32/40 · 40/48 · 48/64) · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · Stacked: the shape scales with the width up to 304 high, then stays centred at its own proportion (Tablet)
 
 ### Developers · React
 
