@@ -322,6 +322,7 @@
   --ds-layout-media-height: 240px; /* T 320 · D 400 — layout/mediaHeight: alto mínimo de un panel de medios */
   --ds-layout-max-width: 1280px;   /* layout/maxWidth (23/11): ancho máximo de una sección de página, márgenes incluidos (= frame Desktop de Figma); igual en los 3 devices */
   --ds-layout-text-max-width: 800px; /* layout/textMaxWidth (24/11) → Theme layout/textMaxWidth → Base dimension/10000: ancho de lectura de una columna de texto que ocupa la página (~70 caracteres con Paragraph 20); igual en los 3 devices */
+  --ds-layout-shape-media-max-width: 344px; /* layout/shapeMediaMaxWidth (30/11) → Theme layout/shapeMediaMaxWidth → Base dimension/4300: ancho máximo de una Shape Media en Stacked (Hero, Content Block), ≈ 300 de alto; igual en los 3 devices */
   --ds-layout-section: 48px;       /* T 64 · D 80 — layout/section (23/11): padding vertical de las secciones de página (Hero, Content Block) */
 
   /* Breakpoints (Base breakpoint/*) — referencia: CSS no admite var() dentro de
@@ -2311,7 +2312,7 @@
   --ds-hero-cover-height-min-desktop: 584px; /* alto del Cover en Figma (Desktop), sin variable — múltiplo de 8 */
   --ds-hero-cover-height-min-stacked: 600px; /* alto del Cover en Figma (Stacked), sin variable */
   --ds-hero-cover-height-fade-stacked: 160px; /* Gradient en Stacked: alto del degradado encima del bloque de texto, sin variable */
-  --ds-hero-max-width-media-stacked: 344px; /* hero/all/maxWidth/media/stacked → Base dimension/4300. Stacked (Shape): ancho máximo de la foto en forma; escala con el ancho hasta 344 (≈ 300 de alto) y después queda centrada en su proporción (30/11, Carol) */
+  --ds-hero-max-width-media-stacked: var(--ds-layout-shape-media-max-width); /* hero/all/maxWidth/media/stacked → Device layout/shapeMediaMaxWidth (30/11: antes saltaba a Base dimension/4300). Stacked (Shape): ancho máximo de la foto en forma; escala con el ancho hasta 344 (≈ 300 de alto) y después queda centrada en su proporción (30/11, Carol) */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Shape Media (shapeMedia/*) — 18/11/2026
@@ -2337,7 +2338,7 @@
   --ds-content-block-width-max-generic:   var(--ds-layout-max-width); /* contentBlock/all/width/max/generic → layout/maxWidth */
   --ds-content-block-gap-generic:         var(--ds-layout-gutter); /* contentBlock/all/gap/generic — texto ↔ imagen */
   --ds-content-block-gap-text-generic:    var(--ds-spacing-xl);    /* 16 — contentBlock/all/gap/text/generic */
-  --ds-content-block-max-width-media-stacked: 344px; /* contentBlock/all/maxWidth/media/stacked → Base dimension/4300. Stacked: como Hero */
+  --ds-content-block-max-width-media-stacked: var(--ds-layout-shape-media-max-width); /* contentBlock/all/maxWidth/media/stacked → Device layout/shapeMediaMaxWidth. Stacked: como Hero */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Media Card (mediaCard/all/*) — 18/11/2026

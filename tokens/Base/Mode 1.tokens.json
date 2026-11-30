@@ -2087,6 +2087,13 @@
         "com.figma.hiddenFromPublishing": true
       }
     },
+    "4300": {
+      "$type": "number",
+      "$value": 344,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33206:477"
+      }
+    },
     "5000": {
       "$type": "number",
       "$value": 400,

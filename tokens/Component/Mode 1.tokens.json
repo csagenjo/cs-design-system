@@ -1799,27 +1799,6 @@
           }
         }
       },
-      "paddingHor": {
-        "generic": {
-          "$type": "number",
-          "$value": 4,
-          "$extensions": {
-            "com.figma.variableId": "VariableID:3103:7114",
-            "com.figma.scopes": [
-              "GAP"
-            ],
-            "com.figma.codeSyntax": {
-              "WEB": "var(--ds-bottom-navigation-padding-hor)"
-            },
-            "com.figma.aliasData": {
-              "targetVariableId": "VariableID:081f412ba0f7918b28a833500f636b937cf2adc7/-1:-1",
-              "targetVariableName": "spacing/xs",
-              "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
-              "targetVariableSetName": "Device"
-            }
-          }
-        }
-      },
       "size": {
         "icon": {
           "generic": {
@@ -1839,6 +1818,27 @@
                 "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
                 "targetVariableSetName": "Device"
               }
+            }
+          }
+        }
+      },
+      "paddingHor": {
+        "generic": {
+          "$type": "number",
+          "$value": 4,
+          "$extensions": {
+            "com.figma.variableId": "VariableID:3103:7114",
+            "com.figma.scopes": [
+              "GAP"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--ds-bottom-navigation-padding-hor)"
+            },
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:081f412ba0f7918b28a833500f636b937cf2adc7/-1:-1",
+              "targetVariableName": "spacing/xs",
+              "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+              "targetVariableSetName": "Device"
             }
           }
         }
@@ -22212,6 +22212,30 @@
             }
           }
         }
+      },
+      "maxWidth": {
+        "media": {
+          "stacked": {
+            "$type": "number",
+            "$value": 344,
+            "$description": "Stacked (< 1024): maximum width of the Shape Media. It scales with the width up to 344 (≈ 300 high) and then stays centred at its own proportion.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33206:478",
+              "com.figma.scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--ds-hero-max-width-media-stacked)"
+              },
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:db87e9927fd253304ed0fb2fcd50e3682426ce1a/-1:-1",
+                "targetVariableName": "dimension/4300",
+                "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+                "targetVariableSetName": "Base"
+              }
+            }
+          }
+        }
       }
     },
     "cover": {
@@ -22600,6 +22624,134 @@
           }
         }
       }
+    },
+    "error": {
+      "bg": {
+        "backdrop": {
+          "generic": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9960784316062927,
+                0.8509804010391235,
+                0.8509804010391235
+              ],
+              "alpha": 1,
+              "hex": "#FED9D9"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33208:76",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:b72abb29022eead8eb19b36d4395696258794070/-1:-1",
+                "targetVariableName": "bg/surface/error-medium",
+                "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
+                "targetVariableSetName": "Mode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "backdrop": {
+          "generic": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9686274528503418,
+                0.8745098114013672,
+                0.6901960968971252
+              ],
+              "alpha": 1,
+              "hex": "#F7DFB0"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33208:89",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:4a4584cfa240bf366af427e90f0fdbaef29087eb/-1:-1",
+                "targetVariableName": "bg/surface/warning-medium",
+                "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
+                "targetVariableSetName": "Mode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "bg": {
+        "backdrop": {
+          "generic": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7882353067398071,
+                0.9176470637321472,
+                0.7921568751335144
+              ],
+              "alpha": 1,
+              "hex": "#C9EACA"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33208:102",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:2f62ab6487d0190a7ca87774b64d7efa4c2d70bb/-1:-1",
+                "targetVariableName": "bg/surface/success-medium",
+                "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
+                "targetVariableSetName": "Mode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "backdrop": {
+          "generic": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7411764860153198,
+                0.9098039269447327,
+                1
+              ],
+              "alpha": 1,
+              "hex": "#BDE8FF"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33208:115",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:e941080f682e0e56ebba963b2bd9119b3f5df3b8/-1:-1",
+                "targetVariableName": "bg/surface/info-medium",
+                "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
+                "targetVariableSetName": "Mode"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "contentBlock": {
@@ -22696,6 +22848,30 @@
                 "targetVariableName": "layout/maxWidth",
                 "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
                 "targetVariableSetName": "Device"
+              }
+            }
+          }
+        }
+      },
+      "maxWidth": {
+        "media": {
+          "stacked": {
+            "$type": "number",
+            "$value": 344,
+            "$description": "Stacked (< 1024): maximum width of the Shape Media. It scales with the width up to 344 (≈ 300 high) and then stays centred at its own proportion.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33206:479",
+              "com.figma.scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--ds-content-block-max-width-media-stacked)"
+              },
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:db87e9927fd253304ed0fb2fcd50e3682426ce1a/-1:-1",
+                "targetVariableName": "dimension/4300",
+                "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+                "targetVariableSetName": "Base"
               }
             }
           }
