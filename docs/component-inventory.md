@@ -5422,7 +5422,7 @@ The opening block of a page: eyebrow, the page title (h1) and an introduction, w
 - Or a Logo instead of buttons: the client of a case study (24/11). Wordmark 40 or Symbol 56 high, width from the file; no buttons next to it
 
 **Sizing**
-- Title Headline display (40/48 · 48/56 · 64/72) · introduction Paragraph 24/32 · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · actions gap spacing/md · Cover min height 584 (Desktop) / 600 (Stacked)
+- Title Headline display (40/48 · 48/56 · 64/72) · introduction Paragraph 24/32 · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · actions gap spacing/md · Cover min height 584 (Desktop) / 600 (Stacked) · Shape in Stacked: the shape scales with the width up to hero/all/maxWidth/media/stacked (344 wide, about 300 high), then stays centred at its own proportion (Tablet)
 
 ### Developers · React
 
@@ -5685,7 +5685,7 @@ A page section with a title (h2), its text and a photo in a shape: a feature or 
 - Shape Media (exposed) → Shape, Backdrop (Default grey by default · Secondary · Primary · Tertiary), Show backdrop, Pop out (Pill only)
 
 **Sizing**
-- Title Headline 2xl (32/40 · 40/48 · 48/64) · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl
+- Title Headline 2xl (32/40 · 40/48 · 48/64) · padding layout/margin × spacing/3xl · text ↔ image layout/gutter · text gap spacing/xl · Stacked: the shape scales with the width up to contentBlock/all/maxWidth/media/stacked (344 wide, about 300 high), then stays centred at its own proportion (Tablet)
 
 ### Developers · React
 
@@ -5717,7 +5717,7 @@ Figma: 🟢 Content Block page → frame *Images* (`33143:1328`), linked from *M
 ### Designers · Figma
 
 **The image is a Shape Media**
-- Content Block uses the same Shape Media as Hero (Shape): 592 × 520 on Desktop, 343 × 304 on Stacked, same proportion. No templates of its own
+- Content Block uses the same Shape Media as Hero (Shape): 592 × 520 on Desktop, up to 344 wide (about 300 high) on Stacked, same proportion. No templates of its own
 - Create the image with Template · Blob, Pill or Pill pop out (Shape Media page) and follow ShapeMedia → Images (safe areas, export, what not to use)
 - mediaPosition only moves the image left or right on Desktop: the same file works on both sides
 - No text that must be read inside the shape: put it in the block's text

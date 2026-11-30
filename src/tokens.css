@@ -2293,6 +2293,7 @@
   --ds-hero-cover-height-min-desktop: 584px; /* alto del Cover en Figma (Desktop), sin variable — múltiplo de 8 */
   --ds-hero-cover-height-min-stacked: 600px; /* alto del Cover en Figma (Stacked), sin variable */
   --ds-hero-cover-height-fade-stacked: 160px; /* Gradient en Stacked: alto del degradado encima del bloque de texto, sin variable */
+  --ds-hero-max-width-media-stacked: 344px; /* hero/all/maxWidth/media/stacked → Base dimension/4300. Stacked (Shape): ancho máximo de la foto en forma; escala con el ancho hasta 344 (≈ 300 de alto) y después queda centrada en su proporción (30/11, Carol) */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Shape Media (shapeMedia/*) — 18/11/2026
@@ -2314,6 +2315,7 @@
   --ds-content-block-width-max-generic:   var(--ds-layout-max-width); /* contentBlock/all/width/max/generic → layout/maxWidth */
   --ds-content-block-gap-generic:         var(--ds-layout-gutter); /* contentBlock/all/gap/generic — texto ↔ imagen */
   --ds-content-block-gap-text-generic:    var(--ds-spacing-xl);    /* 16 — contentBlock/all/gap/text/generic */
+  --ds-content-block-max-width-media-stacked: 344px; /* contentBlock/all/maxWidth/media/stacked → Base dimension/4300. Stacked: como Hero */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Media Card (mediaCard/all/*) — 18/11/2026
