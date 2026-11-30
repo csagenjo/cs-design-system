@@ -47,7 +47,7 @@
  *          caption={{ title: 'Checkout flow', description: 'Four screens from cart to confirmation.' }} />
  *   <Image size="1:1" variant="circle" src="/avatar.jpg" alt="Profile photo" showCaption={false} />
  */
-import React, { useId, useRef, useState } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { injectStyles } from './_inputBase';
 import { useModal } from './_useModal';
@@ -154,7 +154,7 @@ ${Object.entries(ASPECT_RATIO).map(([k, v]) => {
 .ds-image-expanded--${k.replace(':', '-')} .ds-image__frame { width: min(100cqw, 100cqh * ${w} / ${h}); aspect-ratio: ${v}; }`;
 }).join('\n')}
 .ds-image-expanded .ds-image__img { object-fit: contain; }
-.ds-image-expanded__caption { flex-shrink: 0; margin: 0; }
+.ds-image-expanded__caption { flex-shrink: 0; align-self: center; max-width: 100%; margin: 0; }
 
 @media (min-width: 1024px) {
   .ds-image-expanded-layer { padding: var(--ds-image-inset-expanded-generic); }
@@ -206,8 +206,21 @@ export function ImageExpandedView({
   className,
 }) {
   const layerRef = useRef(null);
+  const frameRef = useRef(null);
   const titleId = useId();
   useModal({ open: modal, containerRef: layerRef, onClose, returnFocusRef });
+
+  // El pie mide lo mismo que la imagen (alineado con sus bordes). CSS no puede:
+  // el ancho del marco sale del alto libre, y el alto libre depende del pie.
+  // Se mide el marco en vivo; antes de medir, el pie ocupa el ancho del cuerpo.
+  const [frameWidth, setFrameWidth] = useState();
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(([entry]) => setFrameWidth(entry.borderBoxSize?.[0]?.inlineSize ?? frame.offsetWidth));
+    ro.observe(frame);
+    return () => ro.disconnect();
+  }, []);
   const ratio = ASPECT_RATIO[size] ? size : '16:9';
 
   const panel = (
@@ -234,11 +247,15 @@ export function ImageExpandedView({
       />
       <div className="ds-image-expanded__body">
         <div className="ds-image-expanded__stage">
-          <div className="ds-image__frame">
+          <div ref={frameRef} className="ds-image__frame">
             {src && <img className="ds-image__img" src={src} alt={alt} />}
           </div>
         </div>
-        {description && <p className="ds-image__caption ds-image-expanded__caption">{description}</p>}
+        {description && (
+          <p className="ds-image__caption ds-image-expanded__caption" style={frameWidth ? { width: frameWidth } : undefined}>
+            {description}
+          </p>
+        )}
       </div>
     </div>
   );

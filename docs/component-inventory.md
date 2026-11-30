@@ -3389,7 +3389,7 @@ A photo, illustration, screenshot or diagram in a fixed-ratio frame, with an opt
 
 **Sizing**
 - Radius 4 (borderRadius/sm) · Circle 50 % · frame → caption 8 · caption body sm, fg/body/subtle
-- Expanded view: desktop panel 48 from the window, radius 12, body padding 0 / 32 / 32; below 1024 full screen, radius 0, body padding 0 / 16 / 16. Header = Dialog header Default Standard (no Back)
+- Expanded view: the caption is as wide as the image, aligned with its edges. Desktop panel 48 from the window, radius 12, body padding 0 / 32 / 32; below 1024 full screen, radius 0, body padding 0 / 16 / 16. Header = Dialog header Default Standard (no Back)
 
 ### Developers · React
 
