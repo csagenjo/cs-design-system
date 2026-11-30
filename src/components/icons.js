@@ -10,7 +10,7 @@ import {
   ArrowUpAZ, ArrowDownZA, ArrowUpDown, Loader2,
   CircleX, Info, CircleCheck,
   Menu, LogOut, Share2, Heart, MapPin,
-  VolumeX, Volume2, Play, Pause,
+  VolumeX, Volume2, Play, Pause, Maximize2,
 } from 'lucide-react';
 
 /**
@@ -39,6 +39,7 @@ export const ICONS = {
   Volume2, 'volume-2': Volume2,
   Play, 'play': Play,
   Pause, 'pause': Pause,
+  Maximize2, 'maximize-2': Maximize2,
   X, 'x': X,
   Check, 'check': Check,
   Dot, 'dot': Dot,
