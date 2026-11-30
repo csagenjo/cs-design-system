@@ -88,7 +88,7 @@ export function ContentBlock({
   titleId,
   image,                    // { src, alt? }
   shape = 'blob',           // 'blob' | 'pill'
-  backdrop = 'default',     // 'default' | 'secondary' | 'primary' | 'tertiary'
+  backdrop = 'default',     // 'default' | 'secondary' | 'primary' | 'tertiary' | 'error' | 'warning' | 'success' | 'info' (ver ShapeMedia)
   showBackdrop = true,
   popOut = false,           // solo Pill: la foto no se recorta y sobresale un 12 % por los cuatro lados (PNG recortado)
   mediaPosition = 'right',  // Desktop: 'right' | 'left' (Figma: Media position Right / Left)

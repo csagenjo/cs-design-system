@@ -16,6 +16,9 @@
  *             'pill' (cápsula vertical, alto del área, 56 % del ancho)
  *             Añadir una forma = añadir su trazado aquí y su opción en Figma.
  * backdrop  → 'default' (gris, sin marca) | 'secondary' | 'primary' | 'tertiary'
+ *             | 'error' | 'warning' | 'success' | 'info' (30/11, Carol: las superficies
+ *             medium de estado, bg/surface/*-medium; solo decorativas, nunca
+ *             para comunicar un estado — eso lo dice el texto)
  *             (las superficies medium de marca, claro y oscuro). Solo tokens:
  *             un color libre rompería el modo oscuro y los temas.
  * showBackdrop → false = sin forma: ni color detrás ni recorte; la foto se ve
@@ -60,7 +63,7 @@ const SHAPES = {
   blob: { d: BLOB_PATH, transform: 'translate(0 -248)', popOut: false }, // la forma sube 248 sobre el área
   pill: { d: PILL_PATH, popOut: true },
 };
-const BACKDROPS = ['default', 'secondary', 'primary', 'tertiary'];
+const BACKDROPS = ['default', 'secondary', 'primary', 'tertiary', 'error', 'warning', 'success', 'info'];
 const POP_SCALE = 1.12; // popOut: la foto crece un 12 % desde el centro
 
 const css = `
@@ -81,7 +84,7 @@ injectStyles('ds-shape-media', css);
 
 export function ShapeMedia({
   shape = 'blob',          // 'blob' | 'pill'
-  backdrop = 'default',    // 'default' | 'secondary' | 'primary' | 'tertiary'
+  backdrop = 'default',    // 'default' | 'secondary' | 'primary' | 'tertiary' | 'error' | 'warning' | 'success' | 'info'
   showBackdrop = true,
   popOut = false,          // solo Pill: la foto no se recorta con la forma (solo con PNG recortado)
   image,                   // { src, alt? }
