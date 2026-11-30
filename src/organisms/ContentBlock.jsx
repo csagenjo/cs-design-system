@@ -62,9 +62,10 @@ const css = `
   gap: var(--ds-content-block-gap-text-generic);
 }
 .ds-content-block__media { order: -1; min-width: 0; }  /* Stacked: la foto arriba */
-/* Stacked: la forma escala con el ancho hasta --ds-content-block-height-media-stacked
-   (como Hero); en Tablet queda centrada y conserva su proporción. */
-.ds-content-block__media .ds-shape-media { max-height: var(--ds-content-block-height-media-stacked); }
+/* Stacked: la forma escala con el ancho hasta --ds-content-block-max-width-media-stacked
+   (Figma contentBlock/all/maxWidth/media/stacked, 344, como Hero); en Tablet
+   queda centrada y en su proporción. */
+.ds-content-block__media .ds-shape-media { max-width: var(--ds-content-block-max-width-media-stacked); margin-inline: auto; }
 /* Pop out: la foto sobresale por arriba y por abajo (cabe en el padding);
    a los lados se sigue recortando para no crear scroll horizontal. */
 .ds-content-block--pop-out { overflow-x: clip; overflow-y: visible; }
@@ -75,7 +76,7 @@ const css = `
     align-items: center;
   }
   .ds-content-block__media { order: 0; }
-  .ds-content-block__media .ds-shape-media { max-height: none; }
+  .ds-content-block__media .ds-shape-media { max-width: none; margin-inline: 0; }
   .ds-content-block--media-start .ds-content-block__media { order: -1; }
 }
 `;

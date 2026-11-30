@@ -102,10 +102,10 @@ const css = `
 
 /* ── Shape ── */
 .ds-hero--shape .ds-hero__media { order: -1; min-width: 0; }  /* Stacked: la foto arriba */
-/* Stacked: la forma escala con el ancho hasta --ds-hero-height-media-stacked
-   (el alto de Media en Figma); en Tablet no crece más, queda centrada y conserva
-   su proporción (el SVG ajusta el área con meet). */
-.ds-hero--shape .ds-hero__media .ds-shape-media { max-height: var(--ds-hero-height-media-stacked); }
+/* Stacked: la forma escala con el ancho hasta --ds-hero-max-width-media-stacked
+   (Figma hero/all/maxWidth/media/stacked, 344 ≈ 300 de alto); en Tablet no
+   crece más y queda centrada, en su proporción. */
+.ds-hero--shape .ds-hero__media .ds-shape-media { max-width: var(--ds-hero-max-width-media-stacked); margin-inline: auto; }
 
 /* ── Cover ── */
 .ds-hero--cover {
@@ -152,7 +152,7 @@ const css = `
     align-items: center;
   }
   .ds-hero--shape .ds-hero__media { order: 0; }
-  .ds-hero--shape .ds-hero__media .ds-shape-media { max-height: none; }
+  .ds-hero--shape .ds-hero__media .ds-shape-media { max-width: none; margin-inline: 0; }
   .ds-hero--media-start .ds-hero__media { order: -1; }
   .ds-hero--cover {
     min-height: var(--ds-hero-cover-height-min-desktop);
