@@ -22228,10 +22228,10 @@
                 "WEB": "var(--ds-hero-max-width-media-stacked)"
               },
               "com.figma.aliasData": {
-                "targetVariableId": "VariableID:db87e9927fd253304ed0fb2fcd50e3682426ce1a/-1:-1",
-                "targetVariableName": "dimension/4300",
-                "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
-                "targetVariableSetName": "Base"
+                "targetVariableId": "VariableID:380617803cd01b767657e5e8e3c21f5824f5ae9f/-1:-1",
+                "targetVariableName": "layout/shapeMediaMaxWidth",
+                "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+                "targetVariableSetName": "Device"
               }
             }
           }
@@ -22868,10 +22868,10 @@
                 "WEB": "var(--ds-content-block-max-width-media-stacked)"
               },
               "com.figma.aliasData": {
-                "targetVariableId": "VariableID:db87e9927fd253304ed0fb2fcd50e3682426ce1a/-1:-1",
-                "targetVariableName": "dimension/4300",
-                "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
-                "targetVariableSetName": "Base"
+                "targetVariableId": "VariableID:380617803cd01b767657e5e8e3c21f5824f5ae9f/-1:-1",
+                "targetVariableName": "layout/shapeMediaMaxWidth",
+                "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+                "targetVariableSetName": "Device"
               }
             }
           }

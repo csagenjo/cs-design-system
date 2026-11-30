@@ -11043,6 +11043,19 @@
           "targetVariableSetName": "Base"
         }
       }
+    },
+    "shapeMediaMaxWidth": {
+      "$type": "number",
+      "$value": 344,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33210:67",
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:db87e9927fd253304ed0fb2fcd50e3682426ce1a/-1:-1",
+          "targetVariableName": "dimension/4300",
+          "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+          "targetVariableSetName": "Base"
+        }
+      }
     }
   },
   "dimension": {
