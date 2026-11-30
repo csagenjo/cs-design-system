@@ -1592,7 +1592,7 @@ export default function Gallery({ mode, theme = 'retail' }) {
       <Section name="ShapeMedia">
         {['blob', 'pill'].map((sh) => (
           <Row key={sh}>
-            {['default', 'secondary', 'primary', 'tertiary'].map((bd) => (
+            {['default', 'secondary', 'primary', 'tertiary', 'error', 'warning', 'success', 'info'].map((bd) => (
               <div key={bd} style={{ width: '12.5rem', overflow: 'hidden' }}><ShapeMedia shape={sh} backdrop={bd} image={{ src: heroShapeImg }} /></div>
             ))}
             <div style={{ width: '12.5rem', overflow: 'hidden' }}><ShapeMedia shape={sh} showBackdrop={false} image={{ src: heroShapeImg, alt: 'Portrait of the designer' }} /></div>

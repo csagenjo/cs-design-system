@@ -224,6 +224,24 @@
   --ds-bg-error-subtle:     #FEF8F8;
   --ds-bg-success:          #0E6D1A;
   --ds-bg-success-subtle:   #F6FAF6;
+  /* bg surface de estado (30/11, Carol): bg/surface/{error|warning|success|info}[-subtle|-medium|-bold].
+     Nombre completo en CSS porque --ds-bg-error/-success(-subtle) ya existen con otros pasos. Regla surface: base 500 · subtle 50/900 · medium 200/800 · bold 700. Solo decorativos (Shape Media) o superficies con texto que diga el estado. */
+  --ds-bg-surface-error: #D23435; /* error/500 */
+  --ds-bg-surface-error-subtle: #FEF8F8; /* error/50 */
+  --ds-bg-surface-error-medium: #FED9D9; /* error/200 */
+  --ds-bg-surface-error-bold: #892725; /* error/700 */
+  --ds-bg-surface-warning: #98670E; /* warning/500 */
+  --ds-bg-surface-warning-subtle: #FCF9F2; /* warning/50 */
+  --ds-bg-surface-warning-medium: #F7DFB0; /* warning/200 */
+  --ds-bg-surface-warning-bold: #664404; /* warning/700 */
+  --ds-bg-surface-success: #01831B; /* success/500 */
+  --ds-bg-surface-success-subtle: #F6FAF6; /* success/50 */
+  --ds-bg-surface-success-medium: #C9EACA; /* success/200 */
+  --ds-bg-surface-success-bold: #075713; /* success/700 */
+  --ds-bg-surface-info: #0777B4; /* info/500 */
+  --ds-bg-surface-info-subtle: #F4FAFE; /* info/50 */
+  --ds-bg-surface-info-medium: #BDE8FF; /* info/200 */
+  --ds-bg-surface-info-bold: #094F78; /* info/700 */
 
   /* bg hover — un único hover aplicado igual en todos los themes, no hay variante por color */
   --ds-bg-hover-primary:    #BDE8FF;
@@ -304,6 +322,7 @@
   --ds-layout-media-height: 240px; /* T 320 · D 400 — layout/mediaHeight: alto mínimo de un panel de medios */
   --ds-layout-max-width: 1280px;   /* layout/maxWidth (23/11): ancho máximo de una sección de página, márgenes incluidos (= frame Desktop de Figma); igual en los 3 devices */
   --ds-layout-text-max-width: 800px; /* layout/textMaxWidth (24/11) → Theme layout/textMaxWidth → Base dimension/10000: ancho de lectura de una columna de texto que ocupa la página (~70 caracteres con Paragraph 20); igual en los 3 devices */
+  --ds-layout-shape-media-max-width: 344px; /* layout/shapeMediaMaxWidth (30/11) → Theme layout/shapeMediaMaxWidth → Base dimension/4300: ancho máximo de una Shape Media en Stacked (Hero, Content Block), ≈ 300 de alto; igual en los 3 devices */
   --ds-layout-section: 48px;       /* T 64 · D 80 — layout/section (23/11): padding vertical de las secciones de página (Hero, Content Block) */
 
   /* Breakpoints (Base breakpoint/*) — referencia: CSS no admite var() dentro de
@@ -2293,7 +2312,7 @@
   --ds-hero-cover-height-min-desktop: 584px; /* alto del Cover en Figma (Desktop), sin variable — múltiplo de 8 */
   --ds-hero-cover-height-min-stacked: 600px; /* alto del Cover en Figma (Stacked), sin variable */
   --ds-hero-cover-height-fade-stacked: 160px; /* Gradient en Stacked: alto del degradado encima del bloque de texto, sin variable */
-  --ds-hero-max-width-media-stacked: 344px; /* hero/all/maxWidth/media/stacked → Base dimension/4300. Stacked (Shape): ancho máximo de la foto en forma; escala con el ancho hasta 344 (≈ 300 de alto) y después queda centrada en su proporción (30/11, Carol) */
+  --ds-hero-max-width-media-stacked: var(--ds-layout-shape-media-max-width); /* hero/all/maxWidth/media/stacked → Device layout/shapeMediaMaxWidth (30/11: antes saltaba a Base dimension/4300). Stacked (Shape): ancho máximo de la foto en forma; escala con el ancho hasta 344 (≈ 300 de alto) y después queda centrada en su proporción (30/11, Carol) */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Shape Media (shapeMedia/*) — 18/11/2026
@@ -2305,6 +2324,10 @@
   --ds-shape-media-secondary-bg-backdrop-generic: var(--ds-bg-secondary-medium); /* shapeMedia/secondary/bg/backdrop/generic → bg/surface/secondary-medium */
   --ds-shape-media-primary-bg-backdrop-generic:   var(--ds-bg-primary-medium);   /* shapeMedia/primary/bg/backdrop/generic → bg/surface/primary-medium */
   --ds-shape-media-tertiary-bg-backdrop-generic:  var(--ds-bg-tertiary-medium);  /* shapeMedia/tertiary/bg/backdrop/generic → bg/surface/tertiary-medium */
+  --ds-shape-media-error-bg-backdrop-generic:     var(--ds-bg-surface-error-medium); /* shapeMedia/error/bg/backdrop/generic → bg/surface/error-medium (30/11) */
+  --ds-shape-media-warning-bg-backdrop-generic:   var(--ds-bg-surface-warning-medium); /* shapeMedia/warning/bg/backdrop/generic → bg/surface/warning-medium (30/11) */
+  --ds-shape-media-success-bg-backdrop-generic:   var(--ds-bg-surface-success-medium); /* shapeMedia/success/bg/backdrop/generic → bg/surface/success-medium (30/11) */
+  --ds-shape-media-info-bg-backdrop-generic:      var(--ds-bg-surface-info-medium); /* shapeMedia/info/bg/backdrop/generic → bg/surface/info-medium (30/11) */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Content Block (contentBlock/all/*) — 18/11/2026
@@ -2315,7 +2338,7 @@
   --ds-content-block-width-max-generic:   var(--ds-layout-max-width); /* contentBlock/all/width/max/generic → layout/maxWidth */
   --ds-content-block-gap-generic:         var(--ds-layout-gutter); /* contentBlock/all/gap/generic — texto ↔ imagen */
   --ds-content-block-gap-text-generic:    var(--ds-spacing-xl);    /* 16 — contentBlock/all/gap/text/generic */
-  --ds-content-block-max-width-media-stacked: 344px; /* contentBlock/all/maxWidth/media/stacked → Base dimension/4300. Stacked: como Hero */
+  --ds-content-block-max-width-media-stacked: var(--ds-layout-shape-media-max-width); /* contentBlock/all/maxWidth/media/stacked → Device layout/shapeMediaMaxWidth. Stacked: como Hero */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Media Card (mediaCard/all/*) — 18/11/2026
@@ -2466,6 +2489,24 @@
     --ds-bg-error-subtle:     #61221F; /* mismo valor que bg-error en dark — así resuelve Figma */
     --ds-bg-success:          #01831B;
     --ds-bg-success-subtle:   #123F15; /* mismo valor que bg-success en dark — así resuelve Figma */
+    /* bg surface de estado (30/11, Carol): bg/surface/{error|warning|success|info}[-subtle|-medium|-bold].
+       Nombre completo en CSS porque --ds-bg-error/-success(-subtle) ya existen con otros pasos. Regla surface: base 500 · subtle 50/900 · medium 200/800 · bold 700. Solo decorativos (Shape Media) o superficies con texto que diga el estado. */
+    --ds-bg-surface-error: #D23435; /* error/500 */
+    --ds-bg-surface-error-subtle: #351A19; /* error/900 */
+    --ds-bg-surface-error-medium: #61221F; /* error/800 */
+    --ds-bg-surface-error-bold: #892725; /* error/700 */
+    --ds-bg-surface-warning: #98670E; /* warning/500 */
+    --ds-bg-surface-warning-subtle: #2D1F03; /* warning/900 */
+    --ds-bg-surface-warning-medium: #4B3203; /* warning/800 */
+    --ds-bg-surface-warning-bold: #664404; /* warning/700 */
+    --ds-bg-surface-success: #01831B; /* success/500 */
+    --ds-bg-surface-success-subtle: #132614; /* success/900 */
+    --ds-bg-surface-success-medium: #123F15; /* success/800 */
+    --ds-bg-surface-success-bold: #075713; /* success/700 */
+    --ds-bg-surface-info: #0777B4; /* info/500 */
+    --ds-bg-surface-info-subtle: #092432; /* info/900 */
+    --ds-bg-surface-info-medium: #023A59; /* info/800 */
+    --ds-bg-surface-info-bold: #094F78; /* info/700 */
     --ds-bg-hover-primary:    #094F78;
 
     --ds-borderColor-default: #AAAFB5;
@@ -2599,6 +2640,24 @@
   --ds-bg-error-subtle:     #61221F; /* mismo valor que bg-error en dark — así resuelve Figma */
   --ds-bg-success:          #01831B;
   --ds-bg-success-subtle:   #123F15; /* mismo valor que bg-success en dark — así resuelve Figma */
+  /* bg surface de estado (30/11, Carol): bg/surface/{error|warning|success|info}[-subtle|-medium|-bold].
+     Nombre completo en CSS porque --ds-bg-error/-success(-subtle) ya existen con otros pasos. Regla surface: base 500 · subtle 50/900 · medium 200/800 · bold 700. Solo decorativos (Shape Media) o superficies con texto que diga el estado. */
+  --ds-bg-surface-error: #D23435; /* error/500 */
+  --ds-bg-surface-error-subtle: #351A19; /* error/900 */
+  --ds-bg-surface-error-medium: #61221F; /* error/800 */
+  --ds-bg-surface-error-bold: #892725; /* error/700 */
+  --ds-bg-surface-warning: #98670E; /* warning/500 */
+  --ds-bg-surface-warning-subtle: #2D1F03; /* warning/900 */
+  --ds-bg-surface-warning-medium: #4B3203; /* warning/800 */
+  --ds-bg-surface-warning-bold: #664404; /* warning/700 */
+  --ds-bg-surface-success: #01831B; /* success/500 */
+  --ds-bg-surface-success-subtle: #132614; /* success/900 */
+  --ds-bg-surface-success-medium: #123F15; /* success/800 */
+  --ds-bg-surface-success-bold: #075713; /* success/700 */
+  --ds-bg-surface-info: #0777B4; /* info/500 */
+  --ds-bg-surface-info-subtle: #092432; /* info/900 */
+  --ds-bg-surface-info-medium: #023A59; /* info/800 */
+  --ds-bg-surface-info-bold: #094F78; /* info/700 */
   --ds-bg-hover-primary:    #094F78;
 
   --ds-borderColor-default: #AAAFB5;

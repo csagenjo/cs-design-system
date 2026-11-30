@@ -1982,6 +1982,23 @@
           "targetVariableSetName": "Theme"
         }
       }
+    },
+    "shapeMediaMaxWidth": {
+      "$type": "number",
+      "$value": 344,
+      "$description": "Stacked (< 1024): maximum width of a Shape Media (Hero, Content Block): 344 in every device, about 300 high. Above it the shape stays centred at its own proportion.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33210:68",
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:faf4a4194dd8f29cbcb7c1386d208414f2ae0069/-1:-1",
+          "targetVariableName": "layout/shapeMediaMaxWidth",
+          "targetVariableSetId": "VariableCollectionId:54b71f78a5b00c3ce92ff27e0cd9f25a36242cee/-1:-1",
+          "targetVariableSetName": "Theme"
+        }
+      }
     }
   },
   "$extensions": {

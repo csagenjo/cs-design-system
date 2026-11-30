@@ -5523,9 +5523,9 @@ Figma: 🟢 Hero page → frame *Images* (`33140:427`), linked from *Media guide
 ## ShapeMedia
 
 **Group:** Content
-**Figma:** 🟢 Shape Media page → `Shape Media` (Shape Blob / Pill × Backdrop Default / Secondary / Primary / Tertiary × Pop out No / Yes (Pill only); Show backdrop) · frame *Shape Media — How to use & Accessibility* (18/11)
+**Figma:** 🟢 Shape Media page → `Shape Media` (Shape Blob / Pill × Backdrop Default / Secondary / Primary / Tertiary / Error / Warning / Success / Info × Pop out No / Yes (Pill only); Show backdrop; 24 variants) · frame *Shape Media — How to use & Accessibility* (18/11)
 **Code:** `src/components/ShapeMedia.jsx` (atom)
-**Tokens:** `--ds-shape-media-*` (`shapeMedia/{default|secondary|primary|tertiary}/bg/backdrop/generic` → Mode `bg/subtle`, `bg/surface/{secondary|primary|tertiary}-medium`)
+**Tokens:** `--ds-shape-media-*` (`shapeMedia/{default|secondary|primary|tertiary|error|warning|success|info}/bg/backdrop/generic` → Mode `bg/subtle`, `bg/surface/{secondary|primary|tertiary}-medium`, `bg/surface/{error|warning|success|info}-medium` — in CSS `--ds-bg-surface-*-medium`)
 
 A photo inside a shape, with the same shape behind it in colour. Used by Hero (Shape) and ContentBlock.
 
@@ -5538,7 +5538,7 @@ A photo inside a shape, with the same shape behind it in colour. Used by Hero (S
 
 **Properties**
 - Shape → Blob (the brand shape) · Pill (vertical capsule)
-- Backdrop → Default (grey, no brand) · Secondary · Primary · Tertiary (the brand medium surfaces, light and dark)
+- Backdrop → Default (grey, no brand) · Secondary · Primary · Tertiary (the brand medium surfaces, light and dark) · Error · Warning · Success · Info (the status medium surfaces, 30/11). Status backdrops are decorative only: a coloured shape never tells a state; if the state matters, the text says it
 - Show backdrop → off = no shape at all: no colour behind and no clipping, the photo shows whole inside the area (use a cut-out PNG or an illustration)
 - Pop out (Pill only, a variant: Yes / No) → Yes = nothing cuts the photo: the pill stays as a coloured backdrop and the photo grows 12% from the centre, past the pill on all four sides (head, hands, feet)
 
@@ -5557,7 +5557,7 @@ A photo inside a shape, with the same shape behind it in colour. Used by Hero (S
 - Resize the instance and everything scales. Blob goes past the top and right edges: the container clips it
 
 **Adding a shape**
-- Draw it in the area, add a Shape option with the four backdrops, and add its path to `SHAPES` in ShapeMedia.jsx. No free colours: only the backdrop tokens (they follow dark mode and themes)
+- Draw it in the area, add a Shape option with the eight backdrops, and add its path to `SHAPES` in ShapeMedia.jsx. No free colours: only the backdrop tokens (they follow dark mode and themes)
 
 ### Developers · React
 
@@ -5565,7 +5565,7 @@ A photo inside a shape, with the same shape behind it in colour. Used by Hero (S
 - `import { ShapeMedia } from './components/ShapeMedia'`
 
 **Props**
-- shape ('blob' | 'pill'), backdrop ('default' | 'secondary' | 'primary' | 'tertiary'), showBackdrop (true), popOut (false), image ({ src, alt? }), className, style
+- shape ('blob' | 'pill'), backdrop ('default' | 'secondary' | 'primary' | 'tertiary' | 'error' | 'warning' | 'success' | 'info'), showBackdrop (true), popOut (false), image ({ src, alt? }), className, style
 
 **Example**
 - `<ShapeMedia shape="pill" backdrop="tertiary" image={{ src: phone }} />`
@@ -5693,7 +5693,7 @@ A page section with a title (h2), its text and a photo in a shape: a feature or 
 - `import { ContentBlock } from './organisms/ContentBlock'`
 
 **Props**
-- title (h2), titleId, image ({ src, alt? }), shape ('blob' | 'pill'), backdrop ('default' | 'secondary' | 'primary' | 'tertiary'), showBackdrop (true), popOut (false), mediaPosition ('right' | 'left'), children, id, className, style
+- title (h2), titleId, image ({ src, alt? }), shape ('blob' | 'pill'), backdrop ('default' | 'secondary' | 'primary' | 'tertiary' | 'error' | 'warning' | 'success' | 'info'), showBackdrop (true), popOut (false), mediaPosition ('right' | 'left'), children, id, className, style
 
 **Example**
 - `<ContentBlock title="Send money in seconds" backdrop="secondary" image={{ src: phone }}><Paragraph size="24">Pay friends and split bills from your phone…</Paragraph></ContentBlock>`

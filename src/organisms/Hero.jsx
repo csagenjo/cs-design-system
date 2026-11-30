@@ -175,7 +175,7 @@ export function Hero({
   image,                  // { src, alt?, position? } — position solo en cover (object-position)
   actions,                // Button Accent Primary (uno o dos), o un Logo
   shape = 'blob',         // shape: 'blob' | 'pill'
-  backdrop = 'secondary', // shape: color de la forma de detrás — 'secondary' | 'default' | 'primary' | 'tertiary' (false = sin ella)
+  backdrop = 'secondary', // shape: color de la forma de detrás — 'secondary' | 'default' | 'primary' | 'tertiary' | 'error' | 'warning' | 'success' | 'info' (false = sin ella)
   showBackdrop = true,    // shape: false = sin forma (ni color ni recorte), la foto entera
   popOut = false,         // shape: solo Pill: la foto no se recorta y sobresale un 12 % por los cuatro lados (PNG recortado)
   scrim = 'full',         // cover: 'full' | 'gradient'
