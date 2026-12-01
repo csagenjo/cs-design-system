@@ -11,6 +11,7 @@ import {
   CircleX, Info, CircleCheck,
   Menu, LogOut, Share2, Heart, MapPin,
   VolumeX, Volume2, Play, Pause, Maximize2,
+  Monitor, Users, Cloud, Wifi, TriangleAlert,
 } from 'lucide-react';
 
 /**
@@ -71,4 +72,9 @@ export const ICONS = {
   Share2, 'share2': Share2, 'share': Share2,
   Heart, 'heart': Heart,
   MapPin, 'map-pin': MapPin,
+  Monitor, 'monitor': Monitor,
+  Users, 'users': Users,
+  Cloud, 'cloud': Cloud,
+  Wifi, 'wifi': Wifi,
+  TriangleAlert, 'triangle-alert': TriangleAlert,
 };
