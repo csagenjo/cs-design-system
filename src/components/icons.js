@@ -12,6 +12,7 @@ import {
   Menu, LogOut, Share2, Heart, MapPin,
   VolumeX, Volume2, Play, Pause, Maximize2,
   Monitor, Users, Cloud, Wifi, TriangleAlert,
+  Rocket, Lightbulb, TrendingUp, Building,
 } from 'lucide-react';
 
 /**
@@ -77,4 +78,8 @@ export const ICONS = {
   Cloud, 'cloud': Cloud,
   Wifi, 'wifi': Wifi,
   TriangleAlert, 'triangle-alert': TriangleAlert,
+  Rocket, 'rocket': Rocket,
+  Lightbulb, 'lightbulb': Lightbulb,
+  TrendingUp, 'trending-up': TrendingUp,
+  Building, 'building': Building,
 };
