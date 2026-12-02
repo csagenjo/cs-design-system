@@ -262,6 +262,7 @@ export function TopNavigation({
   ariaLabel = 'Main',            // nombre del landmark <nav> (inglés por defecto, decisión 20/10)
   openMenuLabel = 'Open menu',   // botón hamburguesa (mobile)
   menuLabel = 'Menu',            // nombre del panel móvil
+  closeMenuLabel = 'Close menu', // flecha de cerrar del panel móvil (02/12)
   className,
   style,
 }) {
@@ -441,8 +442,11 @@ export function TopNavigation({
             aria-label={menuLabel}
           >
             {/* dentro del panel móvil el menú ocupa todo su ancho; la sección
-                actual se marca igual que en escritorio (selectedId) */}
+                actual se marca igual que en escritorio (selectedId). La flecha
+                del Drawer cierra el panel (02/12: antes no hacía nada, y el panel
+                solo se cerraba con el Scrim, que en pantallas estrechas casi no se ve) */}
             <SidebarMenu items={sidebarItems} selectedId={selectedId} onSelect={handleSidebarSelect} collapseOnDismiss={false}
+              onToggleCollapse={closeMobileMenu} toggleLabel={closeMenuLabel}
               style={{ '--ds-drawer-size-expanded': '100%' }} />
           </div>
         </div>
