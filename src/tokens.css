@@ -2359,6 +2359,31 @@
   --ds-logo-bg-placeholder-generic:            var(--ds-bg-subtle);       /* logo/all/bg/placeholder/generic → bg/subtle */
   --ds-logo-border-radius-placeholder-generic: var(--ds-border-radius-sm); /* 4 — logo/all/borderRadius/placeholder/generic */
 
+  /* ══ COMPONENT TOKENS — Post-it (postIt/*) · 04/12 ══
+     Nota que se arrastra y ordena en un tablero (card sorting). El color solo
+     agrupa (una categoría), nunca dice un estado: lo dice el texto de Tag.
+     Fondos = superficies medium de marca y de estado, las mismas que el
+     backdrop de Shape Media. Texto en Default: el Subtle no llega a 4,5:1 sobre
+     estas superficies (≈ 4,0:1). */
+  --ds-post-it-primary-bg-generic:   var(--ds-bg-primary-medium);         /* postIt/primary/bg/generic → bg/surface/primary-medium */
+  --ds-post-it-secondary-bg-generic: var(--ds-bg-secondary-medium);       /* postIt/secondary/bg/generic → bg/surface/secondary-medium */
+  --ds-post-it-tertiary-bg-generic:  var(--ds-bg-tertiary-medium);        /* postIt/tertiary/bg/generic → bg/surface/tertiary-medium */
+  --ds-post-it-info-bg-generic:      var(--ds-bg-surface-info-medium);    /* postIt/info/bg/generic → bg/surface/info-medium */
+  --ds-post-it-success-bg-generic:   var(--ds-bg-surface-success-medium); /* postIt/success/bg/generic → bg/surface/success-medium */
+  --ds-post-it-warning-bg-generic:   var(--ds-bg-surface-warning-medium); /* postIt/warning/bg/generic → bg/surface/warning-medium */
+  --ds-post-it-padding-generic:       var(--ds-spacing-xl);  /* 16 — postIt/all/padding/generic */
+  --ds-post-it-gap-generic:           var(--ds-spacing-xs);  /* 4  — postIt/all/gap/generic (Tag → Title) */
+  --ds-post-it-gap-content-generic:   var(--ds-spacing-lg);  /* 12 — postIt/all/gap/content/generic (Header → Detail) */
+  --ds-post-it-border-radius-generic: var(--ds-border-radius-sm); /* 4  — postIt/all/borderRadius/generic */
+  --ds-post-it-border-radius-fold:    var(--ds-border-radius-xl); /* 12 — postIt/all/borderRadius/fold (esquina inferior derecha) */
+  --ds-post-it-bg-mix-hover:          var(--ds-opacity-hover-default);   /* postIt/all/bgMix/hover → opacity/hover/default */
+  --ds-post-it-border-color-focus-inner: var(--ds-borderColor-focus-inner); /* postIt/all/borderColor/focus-inner */
+  --ds-post-it-border-color-focus-outer: var(--ds-borderColor-focus-outer); /* postIt/all/borderColor/focus-outer */
+  --ds-post-it-border-width-focus:    var(--ds-border-width-lg); /* 2 — postIt/all/borderWidth/focus */
+  /* Sombra = la de Card (Effect Style Card/Shadow); Dragging añade una cuarta capa umbra-strong */
+  --ds-post-it-shadow:          0 5px 5px -3px var(--ds-opacity-shadow-umbra), 0 3px 14px 2px var(--ds-opacity-shadow-ambient), 0 8px 10px 1px var(--ds-opacity-shadow-penumbra);
+  --ds-post-it-shadow-dragging: 0 16px 24px -4px var(--ds-opacity-shadow-umbra-strong);
+
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Footer (footer/all/*) — 17/11/2026
      Bloque de cierre: enlaces, acción opcional, nota y ola decorativa.

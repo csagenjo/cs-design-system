@@ -3503,6 +3503,83 @@ Figma: 🟢 Image page → frame *Creating images* (`33139:283`), linked from *M
 - Don't use the caption as a replacement for alt
 
 
+## PostIt
+
+**Group:** Data
+**Figma:** 🟠 Post-it page → `Post-it` set (Color × State: 6 × 4) · board example and Dark Mode (04/12)
+**Code:** `src/components/PostIt.jsx` (atom)
+**Tokens:** `--ds-post-it-*` (`postIt/{color}/bg/generic`, `postIt/all/padding|gap|borderRadius|bgMix|borderColor|borderWidth/*`)
+
+A sticky note that people pick up, drag and sort on a board.
+
+## How to use
+
+### Designers · Figma
+
+**Pick it when**
+- People sort or group items on a board: card sorting, affinity maps, retros, a gallery of projects grouped by category
+
+**Don't pick it when**
+- The items are a list to scan or compare → List View or Table
+- The card links to a piece of work → Media Card
+- You need to show a status → Badge Highlight
+
+**Content**
+- Tag (Paragraph 14): the category · Title (Headline sm): the item · Detail (Paragraph 14): one line of data (role, place, year). Edit them on the exposed instances
+- Colour only groups notes: give each category one colour and always write the category in Tag. Never use colour alone, and never to say a state
+
+**States**
+- Default · Hover (veil) · Focus (double ring outside the note) · Dragging (picked up: deeper shadow)
+
+**Sizing**
+- Width 192 (the board sets it; two columns on phones) · height hugs the text · on a board, every note takes the height of the tallest one, so all fields are always readable · padding 16, Tag → Title 4, Header → Detail 12, folded corner 12 bottom right
+
+### Developers · React
+
+**Import**
+- `import { PostIt } from './components/PostIt'`
+
+**Props**
+- color 'primary'|'secondary'|'tertiary'|'info'|'success'|'warning' · tag · title · detail · titleLevel (1–6, 3 by default; size is always sm) · onOpen (makes it interactive) · dragging · id, className, style and any pointer handlers the board needs
+
+**Behaviour**
+- With onOpen the title is a `<button>` inside the heading and its area covers the whole note: a click anywhere on the note opens it, and screen-reader users still jump between notes by heading
+- The note never moves itself. The board moves it: drag with pointer, and a keyboard way to sort (buttons that group, or arrow keys), so nothing depends on dragging (WCAG 2.5.7)
+- Tell click from drag on the board (a few px of movement = drag) so dropping a note doesn't open it
+
+**Example**
+- `<PostIt color="info" tag="Cards" title="Card limits" detail="Mobile app · 2021" />`
+- `<PostIt color="primary" tag="Payments" title="Transfers" detail="Web · 2024" onOpen={() => open(id)} dragging={id === dragId} style={{ width: 192 }} />`
+
+**Tokens**
+- `--ds-post-it-{color}-bg-generic` · `--ds-post-it-padding-generic` · `--ds-post-it-gap-generic` · `--ds-post-it-gap-content-generic` · `--ds-post-it-border-radius-generic|fold` · `--ds-post-it-bg-mix-hover` · `--ds-post-it-border-color-focus-inner|outer` · `--ds-post-it-border-width-focus` · `--ds-post-it-shadow` · `--ds-post-it-shadow-dragging`
+
+### AI agents · Claude Code
+
+**Pick it when**
+- A brief asks for a board, card sorting, or items people can group and move
+
+**Rules**
+- One colour per category, the category always written in tag
+- Always give the board a non-drag way to sort and open notes
+- Same height for all notes on a board (the tallest), never cut text
+
+## Accessibility
+
+### Designers · Figma
+
+**Name**
+- The title names the note; annotate its heading level for the board (h3 under an h2 section by default)
+
+**Colour**
+- Text is Default on every colour: Subtle would fall to about 4.0:1 on these surfaces
+
+### Developers · React
+
+**Markup**
+- `<div>` with the heading (`h{titleLevel}`) and two `<p>`. With onOpen, a `<button>` inside the heading; focus ring on the note with `:has(:focus-visible)`
+- Forced colours: the note gets a 1 px CanvasText outline (no background or shadow there)
+
 ## Logo
 
 **Group:** Data

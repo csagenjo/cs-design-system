@@ -42,6 +42,7 @@ import { IconButton } from '../components/IconButton';
 import { Image, ImageExpandedView } from '../components/Image';
 import { Video } from '../components/Video';
 import { Logo } from '../components/Logo';
+import { PostIt } from '../components/PostIt';
 import { BottomNavigationItem } from '../components/BottomNavigationItem';
 import { BottomNavigation } from '../organisms/BottomNavigation';
 import { BottomSheet } from '../components/BottomSheet';
@@ -976,6 +977,18 @@ export default function Gallery({ mode, theme = 'retail' }) {
         <Row style={{ alignItems: 'center' }}>
           <Logo type="symbol" src={logoSymbolImg} alt="" />
           <Text>Company name</Text>
+        </Row>
+      </Section>
+
+      <Section name="PostIt">
+        <Row style={{ alignItems: 'stretch' }}>
+          {['primary', 'secondary', 'tertiary', 'info', 'success', 'warning'].map((c) => (
+            <PostIt key={c} color={c} tag="Category" title={`Card title ${c}`} detail="Detail text" style={{ width: 192 }} />
+          ))}
+        </Row>
+        <Row style={{ alignItems: 'stretch' }}>
+          <PostIt color="info" tag="Customer payments" title="Transfers between own accounts" detail="Mobile app · 2024" onOpen={() => {}} style={{ width: 192 }} />
+          <PostIt color="warning" tag="Back-office" title="Payment exceptions queue" detail="Internal tool · 2023" onOpen={() => {}} dragging style={{ width: 192 }} />
         </Row>
       </Section>
 
