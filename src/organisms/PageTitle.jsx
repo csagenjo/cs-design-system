@@ -1,6 +1,6 @@
 /**
  * PageTitle — Organismo
- * CS Design System · v2
+ * CS Design System · v2.1 (10/12/2026: `description`)
  *
  * Encabezado de página para Web. `__compact` (Mobile + Tablet) y `__wide`
  * (Desktop) se renderizan los dos y una media query a 1024 decide cuál se ve
@@ -32,6 +32,11 @@
  * `title` — siempre `<Headline level={1}>`: un solo h1 por página; el tamaño
  * por device lo pone Headline. Hace wrap, nunca se trunca.
  *
+ * `description` (v2.1, 10/12/2026) — una línea opcional bajo el título
+ * (Paragraph 16 subtle). Nunca dos: si no cabe se corta con "…" (solo a la
+ * vista; el lector de pantalla lee el texto entero). Aún no existe en el
+ * componente de Figma (deuda, docs/figma-twin-layouts.md).
+ *
  * `actions` — `[{ icon, label, onClick }]`, sin límite (Figma muestra 3). En
  * Mobile/Tablet solo el icono, con `label` como nombre accesible; en Desktop
  * Button con icono y `label`. (`ariaLabel` sigue valiendo como `label`.)
@@ -48,6 +53,7 @@ import { injectStyles } from '../components/_inputBase';
 import { Headline } from '../components/Headline';
 import { Link } from '../components/Link';
 import { Text } from '../components/Text';
+import { Paragraph } from '../components/Paragraph';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 
@@ -122,9 +128,22 @@ const css = `
   gap: var(--ds-page-title-desktop-gap-content);
   padding: var(--ds-page-title-desktop-padding-ver-content-generic) 0;
 }
-.ds-page-title__wide .ds-page-title__row > .ds-headline {
+.ds-page-title__wide .ds-page-title__row > .ds-page-title__heading {
   flex: 1 1 auto;
+}
+
+/* Título + descripción opcional (10/12). La descripción es una sola línea:
+   si no cabe se corta con "…" (solo a la vista; el texto entero sigue en el DOM). */
+.ds-page-title__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-page-title-gap-description-generic);
   min-width: 0;
+}
+.ds-page-title__description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ds-page-title__breadcrumb,
 .ds-page-title__breadcrumb-list,
@@ -196,7 +215,16 @@ function Breadcrumb({ items, ariaLabel = 'Breadcrumb' }) {
   );
 }
 
-export function PageTitle({ nav, title, actions = [], className, style }) {
+function Heading({ title, description }) {
+  return (
+    <div className="ds-page-title__heading">
+      <Headline level={1}>{title}</Headline>
+      {description && <Paragraph size="16" color="subtle" className="ds-page-title__description">{description}</Paragraph>}
+    </div>
+  );
+}
+
+export function PageTitle({ nav, title, description, actions = [], className, style }) {
   return (
     <div className={`ds-page-title ${className || ''}`} style={style}>
       {/* Mobile + Tablet */}
@@ -207,14 +235,14 @@ export function PageTitle({ nav, title, actions = [], className, style }) {
             {actions.map((a, i) => <IconButtonPlain key={i} icon={a.icon} label={actionLabel(a)} onClick={a.onClick} />)}
           </div>
         </div>
-        <Headline level={1}>{title}</Headline>
+        <Heading title={title} description={description} />
       </div>
 
       {/* Desktop */}
       <div className="ds-page-title__wide">
         {nav && nav.type === 'breadcrumb' && <Breadcrumb items={nav.items} ariaLabel={nav.ariaLabel} />}
         <div className="ds-page-title__row">
-          <Headline level={1}>{title}</Headline>
+          <Heading title={title} description={description} />
           <div className="ds-page-title__actions">
             {actions.map((a, i) => (
               <Button key={i} type="default" variant="tertiary" size="md" iconLeft={a.icon} onClick={a.onClick}>
