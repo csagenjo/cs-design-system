@@ -12,6 +12,7 @@
   "files": [
     "src/components",
     "src/organisms",
+    "src/layouts",
     "src/index.js",
     "src/tokens.css",
     "src/foundations.css"

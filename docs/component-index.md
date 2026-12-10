@@ -5,7 +5,7 @@ pieces, and then reads only their full entry in `docs/component-inventory.md`
 (props, sizing, accessibility). Pieces marked *internal* are not used on their
 own.
 
-Imports: atoms from `src/components/{Name}`, organisms from `src/organisms/{Name}`.
+Imports: atoms from `src/components/{Name}`, organisms from `src/organisms/{Name}`, page templates from `src/layouts/{Name}`.
 Or from the package: `import { Button } from 'cs-design-system'` (`src/index.js`, regenerated with `npm run index`). Screen-reader texts are in English and passed by prop.
 
 Media (Image, Video, ShapeMedia, Hero, MediaCard, ContentBlock, ErrorAndEmptyState, TopNavigation Featured): each entry in the inventory has an **Images** section. Stop and ask, never crop or invent, when: an image with readable text would go in a shape or a small frame · the image doesn't have the frame's ratio · a logo has a white background or empty margins · a video has no `.vtt`.
@@ -138,6 +138,8 @@ Media (Image, Video, ShapeMedia, Hero, MediaCard, ContentBlock, ErrorAndEmptySta
 | Accordion · AccordionGroup | Sections that open one by one | Long pages split into sections | One block that grows (Collapsible) |
 | Collapsible · CollapsibleIconButton | Expand / Collapse trigger | Showing more of one block in place | Several sections (AccordionGroup) |
 | Drawer | Side or top panel that collapses | Secondary panels and the sidebar | Modals (Dialog) |
+| ContentGroup | Card with a header (h2 + help, Show/Hide or one Button), a content slot and an optional notification + ButtonBar | Each block of a back-office page: a form section, a detail, a table group, the closing actions | Editorial sections of a content page (ContentBlock) · a raised panel without header (Card) · sections that open one at a time (AccordionGroup) |
+| BasicLayout *(template)* | Page frame of layout 1 · Basic: TopNavigation, collapsed SidebarMenu, PageTitle and a stack of up to 7 content groups | Details and forms in La Plataforma | Reports with filters, dashboards, step processes (layouts 2–6) · content pages (layout 7) |
 
 ## Foundations
 
