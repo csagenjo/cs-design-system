@@ -90,6 +90,7 @@ export * from './organisms/ButtonBar.jsx';
 export * from './organisms/CellActions.jsx';
 export * from './organisms/CheckboxGroup.jsx';
 export * from './organisms/Combobox.jsx';
+export * from './organisms/ContentGroup.jsx';
 export * from './organisms/ContentBlock.jsx';
 export * from './organisms/CountryPicker.jsx';
 export * from './organisms/CurrencyPicker.jsx';
@@ -109,3 +110,6 @@ export * from './organisms/SubstepNavigator.jsx';
 export * from './organisms/Table.jsx';
 export * from './organisms/Tabs.jsx';
 export * from './organisms/TopNavigation.jsx';
+
+// Plantillas de página (src/layouts/)
+export * from './layouts/BasicLayout.jsx';
