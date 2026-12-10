@@ -6,8 +6,14 @@ This is the base for step 5 of the project (the layout-generation agent): the
 agent reads `docs/component-index.md` to pick pieces and this file to place
 them on a page.
 
-Status (12/11/2026): analysis. No layout is built yet; gaps are listed at the
-end.
+Status (10/12/2026): layout 1 · Basic is built in code (`BasicLayout` +
+`ContentGroup`) and still has to become a component in Figma; layout 7 is a
+template in Figma, not built in code; layouts 2–6 are analysis only. Gaps are
+listed at the end.
+
+Templates live in `src/layouts/` (one per layout) and only hold the frame and
+its slots, never content. Their Figma twins are specified in
+`docs/figma-twin-layouts.md`.
 
 ## Shared skeleton
 
@@ -18,8 +24,9 @@ see below):
 |---|---|---|
 | Top bar | TopNavigation | Always present |
 | Side menu | SidebarMenu | Hidden (collapsed) by default. When shown: feature title is mandatory, up to 3 navigation levels, items with a chevron only show or hide their children (they don't navigate). Clicking the content area hides it (`collapseOnDismiss`) |
-| Page header | PageTitle | Breadcrumb on Desktop (`nav={{ type: 'breadcrumb' }}`). Title is always Headline level 1. Optional description of one line, never two |
+| Page header | PageTitle | Breadcrumb on Desktop (`nav={{ type: 'breadcrumb' }}`). Title is always Headline level 1. Optional description of one line, never two (`description`; if it doesn't fit it ends with "…") |
 | Content | the layout below | With the side menu shown, the content shrinks to the available width; it never goes under the menu |
+| Canvas | `layout/all/bg/generic` (→ bg/page) | Work area 24 top and bottom (`layout/all/paddingVer/workArea/generic`), 16 on the sides (`…/paddingHor/workArea/generic`) |
 
 Never show the side menu and the filters panel at the same time.
 
@@ -27,19 +34,30 @@ Never show the side menu and the filters panel at the same time.
 
 Four of the six layouts repeat the same block. We call it a **content group**:
 
-- Card (Basic)
-- Header: Headline level 2 + optional HelperText, and optionally a Collapsible
-  trigger ("Hide" / "Show") or a Button on the right
+- Card (Full, as in Figma and the first screens; this line said Basic before 10/12)
+- Header: Headline level 2 (size md) + optional HelperText, and optionally a
+  Collapsible trigger ("Show" / "Hide") or a Button on the right, never both
 - Body: a slot for a form, a detail (DescriptionList), a Table or Tabs with
   level-3 headings inside
-- Optional InlineNotification above the buttons
-- Optional ButtonBar at the end
+- Optional InlineNotification above the buttons (inside the ButtonBar when
+  there is one)
+- Optional ButtonBar at the end. A group with only the ButtonBar closes the
+  page (the "Actions" card of the Figma screens)
 
-Today it is composed by hand; see gap 2.
+Built in code as **ContentGroup** (`src/organisms/ContentGroup.jsx`, 10/12):
+padding 24, header → content → bar 24, title → help 8 (`contentGroup/all/*`).
+No component in Figma yet.
 
 ## 1 · Basic
 
 For details and forms.
+
+Status (10/12/2026): built in code as **BasicLayout**
+(`src/layouts/BasicLayout.jsx`); pending as a component in Figma (today:
+frames "Basic - Form" and "Basic - Form Expanded" on page "Basic - 1st trial").
+Measures follow "Supplier form · Cards · With errors": groups 24 apart and 16
+in from the work area on Desktop (8 below 1024), so the cards line up with the
+page title (`layout/basic/*`). `?screen=tabs` in `src/App.jsx` uses it.
 
 - Up to 7 content groups stacked vertically. Keep an eye on performance when
   a page holds many heavy components.
@@ -111,13 +129,24 @@ One main area with optional side panels.
 ## 7 · Article / Case study
 
 A long reading page about one piece of work or one topic: a case study, a
-project write-up, an article. Status (24/11/2026): proposal drawn in Figma for
-Desktop, Tablet and Mobile; not built in code. Only system components; what is
-new is how they are placed.
+project write-up, an article. Only system components; what is new is how they
+are placed.
+
+Status (10/12/2026): **template in Figma, not built in code.** Page "Content",
+frame and guidance only, no content:
+
+- `Layout · Article / Case study` (33236:1289): Layout = Desktop · Tablet ·
+  Mobile; slot Content for sections only.
+- `Article · Section` (33235:447): Layout = Text only · Split · Stacked, Media
+  position = Right · Left, Media = Single · Pair, Device = Desktop · Stacked.
+- `Article · Back bar` (33235:75).
+- Guide *How to use & Accessibility* (33238:1161), with a card for the
+  layout generator.
 
 ### Frame
 
-Top Navigation → Back bar → Hero (Shape) → Content → Footer.
+Top Navigation → Back bar → Hero (Shape) → Content. The layout has no footer:
+each site closes the page its own way.
 
 | Area | Piece | Rules |
 |---|---|---|
@@ -125,7 +154,6 @@ Top Navigation → Back bar → Hero (Shape) → Content → Footer.
 | Back bar | Link Small, icon left: "Back to …" (the list the page came from) | Absolute, right under the navigation (y = its height), over the Hero, so the Hero shape always touches the menu. Padding `layout/margin` on the sides and `spacing/xl` on top. In the DOM it comes before the Hero |
 | Header | Hero, variant shape | See *Header* |
 | Content | Sections stacked | Padding `layout/margin` (sides) and `layout/section` (top and bottom), width up to `layout/maxWidth`; `layout/section` between sections (48 · 64 · 80) |
-| Closing | Footer | Desktop / Stacked |
 
 ### Header
 
@@ -140,6 +168,9 @@ Top Navigation → Back bar → Hero (Shape) → Content → Footer.
   no buttons. No client → no actions.
 
 ### At a glance
+
+Portfolio content, not part of the template (gap 8): the template only places
+sections. Kept here as the pattern the portfolio uses.
 
 - Headline lg (h2) + the key facts of the work (for example: role, team,
   timeline, tools, outcome).
@@ -194,7 +225,7 @@ content (`Section · Our approach`).
 
 1. TopNavigation, Back bar (Link "Back to …"), Hero shape (eyebrow = type,
    h1, Paragraph 24, Shape Media with the work's illustration, optional Logo
-   in actions), Footer.
+   in actions). No footer: the site adds its own.
 2. At a glance: Headline lg + `<dl>` of facts, 3 / 2 / 1 columns.
 3. One section per topic: Headline xl h2 + Paragraph 20; choose Text only, Split
    (Media right / left, alternating) or Stacked (Media full width / pair) by
@@ -208,13 +239,13 @@ content (`Section · Our approach`).
 | # | Gap | Proposal |
 |---|---|---|
 | 1 | Filters: button with pressed state, applied-chips area, floating panel | New organism; reuse `_floating` (`useFlip`) and `_popoverDismiss` |
-| 2 | Content group, repeated in 4 layouts | New organism over Card + Headline + Collapsible + ButtonBar |
+| 2 | Content group, repeated in 4 layouts | **Closed (10/12) in code:** `ContentGroup` organism. Pending as a Figma component |
 | 3 | Table header: rows per page + count | Part of a table container organism, or a prop of Table |
 | 4 | Loading skeleton for tables | New atom (Skeleton) |
-| 5 | Layout grids: Basic stack, 3-column grid, 2/3 + 1/3 | Decide: templates in code (`src/layouts/`) or documented composition only |
-| 6 | PageTitle has no description prop | Add `description` (one line) |
-| 7 | Article: Back bar over the Hero (absolute under TopNavigation) | Decide: a prop of Hero (`backLink`) or a small page-level piece; today composed by hand |
-| 8 | Article: facts grid "At a glance" (3 / 2 / 1 columns, label + value) | New organism over Text + Paragraph as a `<dl>`, or reuse DescriptionList with a grid variant |
-| 9 | Article: section patterns (Text only, Split, Stacked) and the figure pair | Layout component (`src/layouts/`) or documented composition only (same decision as gap 5) |
+| 5 | Layout grids: Basic stack, 3-column grid, 2/3 + 1/3 | **Closed (10/12):** templates in code, one per layout in `src/layouts/` (`BasicLayout` first). The 3-column grid and 2/3 + 1/3 come with layouts 5 and 6 |
+| 6 | PageTitle has no description prop | **Closed (10/12) in code:** `description`, one line with an ellipsis. Pending in the Figma component |
+| 7 | Article: Back bar over the Hero (absolute under TopNavigation) | **Resolved in Figma (10/12):** `Article · Back bar` (33235:75). Pending in code |
+| 8 | Article: facts grid "At a glance" (3 / 2 / 1 columns, label + value) | **Out of the system (10/12):** portfolio content, not part of the template |
+| 9 | Article: section patterns (Text only, Split, Stacked) and the figure pair | **Resolved in Figma (10/12):** `Article · Section` (33235:447). Pending in code (a template in `src/layouts/`, as decided in gap 5) |
 | 10 | Article: DOM order of Split · Media left | Figma draws the figure first on Desktop and the text first in Stacked. Decide for code: figure first in the DOM (Stacked then needs CSS order to put text first) or text first (Desktop mirrors with CSS). Either way, reading order must match one of the two visual orders |
 | 11 | Article: headline levels | At a glance uses Headline lg and sections Headline xl, both h2: confirm the size difference is intended |
