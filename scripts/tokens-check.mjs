@@ -8,12 +8,14 @@
  * `$extensions["com.figma.aliasData"]`, o en una referencia DTCG `{a.b.c}`
  * cuando apunta a la misma colección.
  *
- * Comprueba tres cosas:
+ * Comprueba cuatro cosas:
  *   1. Todo alias resuelve: el destino existe en la colección a la que apunta.
  *   2. No hay valores sin enlace: solo Base guarda literales.
  *   3. No hay saltos de capa: cada colección solo apunta a la capa siguiente
  *      (Component → Mode | Device · Mode → Theme · Device → Theme · Theme → Base),
  *      salvo las excepciones escritas en tokens/layer-exceptions.json.
+ *   4. Los recuentos de docs/token-architecture.md (tabla entre las marcas
+ *      tokens:counts) cuadran con los exports. Solo avisa: no hace fallar.
  *
  * Uso: npm run tokens:check   (sale con código 1 si hay errores)
  */
@@ -119,6 +121,20 @@ for (const [set, s] of Object.entries(stats)) {
   console.log(`${set.padEnd(17)} ${String(s.tokens).padStart(4)} tokens · alias → ${t} · internos ${s.internal} · literales ${s.literal}`);
 }
 if (exceptions.length) console.log(`Excepciones documentadas: ${exceptions.length} (tokens/layer-exceptions.json)`);
+
+// recuentos documentados frente a los reales (aviso, no error)
+const countsFile = new URL('../docs/token-architecture.md', import.meta.url);
+const counts = readFileSync(countsFile, 'utf8').match(/<!-- tokens:counts -->([\s\S]*?)<!-- \/tokens:counts -->/)?.[1];
+if (!counts) {
+  console.log('\n⚠ Falta la tabla de recuentos (tokens:counts) en docs/token-architecture.md');
+} else {
+  const documented = Object.fromEntries([...counts.matchAll(/^\| (\w+) \| (\d+) \|/gm)].map(([, set, n]) => [set, Number(n)]));
+  const stale = Object.entries(stats).filter(([set, s]) => documented[set] !== s.tokens);
+  if (stale.length) {
+    console.log('\n⚠ Recuentos desactualizados en docs/token-architecture.md');
+    for (const [set, s] of stale) console.log(`  - ${set}: dice ${documented[set] ?? 'nada'}, hay ${s.tokens}`);
+  }
+}
 
 const sections = [
   ['Alias que no resuelven', errors.broken],

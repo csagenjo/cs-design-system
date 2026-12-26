@@ -4,6 +4,23 @@ Historia del proyecto, tal como estaba en `CLAUDE.md` hasta el 30/10/2026
 (§9 sprints y §10 deuda técnica, con todo lo ya resuelto). La deuda que sigue
 abierta está en `docs/tech-debt.md`.
 
+## Decisiones de alcance
+
+### PostIt — descartado como componente (26/12/2026)
+
+- **Qué era.** Un átomo con forma de nota adhesiva, hecho el 04/12/2026 para el tablero de card sorting del portfolio: 24 variantes (6 colores × 4 estados: Default, Hover, Focus y Dragging) y 15 tokens `postIt/*`, todos alias de tokens que ya existían. Quedó en la rama `feat/post-it` (PR #129), cerrada sin fusionar.
+- **Decisión.** No entra en el sistema. Es una pieza de ese tablero y, de momento, no tiene un lugar en el design system.
+- **Criterio.** Un componente entra cuando lo pide un caso real del sistema. Cada pieza cuesta mantenimiento: tokens, variantes, accesibilidad, documentación y una opción más entre las que elegir, también para el agente de layouts.
+- **Qué usar en su lugar.** Quien necesite una nota adhesiva la compone en su propio proyecto con los tokens del sistema.
+- **Cuándo revisarlo.** Si aparece un segundo caso fuera de ese tablero, por ejemplo una pantalla de producto con notas o tarjetas que se arrastran.
+- **Estado.** Ni `main` ni los tokens de Figma tienen restos. No confundir con las superficies de estado de Shape Media (30/11), que siguen en el sistema.
+
+### Documentación revisada (26/12/2026) — DesignOps
+
+- `README.md` y `CLAUDE.md` rehechos y más cortos. El detalle de las reglas pasa a `docs/component-rules.md`; la lista de piezas queda solo en `docs/component-index.md`, y las versiones, en `docs/component-notes.md`.
+- `docs/architecture.md` describe solo el estado actual. El diario de construcción (junio – septiembre) pasa a `docs/history/build-log.md`.
+- `docs/token-architecture.md`: recuentos, paleta, tipografía y line-heights al día. `npm run tokens:check` avisa cuando los recuentos no cuadran.
+
 ## Sprints
 
 ### 🔴 Sprint 1 — ✅ Completo (24/08/2026)

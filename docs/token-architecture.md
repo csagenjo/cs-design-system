@@ -1,33 +1,46 @@
 # Token Architecture — CS Design System
-*Estado: Retail ✅ · Youth Banking ✅ · Julio 2026*
+*Estado: Retail ✅ · Youth ✅ · 26/12/2026*
+
+## Recuento
+
+`npm run tokens:check` compara esta tabla con los exports de `tokens/` y avisa si no cuadra.
+
+<!-- tokens:counts -->
+| Colección | Tokens | Modos |
+|---|---|---|
+| Base | 189 | 1 |
+| Theme | 613 | Overall (Retail) · Youth |
+| Mode | 135 | Light · Dark |
+| Component | 984 | 1 |
+| Device | 120 | Mobile · Tablet · Desktop |
+<!-- /tokens:counts -->
+
+Los recuentos de las secciones de auditoría son los del día de cada auditoría.
 
 ## Cascada de colecciones
 
 ```
-Base (157)
-  └─ primitivos raw: hex, opacidades, dimensiones, tipografía
+Base
+  └─ valores en crudo: color, opacidad, dimensiones, tipografía, breakpoints
   └─ el código NUNCA los usa directamente
 
-Theme (873 por tema × 2 temas activos)
-  └─ mapea Base a roles semánticos POR TEMA
-  └─ 2 temas activos: Overall (Retail) · Youth
-  └─ Wholesale · Business · Private · Wireframe ELIMINADOS de la colección el 15/07/2026
-     (decisión abierta — pueden volver más adelante, o no; ver "Estado de temas")
-  └─ convenio: {rol}-light / {rol}-dark  (los dos valores posibles para el Mode)
-  └─ el código NUNCA los usa directamente
+Theme (Overall/Retail · Youth)
+  └─ da un rol semántico a cada valor de Base, por tema
+  └─ convenio: {rol}-light / {rol}-dark para Mode, {rol}-mobile|-tablet|-desktop para Device
+  └─ oculto en Figma: no se enlaza nunca directamente
 
-Mode (364 × 2 modos: Light/Dark)
-  └─ resuelve qué valor de Theme usar según modo UI activo
-  └─ tokens SIN sufijo de modo — semánticos puros
-  └─ EL LAYER QUE USA EL CÓDIGO → var(--ds-fg-primary), etc.
+Mode (Light · Dark)
+  └─ elige el valor de Theme según el modo activo
+  └─ tokens SIN sufijo de modo: fg/*, bg/*, borderColor/*, opacity/*
 
-Component (1038 · 41 accent/visited visibles · 997 hidden)
-  └─ tokens por componente, referencian SOLO Mode
-  └─ convenio: {componente}/{dispositivo}/{parte}/{propiedad}/{estado}
+Component
+  └─ tokens de cada componente: color → Mode, tamaño y espacio → Device
+  └─ convenio: componente/variante/propiedad/elemento/estado
+  └─ EL LAYER QUE USA EL CÓDIGO → var(--ds-button-bg-accent-filled), etc.
 
-Device (99 × 3: Mobile/Tablet/Desktop — mobile-first, Mobile = default)
-  └─ tipografía y espaciados responsivos · hereda de Theme {rol}-mobile|-tablet|-desktop
-  └─ capa paralela — no interviene en cascada de color
+Device (Mobile · Tablet · Desktop; mobile-first)
+  └─ tipografía, espaciado y layout · hereda de Theme
+  └─ capa paralela: no interviene en la cascada de color
 ```
 
 **Regla de oro:** `Component → Mode → Theme → Base`
@@ -44,28 +57,30 @@ Checkbox y Radio ya lo hacían así; desde 22/07 es regla explícita, no una exc
 
 ---
 
-## Base (157)
+## Base
 
 ### Paleta de color — 9 familias
 
 | Familia | Hex 500 | Rol Retail | Rol Youth |
 |---|---|---|---|
-| primary (teal) | #4BA9C0 | Hero CTA · superficies primarias | Soporte · acento |
-| secondary (magenta) | #E02C7C | Acento secundario | Hero CTA · superficies primarias |
-| tertiary (lavanda) | #B185C5 | Decorativo · containerShape | Decorativo · containerShape |
-| neutral | #7B8390 | Grises de interfaz | Igual |
-| info | #0287D0 | Quaternary · informativo | Igual |
-| error | #D53737 | Feedback error | Igual |
-| success | #4CAF50 | Feedback éxito | Igual |
-| warning | #FFAE0C | Feedback aviso | Igual |
-| annotation | #9747FF | Uso interno DS | Igual |
+| primary (teal) | #0A7C92 | Marca · CTA | Apoyo |
+| secondary (magenta) | #D61E74 | Apoyo | Marca · CTA |
+| tertiary (lavanda) | #8B619E | Decorativo | Igual |
+| neutral | #5E6672 | Grises de interfaz | Igual |
+| info | #0777B4 | Informativo · foco (700) | Igual |
+| error | #D23435 | Error | Igual |
+| success | #01831B | Éxito | Igual |
+| warning | #98670E | Aviso | Igual |
+| annotation | #9747FF (paso 100) | Uso interno del sistema | Igual |
 
-Cada familia: 11 pasos (50, 100–900, 950).
+Cada paso tiene un contraste fijo sobre blanco, igual en todas las familias de color (el 500, ≈ 4,9:1; neutral 500, 5,8:1).
+
+Cada familia: 11 pasos (50, 100–900, 950); annotation, solo 2 (50 y 100).
 
 ### Opacidades — dos familias distintas ⚠️ no mezclar
 
 **`color/opacity/black/*` y `color/opacity/white/*`** — type: color — fills con transparencia.
-- 4 niveles: 10% · 16% · 30% · 40%
+- Negro: 10 · 12 · 14 · 16 · 20 · 24 · 28 · 30 · 40 · 48 · 60 % (velos y sombras). Blanco: 10 · 16 · 30 · 40 %
 
 **`opacity/*`** — type: number — para `opacity` CSS del elemento completo.
 - 5 valores: 30 · 40 · 60 · 70 · 80
@@ -83,6 +98,8 @@ Cada familia: 11 pasos (50, 100–900, 950).
 | En código | `:root` | `[data-theme="youth"]` |
 
 ### Reducción de profundidad de color primary/secondary (15/07/2026)
+
+> Histórico: los hex de esta sección son anteriores a la paleta por contraste (octubre de 2026). Los actuales están en *Base*.
 
 Los roles de **texto/icono** primary y secondary se aclararon un paso hacia el `500` de su familia, en **Retail y Youth**, en light y dark. Regla aplicada por búsqueda+reemplazo en Figma sobre `primary-light/-dark` y `secondary-light/-dark`: lo que estaba en base alta (700 en primary, 600 en secondary) pasó a `500`. Valores reales del diff `tokens/Theme/`:
 
@@ -123,23 +140,18 @@ fg/icon/accent-primary-light · borderColor/accent-primary-light · bg/container
 
 ---
 
-## Mode (364 tokens × Light/Dark)
+## Mode
 
-Tokens semánticos que el código consume. Grupos principales:
+Tokens semánticos a los que apunta Component. Grupos:
 
-- `fg/*` — 208 tokens: texto e iconos
-- `bg/*` — 114 tokens: fondos y superficies
-- `borderColor/*` — 36 tokens: bordes
-- `opacity/*` — 6 tokens: overlays y hover
+- `fg/*` — texto e iconos
+- `bg/*` — fondos y superficies
+- `borderColor/*` — bordes
+- `opacity/*` — velos de hover, overlays y sombras
 
-### bg/hover tokens — semántica de color
+### `bg/hover-primary`
 
-`bg/hover-primary/secondary/tertiary` mapean a los tres acentos del sistema en versión muy suave:
-- `bg/hover-primary` → azul cielo (acento teal en hover de listas y filas)
-- `bg/hover-secondary` → rosa muy pálido (acento magenta)
-- `bg/hover-tertiary` → lila muy pálido (acento purple)
-
-Uso: Advanced Selector, Account Selector, Table rows.
+Único fondo de hover del sistema: azul muy claro, en filas y opciones que son la superficie (Checkbox, Radio, Selector, ListView, Tabs, Steps, Slider, filas de tabla). `hover-secondary` y `hover-tertiary` se borraron.
 
 ### bg/negative — ELIMINADO (01/07/2026)
 
@@ -210,7 +222,7 @@ Mismo valor en **light mode**, distinto en **dark mode** — existe en las tres 
 
 ---
 
-## Component tokens (926, colección "Component")
+## Component
 
 ### Estructura del nombre: la propiedad primero (16/11/2026)
 
@@ -898,7 +910,7 @@ Fila interactiva real (`<button>`), no un listado pasivo — confirmado por los 
 
 ---
 
-## Device tokens (99 × Mobile/Tablet/Desktop) — responsive real desde 28/09/2026
+## Device — responsive real desde 28/09/2026
 
 **Cadena:** `Device` (modo Mobile · Tablet · Desktop) → `Theme` (`{rol}-mobile|-tablet|-desktop`, mismo patrón que `{rol}-light|-dark` para Mode) → `Base`. Las variables sufijadas de Theme son la arquitectura, no redundancia — igual que las de color, están **ocultas y sin scope** (solo Device aparece en los pickers de Figma; enlazar Theme directo era lo que causó 75 saltos de capa).
 
@@ -912,6 +924,7 @@ Fila interactiva real (`<button>`), no un listado pasivo — confirmado por los 
 
 | Rol | Mobile | Tablet | Desktop |
 |---|---|---|---|
+| headline display | 40 | 48 | 64 |
 | headline 2xl (h1) | 32 | 40 | 48 |
 | headline xl (h2) | 28 | 32 | 36 |
 | headline lg (h3) | 24 | 28 | 32 |
@@ -920,34 +933,29 @@ Fila interactiva real (`<button>`), no un listado pasivo — confirmado por los 
 | headline xs (h6) | 16 | 19 | 19 |
 | subheadline xl / lg / md | 28 / 24 / 22 | 32 / 28 / 24 | 36 / 32 / 28 |
 | title xl / lg | 24 / 22 | 28 / 24 | 32 / 24 |
-| body lg | 22 | 24 | 28 |
-| body 2xs–md · label · annotation · subheadline xs/sm · title sm/md | constantes | | |
+| body 2xs–lg (12–24) · label · annotation · subheadline xs/sm · title sm/md | constantes | | |
 
 Primitivos nuevos en Base: `typography/fontSize/22`, `typography/fontSize/40`.
 
 ### Line-height emparejado por rol (`lineHeight/{familia}/{tamaño}`; en Figma `fontLheight/*` hasta el 12/11)
 
-Un token de line-height **por cada** `fontSize/*` (27), no una escala genérica: si el tamaño cambia por device, su line-height cambia con él. Los 9 genéricos `lineHeight/3xs…3xl` se retiraron (y sus 27 variables Theme).
-
-- **Texto de lectura** (body, label, annotation, title): 1.5 × tamaño.
-- **Headline / subheadline**: 1.25 × tamaño (regla única de titulares, 29/09 — antes cada nivel tenía una proporción distinta, de 1.13 a 1.33, ajustada a mano).
-- **Ambos redondeados al múltiplo de 4 más cercano (empate → abajo), sin decimales** (29/09). Rejilla de 4 para tipografía dentro de la de 8 del layout — mismo criterio que Material/Carbon/Atlassian: dos líneas siempre suman múltiplo de 8, y 4 evita el aire excesivo que daría 8 en textos pequeños. Elimina el 28.5 (subpíxel: renderiza a 28 o 29 según posición) y los 18/21/33/42 fuera de rejilla.
+Un token de line-height **por cada** `fontSize/*`, no una escala genérica: si el tamaño cambia por device, su line-height cambia con él. Todos son **múltiplos de 8** desde el 13/11 (ver *Rejilla de 8 estricta*). Los primitivos de Base se nombran por su valor (`typography/lineHeight/24`).
 
 | Tamaño | Lectura | Titulares |
 |---|---|---|
 | 12 | 16 | — |
-| 14 | 20 | — |
-| 16 | 24 | 20 |
-| 19 | 28 | 24 |
-| 22 | 32 | 28 |
-| 24 | 36 | 28 |
-| 28 | 40 | 36 |
+| 14 | 24 | — |
+| 16 | 24 | 24 |
+| 19 | 32 | 24 |
+| 20 | 32 | — |
+| 22 | 32 | 32 |
+| 24 | 32 (body) · 40 (title) | 32 |
+| 28 | 40 | 40 |
 | 32 | 48 | 40 |
-| 36 | — | 44 |
+| 36 | — | 48 |
 | 40 | — | 48 |
-| 48 | — | 60 |
-
-Primitivos de line-height en Base **nombrados por valor** (`typography/lineHeight/24`), igual que `typography/fontSize/*` — antes eran escalones (`50`=18 … `800`=72) sin relación con el valor. Escala final: 16 · 20 · 24 · 28 · 32 · 36 · 40 · 44 · 48 · 60 (todos múltiplos de 4).
+| 48 | — | 64 · 56 (display en Tablet) |
+| 64 | — | 72 |
 
 Re-enlace en Figma: ~1.600 nodos de texto + 121 overrides de instancia. **Lección real:** `setBoundVariable('lineHeight')` a nivel de nodo NO sustituye un binding de rango ya existente (el nodo queda con 2 entradas y el segmento sigue usando la vieja) — usar `setRangeBoundVariable(start, end, …)` por segmento.
 
