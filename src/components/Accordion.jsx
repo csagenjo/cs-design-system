@@ -14,9 +14,9 @@
  * mecanismo de `Border`/`Last` seguía haciendo falta — este es el estado
  * final, confirmado en vivo, no asumido.)
  *
- * Sesión de limpieza real de Figma antes de escribir este átomo — 2 fugas
- * de IP encontradas y corregidas (fuente literal filtrada en el título,
- * color de borde enlazado a una librería externa ya irresoluble), una
+ * Sesión de limpieza de Figma antes de escribir este átomo — 2 enlaces
+ * corregidos (fuente del título sobreescrita a mano, color de borde
+ * enlazado a una librería externa ya irresoluble), una
  * inconsistencia real (el borde superior faltaba en 3 de los 8 estados),
  * y una simplificación real de tokens (no solo bindings corregidos, a
  * petición de Carol). Ver CLAUDE.md §9 para el detalle completo.

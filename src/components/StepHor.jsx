@@ -14,7 +14,7 @@
  * `showLeftConnector`/`showRightConnector` NUNCA quitan el hueco del lado
  * oculto (usan `visibility: hidden`, no `display: none`) — en el primer
  * paso de una cadena, el hueco vacío a la izquierda es lo que da el margen
- * de entrada correcto (visto en la referencia de Sistema Origen), no un
+ * de entrada correcto, no un
  * `Node` pegado al borde.
  *
  * USO (nunca aislado — ver StepIndicatorLarge):

@@ -16,7 +16,7 @@ técnica". Al cerrar un punto: se borra de aquí y se apunta en el changelog.
 
 - **Área de foco de Button / Icon Button en otros componentes.** Las instancias crecieron 8 px (08/10). Revisar cada padre (TopNavigation, PageTitle…; InlineNotification revisado 10/11; Collapsible revisado 12/11: el área la pone el Button anidado y no hay gap que restar: Figma ya cuenta el área en el Button Container); si un gap se diseñó con el botón pegado al borde, restar 4 en el token del padre, nunca quitar el área.
 - **Drawer: icono + título en la misma fila del toggle.** Hoy el título de SidebarMenu va como primera línea del contenido.
-- **Tamaño 19 heredado de Sistema Origen.** body/md pasó a 20 (17/11), pero `typography/fontSize/19` sigue en label/lg, headline/sm (móvil), headline/xs (desktop), subheadline/sm y title/md. Llevarlos a la escala de 4 (20) en la tanda 2 o 3 de la rejilla de 8.
+- **Tamaño 19 fuera de escala.** body/md pasó a 20 (17/11), pero `typography/fontSize/19` sigue en label/lg, headline/sm (móvil), headline/xs (desktop), subheadline/sm y title/md. Llevarlos a la escala de 4 (20) en la tanda 2 o 3 de la rejilla de 8.
 - **SidebarMenu: límites conocidos.** Colapsado oculta el árbol entero (sin vista solo iconos con tooltip) y no tiene slot de pie (perfil, salir, versión).
 
 ## Tokens
@@ -31,10 +31,10 @@ técnica". Al cerrar un punto: se borra de aquí y se apunta en el changelog.
 - **No hay token de font-family en código (17/11).** Figma tiene `fontFamily/default` (Nunito) y `fontFamily/narrow`, pero `tokens.css` no expone ninguna `--ds-font-family-*`: los componentes heredan la fuente de la página y cada app la declara a mano (el portfolio pone `'Nunito Variable'` en `body`). Añadir `--ds-font-family-default` (y `narrow` si llega a tener uso) desde Device, como el resto de la tipografía, y aplicarlo en la raíz de cada componente o en `foundations.css`. Decidir también cómo se carga la fuente (el sistema no la empaqueta).
 - **El rosa de la forma del Hero va en un tema Portfolio (17/11).** `hero/all/bg/backdrop/generic` apunta a `bg/surface/secondary-medium`: rosa en Retail (`#FED8E8`, dark `#631C39`), pero con `data-theme="youth"` pasa a teal (`#CBE7EE`), porque Youth intercambia primary↔secondary. El rosa es la marca del portfolio, no del sistema: crear un tema **Portfolio** en Theme (con su paleta secondary) y aplicarlo con `<html data-theme="portfolio">` en el portfolio, en lugar de depender de que Retail sea rosa. Mismo caso para la fuente (punto anterior) si el portfolio llega a usar otra.
 
-## Figma e IP
+## Figma
 
-- **Sección `Web - Sistema Origen (Copy)`.** 6 component sets antiguos que no son nuestros. Revisar y archivar.
-- **Copia de la librería de Sistema Origen en la cuenta de Figma.** Revisar y archivar.
+- **Sección antigua con 6 component sets sin uso.** Revisar y archivar.
+- **Copia de una librería antigua en la cuenta de Figma.** Revisar y archivar.
 - **Barrido de `Placeholder/Placeholder` y `Notification Count`.** Descripciones con un enlace externo que hay que quitar; solo se limpió Description List.
 - **Instancia suelta de `Image`** en la página 🟢 Image, fuera de cualquier frame. Confirmar si se borra.
 - **Filete `borderColor/elevated` en el resto de superficies flotantes** (Dialog, Drawer primary): en dark su sombra negra no se ve. Ya lo llevan la Card Basic (11/11), Popover Sheet y el Picker de Combobox, Country y Currency (12/11).

@@ -441,18 +441,16 @@ real y coincide exacto con `size/8` en las 4 variantes, así que se usó tal cua
 
 ```
 progressBar/all/bg/indicator/generic  → bg/surface/secondary  (mismo color en Default Y onColor —
-                                                                  A PROPÓSITO, confirmado contra
-                                                                  Sistema Origen, no un bug)
+                                                                  a propósito, no un bug)
 progressBar/all/bg/default       → bg/page   (❌ era esto)  → bg/subtle   (✅ corregido)
 progressBar/all/bg/onColor       → bg/default (❌ era esto — invierte) → bg/onColor (✅ fijo)
 progressBar/all/fg/text/generic       → fg/default  (Label Y Helper text comparten el mismo color)
 ```
 
-**El hallazgo que cambió el diagnóstico:** el archivo real de Sistema Origen (no la copia limpia de IP)
-muestra que la propiedad de variante se llama literalmente `Secondary` en el panel de Variants, pero la
-documentación de esa misma página la describe como `onPrimary` — una inconsistencia que ya existía en el
-sistema de referencia, no introducida al limpiarlo. Con ese dato, el indicator compartido entre variantes
-dejó de parecer un bug: Sistema Origen renderiza el mismo color de indicator en las dos columnas, a
+**El hallazgo que cambió el diagnóstico:** en el diseño de partida
+la propiedad de variante se llama literalmente `Secondary` en el panel de Variants, pero la
+documentación de esa misma página la describe como `onPrimary` — una inconsistencia que ya venía de antes. Con ese dato, el indicator compartido entre variantes
+dejó de parecer un bug: las dos columnas usan el mismo color de indicator a
 propósito — el eje real siempre fue "¿sobre qué superficie va este progress bar?", no un color de marca
 alternativo. Carol renombró la variante a `onColor` (mejor que `onPrimary`: sirve para cualquier superficie
 de color, no solo teal — mismo criterio que `fg/icon/onColor`, §5).
@@ -531,7 +529,7 @@ se veía como un gris casi transparente en vez de un negro aclarado). El anillo 
 técnica real de Checkbox (2 capas con auto-layout+hug, sin posiciones fijas) — el primer intento se hizo por
 error en un nodo huérfano fuera del component set real, detectado por Carol y corregido.
 
-### Accordion — 2 fugas de IP reales, no solo tokens mal nombrados (08/09/2026)
+### Accordion — una fuente y un borde mal enlazados (08/09/2026)
 
 ```
 accordion/all/title/fg/generic      → fg/default   (#050506) — título, correcto
@@ -540,7 +538,7 @@ accordion/all/icon/fg/generic       → fg/default   (#050506) — chevron, corr
 accordion/all/title/borderTopColor/generic     → ❌ ID de variable con formato de
                                                     librería EXTERNA, ya irresoluble
                                                     (getVariableByIdAsync → null).
-                                                    Valor cacheado #0d0804, no coincide
+                                                    Valor cacheado que no coincide
                                                     con el negro estándar del sistema
                                                 → ✅ reenlazado a borderColor/default
                                                     (#9AA1AA) — mismo token que ya usa
@@ -555,7 +553,7 @@ accordion/all/button/bg/pressed     → nombrado como color, se consume como opa
 A diferencia de todos los componentes anteriores de esta sesión, aquí no bastaba con revisar a qué Variable
 apunta cada binding — el `fontFamily/default` del texto del título SÍ tenía la Variable correcta enlazada
 (confirmado siguiendo su cadena de alias completa hasta `Nunito`), pero el `fontName` REAL renderizado en el
-nodo era `{family: "<tipografía de La Empresa>", style: "Bold"}` — el nombre real de una tipografía de una empresa real. Figma
+nodo era una fuente ajena al sistema. Figma
 permite sobreescribir manualmente la fuente de un nodo de texto sin romper el binding de su Variable, así
 que el token "parece" correcto mirando solo el panel de Variables — hace falta comprobar la propiedad
 `fontName` real del nodo, no solo su binding. Barrido completo de los 12 nodos de texto del componente por
@@ -680,7 +678,7 @@ accountSelector/all/root/borderColor/focus-inner    ← no bloqueante
 
 `.Parts` de Pagination se reconstruyó desde cero: cada parte tenía estructura interna distinta (Link anidado, Frame duplicado, sin fondo…) y ahora comparten contenedor 32×32 → fondo (si aplica) → contenido, sin envoltorios extra.
 
-**Renombrado de tokens — nombres cruzados heredados de Sistema Origen, ya corregidos para coincidir con el Part real:**
+**Renombrado de tokens — nombres cruzados del diseño de partida, ya corregidos para coincidir con el Part real:**
 
 | Antes | Ahora | Es |
 |---|---|---|
@@ -829,10 +827,10 @@ Figma modela `Description List` como 8 "Variants" (Text/Not Filled/Badge/Link+Ic
 
 Tokens `--ds-descriptionlist-*`: `label-fg-generic` (`#050506`), `valuetext-fg-generic` (`#050506`) / `-subtle` (`#9AA1AA`, estado "Not Filled"), `accountname-fg-generic` (`#050506`), `iban-fg-generic` (`#9AA1AA`), `helpertext-fg-generic` (`#9AA1AA`). El JSON también trae `descriptionList/all/{title,amount,iconAccount}/*` — **no se construyeron como tokens del organismo**: `title` lo aporta `SectionHeader` compuesto, `amount` lo aporta `AmountView` compuesto — construir tokens propios habría duplicado lo que esos átomos ya resuelven.
 
-### Fuga de IP encontrada dentro de la propia librería "CS - Design System"
+### Descripciones de Figma con enlaces externos
 
-Dos casos, ninguno en la copia de Sistema Origen ya fichada — dentro del archivo activo, invisibles sin expandir cada variante:
-- Icono `check` (Checkmark List): enlace de documentación con el dominio real de Sistema Origen en el campo de descripción del componente.
+Dos casos, invisibles sin expandir cada variante:
+- Icono `check` (Checkmark List): enlace a una documentación externa en el campo de descripción del componente.
 - Icono `Placeholder/Placeholder` (Description List, variante Account): el mismo ítem ya apuntado en la deuda técnica del 14/07, resuelto aquí para esta instancia concreta (ver `CLAUDE.md` §10 — el barrido completo de las 52 páginas buscando otras instancias sigue sin repetirse).
 
 Ambos corregidos en Figma antes de tocar código.
@@ -916,7 +914,7 @@ Fila interactiva real (`<button>`), no un listado pasivo — confirmado por los 
 
 - **Orden mobile-first**: Mobile es la 1ª columna = modo por defecto (Figma no permite otro default que el primero). Desktop = valores históricos del sistema (back-office).
 - **Cada modo tiene su propia variable en Theme**, aunque hoy valga lo mismo que otro modo — cambiar un valor por device nunca obliga a tocar la estructura.
-- **Una sola librería, device = modo**: nada de librerías por dispositivo (el problema que tenía La Empresa con 3 librerías separadas).
+- **Una sola librería, device = modo**: nada de librerías por dispositivo.
 
 **Antes (auditoría 28/09):** 80 de 81 tokens valían lo mismo en Mobile y Desk; `Generic` era copia literal de `Desk`; con Mobile por defecto, la variante Desktop de Page Title renderizaba el h1 a 32 en vez de 48.
 
@@ -1102,7 +1100,7 @@ Confirmado que `Selector List Item` (component set `3347:7310`) ya soportaba `Ri
 
 **Dos limpiezas de Figma antes de CODE:** 6 tokens de padding fragmentados y sin `boundVariables` real (`paddingHor/top-generic`, etc., los 6 valen 8) consolidados en un único `popoverSheet/all/padding/generic` — un séptimo huérfano (`paddingHor/bottom-generic`) apareció solo en un segundo barrido; y un namespace `web` sin sentido (el componente no tiene ningún eje Device real), renombrado a `all`.
 
-**Fuga de IP real, más seria que las de padding — sombra enlazada EN VIVO a la librería real de La Empresa** (no una referencia rota, como `Dialog/DialogShadow` — `getStyleByIdAsync` la resolvía con normalidad porque seguía conectada de verdad a un archivo externo). Creado un estilo local nuevo, `Popover Sheet/Shadow`, reasignado a las 12 `Shadow Frame`, verificado por dato (`remote: false`).
+**Sombra enlazada en vivo a una librería externa** (no una referencia rota, como `Dialog/DialogShadow` — `getStyleByIdAsync` la resolvía con normalidad porque seguía conectada de verdad a un archivo externo). Creado un estilo local nuevo, `Popover Sheet/Shadow`, reasignado a las 12 `Shadow Frame`, verificado por dato (`remote: false`).
 
 **`root`/`pointer` bg pasaron de `bg/default` a `bg/container`** — mismo bug de superficie elevada ya cazado en la familia Cell (agosto), esta vez en el panel flotante de Combobox/Country Picker también — corregido en Figma y en `tokens.css` para los tres a la vez.
 

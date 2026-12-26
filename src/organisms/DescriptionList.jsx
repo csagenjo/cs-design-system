@@ -1,5 +1,5 @@
 /**
- * DescriptionList — Organismo (UIKit Plataforma)
+ * DescriptionList — Organismo
  * CS Design System · v2 (27/10/2026: alineado 1:1 con Figma)
  *
  * Lista de descripción (pares label/valor). Figma: set `Description List`

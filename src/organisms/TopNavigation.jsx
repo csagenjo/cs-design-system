@@ -3,16 +3,14 @@
  * CS Design System · v1.2
  *
  * Barra de navegación principal para Web (genérico — no ata a un consumidor
- * concreto, mismo criterio que Page Title). Reemplaza las 576 variantes
- * combinatorias de la librería de origen (iOS/Android × Device × Left/Right
- * Panel — Sistema Origen nunca construyó una versión Web) por un puñado de
- * props reales.
+ * concreto, mismo criterio que Page Title). Un puñado de props
+ * en lugar de una variante por cada combinación.
  *
  * RESPONSIVE DE VERDAD, no un componente por breakpoint: las dos capas
  * (`__desktop`/`__collapsed`) se renderizan las dos siempre, y una media
- * query (`--ds-top-navigation-breakpoint`) decide cuál se ve — igual de
- * simple que decidió Carol para no repetir el problema de Sistema Origen
- * (imposible hacer responsive de verdad con esa arquitectura de variantes).
+ * query (`--ds-top-navigation-breakpoint`) decide cuál se ve — la
+ * opción simple, decidida por Carol: con una variante por combinación no se
+ * puede hacer responsive de verdad.
  *
  * Por encima del breakpoint: Logo (slot libre) + fila de `TabItem`
  * (`size="l"`, sin límite de items) + `Button` de acción (opcional, `action`). Un item
@@ -26,8 +24,8 @@
  *
  * `flydown` — array de `{ groupTitle?, links }`, SIN límite de columnas ni
  * de enlaces por columna (composición libre, no variantes — mismo criterio
- * que CellActions/StepIndicatorLarge). `groupTitle` es opcional: referencia
- * real de Carol (La Plataforma) confirma flydowns reales con 1 a 6+ columnas, de
+ * que CellActions/StepIndicatorLarge). `groupTitle` es opcional: los
+ * casos de uso reales tienen flydowns de 1 a 6+ columnas, de
  * 1 a 7+ enlaces cada una, y al menos un caso sin título de grupo en
  * absoluto (lista plana).
  *
@@ -56,8 +54,8 @@
  * salta de columna en cuanto se queda sin alto (`break-inside: avoid` por
  * grupo) en vez de crecer sin límite. `--ds-top-navigation-height-flydown`
  * es aproximado a propósito ("de un vistazo"), no una garantía matemática
- * para cualquier volumen de contenido — pensado para el rango real visto en
- * La Plataforma (hasta ~6 grupos, ~7 enlaces cada uno).
+ * para cualquier volumen de contenido — pensado para el rango habitual
+ * (hasta ~6 grupos, ~7 enlaces cada uno).
  *
  * Por debajo del breakpoint: Logo + `IconButton` (Menu) — SIN botón de
  * salir aparte. El IconButton abre `SidebarMenu` (ya construido) sobre un
@@ -183,8 +181,8 @@ const css = `
      column-fill:auto) hacen que el CONTENIDO fluya y salte de columna en
      columna en cuanto se queda sin alto — nunca scroll, nunca crece
      indefinido. Aproximado a propósito ("de un vistazo"), no es garantía
-     matemática para cualquier volumen — pensado para el rango real visto en
-     La Plataforma (hasta ~6 grupos, ~7 enlaces cada uno). */
+     matemática para cualquier volumen — pensado para el rango habitual
+     (hasta ~6 grupos, ~7 enlaces cada uno). */
   max-height: var(--ds-top-navigation-height-flydown);
   column-width: var(--ds-top-navigation-width-flydown-column);
   column-gap: var(--ds-top-navigation-gap-flydown-column-generic);

@@ -760,7 +760,7 @@ Known gaps: none.
 
 The closing actions of a screen: forms, step processes, search panels and
 detail views. It fixes the order and the style of each button so every
-screen in La Plataforma reads the same.
+screen reads the same.
 
 ## How to use
 
@@ -2210,7 +2210,7 @@ pages, footers and secondary navigation.
 
 **When to use**
 - Several related destinations stacked: "Quick access", "Related documents".
-- Main navigation of La Plataforma → Top Navigation or Sidebar Menu.
+- Main navigation of the app → Top Navigation or Sidebar Menu.
 
 **Properties**
 - `Size` → Extra-small · Small · Medium · Large (the list icon matches the link size).
@@ -4951,7 +4951,7 @@ The header of a page: its only h1, a way back or out, and up to three page-level
 ### AI agents · Claude Code
 
 **Pick it when**
-- Any page of La Plataforma: exactly one per page, at the top
+- Any back-office page: exactly one per page, at the top
 
 **Don't pick it when**
 - Section titles inside the page → SectionHeader or Headline level 2+
@@ -5117,7 +5117,7 @@ A side or top panel that can collapse to a rail; the frame of Sidebar Menu.
 
 **When to use**
 - A side (or top) panel that holds navigation or tools and can collapse to a rail to give the page more room
-- Navigation of La Plataforma → Sidebar Menu (built on Drawer) · temporary content over the page → Dialog or Popover Sheet
+- Navigation of the app → Sidebar Menu (built on Drawer) · temporary content over the page → Dialog or Popover Sheet
 
 **Properties**
 - Style → Dismissable (opens and closes) · Standard (always open, the icon is a free slot)
@@ -5155,7 +5155,7 @@ A side or top panel that can collapse to a rail; the frame of Sidebar Menu.
 - A persistent side area that can collapse
 
 **Don't pick it when**
-- Main navigation of La Plataforma → SidebarMenu (already uses Drawer)
+- Main navigation of the app → SidebarMenu (already uses Drawer)
 - Content that must interrupt → Dialog
 
 **Composition rules**
@@ -5300,14 +5300,14 @@ A bar of 3 to 5 destinations at the bottom of a phone screen: icon, label and an
 **Code:** `src/organisms/SidebarMenu.jsx`
 **Tokens:** `--ds-sidebar-menu-*` (`sidebarMenu/all/*`)
 
-The side navigation of La Plataforma, up to three levels.
+The side navigation of a back-office app, up to three levels.
 
 ## How to use
 
 ### Designers · Figma
 
 **When to use**
-- The main side navigation of La Plataforma: up to 3 levels (Parent · Child · Grand son)
+- The main side navigation of the app: up to 3 levels (Parent · Child · Grand son)
 - Navigation between pages at the top → Top Navigation · views of the same page → Tabs
 - Mobile and tablet (< 1024 px): it is also the menu of Top Navigation Collapsed — the same sections, opened from the menu button in a modal panel (see TopNavigation)
 
@@ -5966,7 +5966,7 @@ The top bar of every page: logo, main sections with optional mega-menu, Log out;
 ### Designers · Figma
 
 **When to use**
-- The top bar of every page of La Plataforma on the web: logo, main sections and Log out
+- The top bar of every page of the app on the web: logo, main sections and Log out
 - Below 1024 px (mobile and tablet) it collapses to logo + menu button that opens the Sidebar Menu in a modal panel — see SidebarMenu → "Inside Top Navigation Collapsed"
 
 **Properties**
@@ -7199,7 +7199,7 @@ import { BasicLayout } from './layouts/BasicLayout';
 ### AI agents · Claude Code
 
 **Pick it when**
-- A detail or form page of La Plataforma (layout 1)
+- A detail or form page (layout 1)
 
 **Don't pick it when**
 - Filters, dashboards or step processes → layouts 2–6 (not built yet)

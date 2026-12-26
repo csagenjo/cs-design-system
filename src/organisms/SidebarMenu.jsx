@@ -2,18 +2,14 @@
  * SidebarMenu — Organismo
  * CS Design System · v1.0
  *
- * Menú lateral de navegación para La Plataforma (UIKit Plataforma) — hasta 3
+ * Menú lateral de navegación para back-office — hasta 3
  * niveles de profundidad (Parent → Child → Gran son). Compone `Drawer`
  * (carcasa colapsable — riel de icono ↔ panel ancho, ya construido) +
  * `ListView` (cada fila del árbol, ya construido) — cero átomo nuevo,
  * mismo criterio que Country Picker/Combobox reutilizando SelectorListItem.
  *
- * Referencia de comportamiento: la plantilla "PO-Sidebar menu" que Carol ya
- * tiene en el UI Toolkit de Apps Internas (archivo aparte, sin limpiar de
- * IP) — se usó solo para entender estructura/comportamiento (3 niveles,
- * icono+chevron, fila seleccionada con acento), NUNCA se copió ningún valor
- * literal de ese archivo (colores/fuente reales de La Empresa) a este
- * organismo — todo pasa por los tokens `--ds-*` ya existentes.
+ * Comportamiento: 3 niveles, icono + chevron y fila seleccionada con acento.
+ * Todos los valores pasan por los tokens `--ds-*` ya existentes.
  *
  * `title` — el nombre de la feature/building block seleccionada en el menú
  * principal. Ese menú principal AÚN NO EXISTE en el catálogo — de momento es
