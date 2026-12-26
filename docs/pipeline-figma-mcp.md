@@ -73,8 +73,9 @@ Pantallas (página "Supplier form"):
   componente y el código usan Accent). Corregido en las 7 instancias (16/11).
   Es justo lo que la regla de instancias anidadas evita: el conector lee el
   override y lo da por diseño.
-- **Fondo de página:** no hay token de componente para el lienzo de la pantalla;
-  el banco usa `bg/page`. Lo resolverían las plantillas de layout (paso 5).
+- **Fondo de página:** no había token de componente para el lienzo de la pantalla;
+  el banco usaba `bg/page`. **10/12:** resuelto con la plantilla BasicLayout
+  (`layout/all/bg/generic` → bg/page); `?screen=tabs` ya la usa.
 - **Plantilla de Vite:** `#root` limitaba el ancho a 1126. El banco lo anula.
 
 ## Comportamiento añadido (Tabs)

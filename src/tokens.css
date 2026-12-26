@@ -2195,6 +2195,32 @@
   --ds-card-shadow:         0 5px 5px -3px var(--ds-opacity-shadow-umbra), 0 3px 14px 2px var(--ds-opacity-shadow-ambient), 0 8px 10px 1px var(--ds-opacity-shadow-penumbra);
 
   /* ══════════════════════════════════════════════════════════════════════════
+     COMPONENT TOKENS — ContentGroup (contentGroup/all/*) — 10/12/2026
+     Bloque repetido de los layouts 1–4: Card + cabecera (Headline h2, HelperText,
+     Collapsible o Button) + slot + ButtonBar. Medidas de "Supplier form · Cards"
+     (32924:574). PENDIENTE de crear en Figma (colección Component) y exportar.
+     ══════════════════════════════════════════════════════════════════════════ */
+  --ds-content-group-padding-generic:         var(--ds-spacing-2xl); /* 24 — contentGroup/all/padding/generic */
+  --ds-content-group-gap-generic:             var(--ds-spacing-2xl); /* 24 — contentGroup/all/gap/generic: cabecera → cuerpo → barra */
+  --ds-content-group-gap-header-generic:      var(--ds-spacing-md);  /* 8  — contentGroup/all/gap/header/generic: título → ayuda */
+  --ds-content-group-padding-hor-header-generic: var(--ds-spacing-xs); /* 4 — contentGroup/all/paddingHor/header/generic: alinea el texto con el área de foco de los campos */
+  --ds-content-group-gap-action-generic:      var(--ds-spacing-xl);  /* 16 — contentGroup/all/gap/action/generic: cabecera ↔ Collapsible/Button */
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     COMPONENT TOKENS — Layouts (layout/all/*, layout/basic/*) — 10/12/2026
+     Plantillas de página (src/layouts/). `all` = esqueleto común de los
+     layouts 1–6; `basic` = layout 1. Medidas de "Supplier form · Cards"
+     (32927:2024). PENDIENTE de crear en Figma (colección Component) y exportar.
+     No confundir con los Device layout/margin|gutter|… (--ds-layout-margin…).
+     ══════════════════════════════════════════════════════════════════════════ */
+  --ds-layout-bg-generic:                       var(--ds-bg-page);     /* layout/all/bg/generic — lienzo de la página */
+  --ds-layout-padding-ver-work-area-generic:    var(--ds-spacing-2xl); /* 24 — layout/all/paddingVer/workArea/generic */
+  --ds-layout-padding-hor-work-area-generic:    var(--ds-spacing-xl);  /* 16 — layout/all/paddingHor/workArea/generic */
+  --ds-layout-basic-gap-generic:                var(--ds-spacing-2xl); /* 24 — layout/basic/gap/generic: entre content groups */
+  --ds-layout-basic-padding-hor-generic:        var(--ds-spacing-md);  /* 8  — layout/basic/paddingHor/generic (Mobile/Tablet) = padding de PageTitle compact */
+  --ds-layout-basic-desktop-padding-hor-generic: var(--ds-spacing-xl); /* 16 — layout/basic/desktop/paddingHor/generic = padding de PageTitle desktop: card y título alineados */
+
+  /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Image (image/all/*)
      Sprint 5. Nace fusionando `.Container` (5 combinaciones Size×Variant)
      dentro del component set `Image` real (24/09). El borderRadius de las
@@ -2259,6 +2285,7 @@
   --ds-page-title-desktop-padding-ver-content-generic: var(--ds-spacing-xl); /* 16 — pageTitle/desktop/paddingVer/content/generic */
   --ds-page-title-desktop-gap-content:      var(--ds-spacing-xl);  /* 16 — título → acciones */
   --ds-page-title-desktop-gap-breadcrumb:   var(--ds-spacing-md);  /* 8 */
+  --ds-page-title-gap-description-generic:  var(--ds-spacing-none); /* 0 — pageTitle/all/gap/description/generic (10/12): título → descripción, el line-height ya da el aire. PENDIENTE en Figma */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Top Navigation (topNavigation/all/*)

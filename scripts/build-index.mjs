@@ -1,4 +1,4 @@
-// Genera src/index.js: la entrada del paquete (export * de cada átomo y organismo).
+// Genera src/index.js: la entrada del paquete (export * de cada átomo, organismo y plantilla).
 // Se ejecuta con `npm run index`; los ficheros que empiezan por _ son internos.
 import { readdirSync, writeFileSync } from 'node:fs';
 
@@ -7,8 +7,9 @@ const lines = [
   "// Estilos: importar también 'cs-design-system/tokens.css' y 'cs-design-system/foundations.css'.",
   '',
 ];
-for (const dir of ['components', 'organisms']) {
-  lines.push(`// ${dir === 'components' ? 'Átomos' : 'Organismos'}`);
+const TITLES = { components: 'Átomos', organisms: 'Organismos', layouts: 'Plantillas de página' };
+for (const dir of ['components', 'organisms', 'layouts']) {
+  lines.push(`// ${TITLES[dir]}`);
   for (const f of readdirSync(`src/${dir}`).sort()) {
     if (!/\.jsx?$/.test(f) || f.startsWith('_')) continue;
     lines.push(`export * from './${dir}/${f}';`);

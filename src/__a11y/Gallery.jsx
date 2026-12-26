@@ -97,6 +97,8 @@ import { DescriptionList, DescriptionListItem, DescriptionListAccount } from '..
 import { FileSelector } from '../organisms/FileSelector';
 import { FileUpload } from '../organisms/FileUpload';
 import { PageTitle } from '../organisms/PageTitle';
+import { ContentGroup } from '../organisms/ContentGroup';
+import { BasicLayout } from '../layouts/BasicLayout';
 import { SidebarMenu } from '../organisms/SidebarMenu';
 import { StepIndicatorLarge } from '../organisms/StepIndicatorLarge';
 import { StepIndicatorSmall } from '../organisms/StepIndicatorSmall';
@@ -131,11 +133,13 @@ const css = `
   font-family: var(--ds-fontFamily-default, var(--sans));
 }
 .a11y-gallery h1:not(.ds-headline) { font-size: 28px; margin: 0 0 24px; color: var(--ds-fg-default); letter-spacing: 0; }
-.a11y-gallery > section {
+.a11y-gallery > section,
+.a11y-gallery > [data-component] > section {
   border-top: 1px solid var(--ds-borderColor-subtle, currentColor);
   padding: 24px 0;
 }
-.a11y-gallery > section > h2 {
+.a11y-gallery > section > h2,
+.a11y-gallery > [data-component] > section > h2 {
   font-size: 20px; margin: 0 0 16px; color: var(--ds-fg-default);
   font-family: var(--mono); letter-spacing: 0;
 }
@@ -215,9 +219,11 @@ const dataSelections = ['single', 'multiple', 'empty'];
 
 export default function Gallery({ mode, theme = 'retail' }) {
   return (
-    <main className="a11y-gallery" data-gallery-mode={mode}>
+    /* div, no <main>: BasicLayout trae su propio <main> y una página solo tiene uno (10/12).
+       Todo el contenido sigue dentro de landmarks: cada pieza es una <section> con nombre. */
+    <div className="a11y-gallery" data-gallery-mode={mode}>
       <style>{css}</style>
-      <h1>CS Design System · a11y gallery ({theme} · {mode})</h1>
+      <header><h1>CS Design System · a11y gallery ({theme} · {mode})</h1></header>
 
       {/* ═══════════ components ═══════════ */}
 
@@ -1403,6 +1409,10 @@ export default function Gallery({ mode, theme = 'retail' }) {
           <PageTitle nav={{ type: 'link', label: 'Back', onClick: noop }} title="With link" />
           <PageTitle nav={{ type: 'text', label: 'Step 2 of 3', weight: 'bold' }} title="With bold text" />
           <PageTitle nav={{ type: 'text', label: 'Draft', disabled: true }} title="With disabled text" />
+          <PageTitle nav={{ type: 'breadcrumb', ariaLabel: 'Breadcrumb, with description', items: [{ label: 'Suppliers', onClick: noop }, { label: 'Northwind' }] }}
+            title="Northwind" description="Supplier since 2019 · Office supplies" />
+          <PageTitle nav={{ type: 'breadcrumb', ariaLabel: 'Breadcrumb, long description', items: [{ label: 'Suppliers', onClick: noop }, { label: 'Long description' }] }}
+            title="Long description" description="A description longer than the page is wide is cut with an ellipsis on one line, because the page header never takes two lines for it: the whole text is still read by screen readers." />
           <PageTitle title="Without nav" />
         </Col>
       </Section>
@@ -1613,6 +1623,57 @@ export default function Gallery({ mode, theme = 'retail' }) {
         </ContentBlock>
       </Section>
 
+      <Section name="ContentGroup">
+        <Col>
+          <ContentGroup title="Supplier identity" helperText="Legal details used on invoices and to detect duplicates.">
+            <InputText id="cg-legal-name" label="Legal name" required fullWidth defaultValue="Northwind Office Supplies, S.L." />
+          </ContentGroup>
+          <ContentGroup title="Contact channels" helperText="Channels for purchase orders and queries." collapsible>
+            <InputText id="cg-email" label="Email" type="email" fullWidth defaultValue="orders@northwind.example" />
+          </ContentGroup>
+          <ContentGroup title="Collapsed group" helperText="Starts hidden; Show opens it." collapsible defaultExpanded={false}>
+            <Paragraph>Hidden content.</Paragraph>
+          </ContentGroup>
+          <ContentGroup title="Bank details" action={{ label: 'Edit', icon: 'edit', onClick: noop }}>
+            <Paragraph>ES91 2100 0418 4502 0005 1332</Paragraph>
+          </ContentGroup>
+          <ContentGroup title="Form with actions" helperText="Notification and Button Bar at the end."
+            notification={<InlineNotification type="error" style="borderless" showTitle={false} showButton={false} message="2 fields need your attention." />}
+            buttonBar={{ variant: 'form', negativeActions: [{ label: 'Delete', onClick: noop }], onCancel: noop, primaryLabel: 'Send', onPrimary: noop, ariaLabel: 'Form with actions' }}>
+            <InputText id="cg-tax-id" label="Tax ID" required fullWidth state="error" errorMessage="Enter a valid tax ID." defaultValue="B1234567" />
+          </ContentGroup>
+          <ContentGroup title="Notification without bar"
+            notification={<InlineNotification type="info" style="borderless" showTitle={false} showButton={false} message="Changes are saved automatically." />}>
+            <Paragraph>Content.</Paragraph>
+          </ContentGroup>
+          <ContentGroup buttonBar={{ variant: 'complex', onCancel: noop, secondaryLabel: 'Save draft', onSecondary: noop, primaryLabel: 'Create supplier', onPrimary: noop, ariaLabel: 'Actions only' }} />
+          <Card variant="basic">
+            <ContentGroup surface="none" title="Without surface" helperText="Inside another surface, e.g. a tab panel.">
+              <Paragraph>Content.</Paragraph>
+            </ContentGroup>
+          </Card>
+        </Col>
+      </Section>
+
+      {/* Plantilla: su <main> no puede ir dentro de otro landmark (axe landmark-main-is-top-level).
+          El título va en su propia <section> y la plantilla queda al lado, a nivel superior. */}
+      <div data-component="BasicLayout">
+        <section aria-labelledby="sec-BasicLayout"><h2 id="sec-BasicLayout">BasicLayout</h2></section>
+        <SectionBoundary name="BasicLayout">
+        <BasicLayout style={{ minHeight: 0 }}
+          topNavigation={{ logo: <span>Logo</span>, ariaLabel: 'Example', menuItems: [{ id: 'suppliers', label: 'Suppliers' }, { id: 'invoices', label: 'Invoices' }], selectedId: 'suppliers', action: { label: 'Log out', icon: 'log-out', onClick: noop } }}
+          sidebar={{ title: 'Suppliers', ariaLabel: 'Suppliers menu', items: [{ id: 'list', label: 'Supplier list' }, { id: 'new', label: 'New supplier' }], selectedId: 'new', onSelect: noop }}
+          pageTitle={{ title: 'Northwind', description: 'Supplier since 2019 · Office supplies', breadcrumb: [{ label: 'Suppliers', href: '#suppliers' }, { label: 'Northwind' }], breadcrumbLabel: 'Breadcrumb, Basic layout' }}>
+          <ContentGroup title="Identification" action={{ label: 'Edit', icon: 'edit', onClick: noop }}>
+            <Paragraph>Northwind Office Supplies, S.L.</Paragraph>
+          </ContentGroup>
+          <ContentGroup title="Contact" collapsible defaultExpanded={false}>
+            <Paragraph>orders@northwind.example</Paragraph>
+          </ContentGroup>
+        </BasicLayout>
+        </SectionBoundary>
+      </div>
+
       <Section name="MediaCard">
         <div style={{ display: 'grid', gap: 24 }}>
           <Headline level={3}>Ways to get paid</Headline>
@@ -1637,6 +1698,6 @@ export default function Gallery({ mode, theme = 'retail' }) {
         />
         <Footer linksLabel="Contact without action" links={<Link href="#terms" rightIcon={false}>Terms</Link>} note="No action, no decoration" decoration={false} />
       </Section>
-    </main>
+    </div>
   );
 }

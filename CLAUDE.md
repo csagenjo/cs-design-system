@@ -11,6 +11,7 @@ Repo: https://github.com/csagenjo/cs-design-system · Figma fileKey `QiWDJdMPB5p
 - `docs/pipeline-figma-mcp.md` — pasadas del pipeline Figma MCP → código (paso 4)
 - `docs/screen-brief.md` — plantilla de brief para pedir una pantalla de Figma en código
 - `docs/layouts.md` — los 7 layouts de página (base del agente de layouts, paso 5)
+- `docs/figma-twin-layouts.md` — cómo serán en Figma ContentGroup y BasicLayout (entrada de la Fase 1)
 - `docs/token-architecture.md` · `docs/architecture.md` — tokens y arquitectura completas
 - `docs/accessibility-audit.md` — auditoría WCAG 2.2 AA y plan A11y
 - `docs/tech-debt.md` — deuda abierta · `docs/changelog.md` — historia (sprints, deuda resuelta)
@@ -26,6 +27,7 @@ Node.js v24 · Vite · React 19 · lucide-react · `npm run dev` (http://localho
 ```
 src/components/   Capa 1: átomos puros (solo tokens --ds-{componente}-*)
 src/organisms/    Capa 2: UIKit Plataforma (compone átomos)
+src/layouts/      Capa 3: plantillas de página (solo marco y huecos, compone organismos)
 src/tokens.css    fuente de verdad CSS (Component → var() de Mode)
 src/foundations.css  movimiento reducido y colores forzados — importar siempre con tokens.css
 src/__a11y/       galería con todas las piezas y variantes (escaneo axe, light + dark)
@@ -69,13 +71,15 @@ tokens/           exports de Figma: Base/ Theme/ Mode/ Component/ Device/
 
 ## 6. Componentes
 
-Detalle de cada uno en `docs/component-notes.md`. **98 piezas: 73 átomos y 25 organismos** (24/11; cuenta por entrada de esta lista, las sub-piezas entre paréntesis no suman).
+Detalle de cada uno en `docs/component-notes.md`. **100 piezas: 73 átomos, 26 organismos y 1 plantilla** (10/12; cuenta por entrada de esta lista, las sub-piezas entre paréntesis no suman).
 
 **Átomos (`src/components/`)** — Icon v1.1 · Button v3.1 · IconButton v1.1 · Checkbox v3.1 · Radio v2.1 · Switch v1.1 · Chip v2 · Link v4.1 · LinkList v1 · CTALink v4 · VisuallyHidden v1 · LiveRegion v1 · FieldLabel v1 · HelperText v1 · ValidationMessage v1 · InputText v2.1 · InputDate v2.1 · InputDropdown v2.1 · InputStepper v2.1 · InputTelephone v2.1 · InputAmount v2.1 · InputCombobox v2.1 · Selector v2 (+ SelectorInvoker, SelectorListItem) · AccountSelector v2 (+ invoker, list item) · BadgeNotification v2 · BadgeHighlight v2 · AmountView v2.1 · Pagination v1.1 · Headline v2.2 · Paragraph v1 · SectionHeader v1.1 · Text v1.1 · DescriptionText v1.1 · DetailText v1.1 · List v2 · Divider v1.1 · CellData v1.1 · CellHeader v2 · CellMore v2 · ListView v2.1 · Snackbar v1.1 · InlineNotification v1.1 · Tooltip v1.1 · LoadingSpinner v1.1 · ProgressBar v2 · Dialog v1.1 · DialogSimple v1.1 · ErrorAndEmptyState v1.1 · Scrim v1 · PopoverSheet v1.2 · BottomSheet v1 · Drawer v2 · Card v2.2 · Image v2.3 · Logo v1 · ShapeMedia v1.3 · Video v1.1 · TabItem v3.2 · SegmentedControl v1.1 · Accordion v1.1 · Collapsible v1.1 · CollapsibleIconButton v1.1 · Slider v1.1 · RangeSlider v1.1 · SteppedSlider v1.1 · DropZone v2 · DocumentItem v2.1 · LabelDescription v1 · BottomNavigationItem v1 · CountryFlag v2 · Node v1.1 · StepHor v1.1 · StepVer v1.1
 
-**Organismos (`src/organisms/`)** — ButtonBar v3.1 · Table v1 · CellActions v1 · DescriptionList v2 · FileUpload v2 · FileSelector v1 · Tabs v3.1 · RadioGroup v1 · CheckboxGroup v1 · AccordionGroup v1 · Combobox v1.3 · CountryPicker v1.2 · CurrencyPicker v1.1 · SidebarMenu v1.2 · TopNavigation v1.2 · BottomNavigation v1 · PageTitle v2 · Hero v1.3 · ContentBlock v1.1 · MediaCard v1.1 · Footer v1 · StepIndicatorLarge v1.1 · StepIndicatorSmall v1.1 · StepNavigator v1.1 · SubstepNavigator v1.1
+**Organismos (`src/organisms/`)** — ButtonBar v3.1 · Table v1 · CellActions v1 · DescriptionList v2 · FileUpload v2 · FileSelector v1 · Tabs v3.1 · RadioGroup v1 · CheckboxGroup v1 · AccordionGroup v1 · Combobox v1.3 · CountryPicker v1.2 · CurrencyPicker v1.1 · SidebarMenu v1.2 · TopNavigation v1.2 · BottomNavigation v1 · PageTitle v2.1 · ContentGroup v1 · Hero v1.3 · ContentBlock v1.1 · MediaCard v1.1 · Footer v1 · StepIndicatorLarge v1.1 · StepIndicatorSmall v1.1 · StepNavigator v1.1 · SubstepNavigator v1.1
 
-**Siguientes:** inventario completo (12/11) y backlog cerrado (24/11): todas las piezas documentadas y las 56 páginas de componentes de Figma en 🟢 (con Logo, 24/11). Tokens auditados en las 5 colecciones y Youth en código (13/11). Rejilla de 8 estricta: tanda 1 hecha (line-heights + átomos de formulario); tandas 2 y 3 en `docs/tech-debt.md`. Paso 4: pasada A hecha (16/11, `docs/pipeline-figma-mcp.md`); falta la pasada B con Code Connect. Deuda en `docs/tech-debt.md`.
+**Plantillas (`src/layouts/`)** — BasicLayout v1
+
+**Siguientes:** inventario completo (12/11) y backlog cerrado (24/11): todas las piezas documentadas y las 56 páginas de componentes de Figma en 🟢 (con Logo, 24/11). Tokens auditados en las 5 colecciones y Youth en código (13/11). Rejilla de 8 estricta: tanda 1 hecha (line-heights + átomos de formulario); tandas 2 y 3 en `docs/tech-debt.md`. Paso 4: pasada A hecha (16/11, `docs/pipeline-figma-mcp.md`); falta la pasada B con Code Connect. Paso 5: layout 1 · Basic en código (10/12); **deuda: ContentGroup y BasicLayout sin componente en Figma** (Fase 1, `docs/figma-twin-layouts.md`; detalle en `docs/tech-debt.md`). Deuda en `docs/tech-debt.md`.
 
 ## 7. Workflow
 

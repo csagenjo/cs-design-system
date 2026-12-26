@@ -24,11 +24,14 @@ import { Tabs, TabPanel } from './organisms/Tabs'
 import { Video } from './components/Video'
 import { BottomSheet } from './components/BottomSheet'
 import { ListView } from './components/ListView'
+import { ContentGroup } from './organisms/ContentGroup'
+import { BasicLayout } from './layouts/BasicLayout'
 
 /* Banco de pruebas — paso 4, pasada A (16/11/2026): pipeline Figma MCP sin Code Connect.
    Dos pantallas del alta de proveedor, compuestas solo con átomos y organismos del sistema:
      ?screen=cards → "Supplier form · Cards · Filled" (32924:574)
      ?screen=tabs  → "Supplier form · Tabs · Filled"  (32936:9544)
+                     10/12: rehecha con BasicLayout + ContentGroup (layout 1 · Basic)
    En Tabs, "Create supplier" valida: marca los campos, pone el icono de error en las
    pestañas afectadas, resume en la ButtonBar y lleva a la primera pestaña con error. */
 
@@ -354,30 +357,33 @@ function TabsScreen({ initial }) {
       : undefined
 
   return (
-    <form className="ds-sf-form" noValidate onSubmit={(e) => { e.preventDefault(); onCreate() }}>
+    <BasicLayout topNavigation={TOP_NAVIGATION} sidebar={{ title: 'Suppliers', items: SIDEBAR, selectedId: 'new', onSelect: () => {} }}
+      pageTitle={{ title: 'New supplier', breadcrumb: BREADCRUMB }}
+      contentAs="form" contentProps={{ noValidate: true, onSubmit: (e) => { e.preventDefault(); onCreate() } }}>
       <Card variant="full">
         <Tabs id={tabsId} size="l" variant="contained" items={items} selectedId={tab} onChange={setTab} ariaLabel="Supplier details" />
         {SECTIONS.map((s) => (
           <TabPanel key={s.id} tabsId={tabsId} itemId={s.id} hidden={s.id !== tab}>
-            <Section title={s.label} help={HELP[s.id]}>{content[s.id]}</Section>
+            <ContentGroup surface="none" title={s.label} helperText={HELP[s.id]}>
+              <div className="ds-sf-fields">{content[s.id]}</div>
+            </ContentGroup>
           </TabPanel>
         ))}
       </Card>
-      <Card variant="full">
-        <div className="ds-sf-actions">
-          <ButtonBar variant="complex" notification={notification}
-            negativeActions={[{ label: 'Delete', onClick: () => {} }]}
-            onCancel={() => {}} secondaryLabel="Save draft" onSecondary={() => {}}
-            primaryLabel="Create supplier" onPrimary={onCreate} ariaLabel="Supplier form actions" />
-        </div>
-      </Card>
-    </form>
+      <ContentGroup notification={notification} buttonBar={{
+        variant: 'complex', negativeActions: [{ label: 'Delete', onClick: () => {} }],
+        onCancel: () => {}, secondaryLabel: 'Save draft', onSecondary: () => {},
+        primaryLabel: 'Create supplier', onPrimary: onCreate, ariaLabel: 'Supplier form actions',
+      }} />
+    </BasicLayout>
   )
 }
 
 /* ── Página ──────────────────────────────────────────────────────────── */
 
 const MENU = ['Suppliers', 'Purchases', 'Invoices', 'Payments', 'Treasury', 'Reports', 'Settings'].map((l) => ({ id: l.toLowerCase(), label: l }))
+const TOP_NAVIGATION = { logo: <span>Logo</span>, menuItems: MENU, selectedId: 'suppliers', action: { label: 'Log out', icon: 'log-out', onClick: () => {} } }
+const BREADCRUMB = [{ label: 'Suppliers', href: '#' }, { label: 'New supplier' }]
 const SIDEBAR = [
   { id: 'list', label: 'Supplier list' },
   { id: 'new', label: 'New supplier' },
@@ -434,9 +440,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true)
   useEffect(() => { document.documentElement.dataset.mode = dark ? 'dark' : 'light' }, [dark])
 
-  return (
-    <div className="ds-sf-page">
-      <style>{css}</style>
+  const dev = (
       <div className="ds-sf-dev">
         <a href="?screen=cards">Cards</a>
         <a href="?screen=tabs">Tabs (with mistakes)</a>
@@ -445,14 +449,30 @@ export default function App() {
         <a href="?screen=sheet">Bottom sheet</a>
         <label><input type="checkbox" checked={dark} onChange={(e) => setDark(e.target.checked)} /> dark</label>
       </div>
+  )
+
+  // Tabs: plantilla BasicLayout (10/12). Las demás pantallas siguen con el marco a mano.
+  if (screen === 'tabs') {
+    return (
+      <>
+        <style>{css}</style>
+        {dev}
+        <TabsScreen initial={mistakes ? WITH_MISTAKES : FILLED} />
+      </>
+    )
+  }
+
+  return (
+    <div className="ds-sf-page">
+      <style>{css}</style>
+      {dev}
       <TopNavigation logo={<span>Logo</span>} menuItems={MENU} selectedId="suppliers" action={{ label: 'Log out', icon: 'log-out', onClick: () => {} }} />
       <div className="ds-sf-body">
         <SidebarMenu title="Suppliers" items={SIDEBAR} selectedId="new" onSelect={() => {}}
           collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed((c) => !c)} />
         <main className="ds-sf-work">
           <PageTitle nav={{ type: 'breadcrumb', items: [{ label: 'Suppliers', href: '#' }, { label: 'New supplier' }] }} title="New supplier" />
-          {screen === 'tabs' ? <TabsScreen initial={mistakes ? WITH_MISTAKES : FILLED} />
-            : screen === 'video' ? <VideoScreen /> : screen === 'sheet' ? <SheetScreen /> : <CardsScreen />}
+          {screen === 'video' ? <VideoScreen /> : screen === 'sheet' ? <SheetScreen /> : <CardsScreen />}
         </main>
       </div>
     </div>
