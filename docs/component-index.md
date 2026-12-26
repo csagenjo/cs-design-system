@@ -85,7 +85,7 @@ Media (Image, Video, ShapeMedia, Hero, MediaCard, ContentBlock, ErrorAndEmptySta
 | Component | What it is | Use it for | Not for (use instead) |
 |---|---|---|---|
 | TopNavigation | Page header with tabs, mega-menu and an optional action · Featured images 16:9 428 × 240 or 1:1 240 × 240, no text | The top bar of a back-office tool or a website | Navigation inside a page (Tabs) |
-| SidebarMenu | Collapsible side menu | Section navigation in La Plataforma | — |
+| SidebarMenu | Collapsible side menu | Section navigation in a back-office app | — |
 | BottomNavigation | Bar of 3–5 destinations (icon, label, badge) at the bottom of a phone screen | Main destinations on phone layouts | Tablet/desktop (TopNavigation, SidebarMenu) · sections of a page (Tabs) |
 | BottomNavigationItem | One destination of BottomNavigation | Building a BottomNavigation | — |
 | PageTitle | Page heading with back link and actions | The title of every page (level 1) | Section titles (Headline) |
@@ -139,7 +139,7 @@ Media (Image, Video, ShapeMedia, Hero, MediaCard, ContentBlock, ErrorAndEmptySta
 | Collapsible · CollapsibleIconButton | Expand / Collapse trigger | Showing more of one block in place | Several sections (AccordionGroup) |
 | Drawer | Side or top panel that collapses | Secondary panels and the sidebar | Modals (Dialog) |
 | ContentGroup | Card with a header (h2 + help, Show/Hide or one Button), a content slot and an optional notification + ButtonBar | Each block of a back-office page: a form section, a detail, a table group, the closing actions | Editorial sections of a content page (ContentBlock) · a raised panel without header (Card) · sections that open one at a time (AccordionGroup) |
-| BasicLayout *(template)* | Page frame of layout 1 · Basic: TopNavigation, collapsed SidebarMenu, PageTitle and a stack of up to 7 content groups | Details and forms in La Plataforma | Reports with filters, dashboards, step processes (layouts 2–6) · content pages (layout 7) |
+| BasicLayout *(template)* | Page frame of layout 1 · Basic: TopNavigation, collapsed SidebarMenu, PageTitle and a stack of up to 7 content groups | Details and forms in a back-office app | Reports with filters, dashboards, step processes (layouts 2–6) · content pages (layout 7) |
 
 ## Foundations
 

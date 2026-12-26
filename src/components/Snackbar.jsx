@@ -4,7 +4,7 @@
  *
  * Feedback transitorio de una acción realizada o en curso. Puro contenido
  * visual — NO gestiona temporizador de auto-dismiss ni posicionamiento fijo
- * en pantalla: eso es responsabilidad del consumidor (La Plataforma).
+ * en pantalla: eso es responsabilidad de la aplicación.
  *
  * length="single" — mensaje + acción en una fila.
  * length="multi"  — mensaje en su propia línea, acción debajo alineada a la derecha.

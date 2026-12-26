@@ -4,7 +4,7 @@
  * coinciden con el borde —, botón alineado a la izquierda como Figma, geometría por token)
  *
  * Alerta contextual en línea (no flotante, no timer/portal — eso es
- * responsabilidad de La Plataforma, mismo criterio que Snackbar). Icono +
+ * responsabilidad de la aplicación, mismo criterio que Snackbar). Icono +
  * título opcional + mensaje + botón de acción opcional, todo condicionado por
  * `Show Title`/`Show Message`/`Show Button` — mismas 3 props booleanas que en
  * Figma.

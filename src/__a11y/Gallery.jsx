@@ -1536,7 +1536,7 @@ export default function Gallery({ mode, theme = 'retail' }) {
       <Section name="TopNavigation">
         <Contain height={120}>
           <TopNavigation
-            logo={<Text>La Plataforma</Text>}
+            logo={<Text>Back office</Text>}
             action={{ label: 'Log out', icon: 'log-out', onClick: noop }}
             selectedId="clientes"
             menuItems={[

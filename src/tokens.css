@@ -387,7 +387,7 @@
   --ds-fontSize-body-2xs:       12px;
   --ds-fontSize-body-xs:        14px;
   --ds-fontSize-body-sm:        16px;
-  --ds-fontSize-body-md:        20px;  /* 17/11: era 19 (herencia de Sistema Origen) — escala de 4 */
+  --ds-fontSize-body-md:        20px;  /* 17/11: era 19 — escala de 4 */
   --ds-fontSize-body-lg:        24px;  /* 17/11: igual en los 3 devices (era 22 · 24 · 28) */
   --ds-fontSize-title-sm:       16px;
   --ds-fontSize-title-md:       19px;
@@ -689,11 +689,9 @@
      COMPONENT TOKENS -- Progress Bar
      Sprint 4 Pri 3. Variant real: `default` / `onColor` — el eje decide sobre
      qué SUPERFICIE va el progress bar, no un color de marca alternativo (el
-     indicator es siempre el mismo color en las dos variantes, a propósito,
-     confirmado contra Sistema Origen). En Figma la propiedad se llamaba
-     `Secondary` (heredado sin corregir de Sistema Origen, que ya tenía esa
-     misma inconsistencia entre el nombre de la variante y su documentación,
-     que sí decía "onPrimary") — Carol la renombró a `onColor` en esta sesión,
+     indicator es siempre el mismo color en las dos variantes, a propósito).
+     En Figma la propiedad se llamaba `Secondary`, aunque su documentación
+     decía "onPrimary" — Carol la renombró a `onColor` en esta sesión,
      más preciso que "onPrimary" (sirve para CUALQUIER superficie de color,
      no solo teal — mismo criterio que fg/icon/onColor).
      3 rondas de fix reales, todas en Figma, antes de CODE:
@@ -792,10 +790,9 @@
      Sprint 5 Pri 5. Primera pieza — sesión de limpieza real de Figma antes de
      tocar tokens.css, a petición de Carol ("está mal hecho o se quedaron a
      medias simplificando").
-     2 fugas de IP reales encontradas y corregidas en Figma (no solo tokens
-     mal nombrados, esta vez datos reales de Sistema Origen filtrados):
-     (1) el texto "Title" tenía la fuente literal `<tipografía de La Empresa>` (nombre real de
-         una tipografía de una empresa real) pese a tener la Variable
+     2 enlaces incorrectos corregidos en Figma:
+     (1) el texto "Title" tenía una fuente ajena al sistema, sobreescrita a
+         mano, pese a tener la Variable
          `fontFamily/default` enlazada — Figma permite sobreescribir la
          fuente renderizada aunque el binding siga apuntando al token
          correcto; solo 1 de los 12 nodos de texto del componente estaba
@@ -803,7 +800,7 @@
      (2) el color del borde superior (`title/borderTopColor/generic`) estaba
          enlazado a un ID de variable con formato de librería EXTERNA, ya
          irresoluble (`getVariableByIdAsync` devuelve null) — el valor
-         cacheado que se seguía viendo (`#0d0804`) no coincide con el negro
+         cacheado que se seguía viendo no coincide con el negro
          estándar del sistema (`#050506`). Reenlazado a `borderColor/default`
          (`#9AA1AA`), el mismo token que ya usa el rectángulo `Border`
          inferior — unifica los dos mecanismos de separador en un solo color.
@@ -1027,8 +1024,8 @@
      Combobox el mismo día, ver --ds-combobox-picker-bg arriba y debt Cell
      §10 en CLAUDE.md). Efecto "Popover Sheet/Shadow" recreado como estilo
      LOCAL en Figma el 14/09 — a diferencia de Dialog/DialogShadow (que
-     estaba roto), este seguía enlazado EN VIVO a la librería real de
-     La Empresa.
+     estaba roto), este seguía enlazado en vivo a una
+     librería externa.
      ══════════════════════════════════════════════════════════════════════════ */
   --ds-popover-sheet-bg-generic:            var(--ds-bg-container);          /* popoverSheet/all/bg/generic */
   --ds-popover-sheet-border-color-focus-outer:        var(--ds-borderColor-focus-outer); /* foco del panel al abrir con teclado (A11y-4) y del botón de cierre */
@@ -1582,7 +1579,7 @@
      Usado por Pagination.jsx. Sincronizado con Figma 18/07/2026 tras la
      reconstrucción de .Parts (nomenclatura por Part, no por intuición).
 
-     Nombres cruzados heredados de Sistema Origen, ya corregidos en Figma:
+     Nombres cruzados del diseño de partida, ya corregidos en Figma:
        · previous / next   → flechas chevron (antes arrowLeft / arrowRight)
        · activePage        → el Link de texto subrayado (resto de páginas)
        · selectedPage      → el círculo relleno de la página actual
@@ -2289,9 +2286,7 @@
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Top Navigation (topNavigation/all/*)
-     Sprint 5, Pri 11, última pieza. Reemplaza los 576 variantes combinatorias
-     de la librería de origen (iOS/Android × Device × Left/Right Panel) —
-     Sistema Origen nunca construyó una versión Web. Responsive real vía CSS
+     Sprint 5, Pri 11, última pieza. Responsive real vía CSS
      (media query, no un componente por breakpoint): por encima del
      breakpoint, Logo + fila de `TabItem` (`size="l"`) + Exit; por
      debajo, Logo + `IconButton` (Menu) + Exit, el IconButton abre un

@@ -10,7 +10,7 @@
  *   SelectedPage     → círculo relleno de la página actual
  *   Dots             → "…" de truncamiento (botón: salta siblingCount páginas)
  *
- * Nombres cruzados heredados de Sistema Origen: "Active"/"Selected" NO siguen la
+ * Nombres cruzados del diseño de partida: "Active"/"Selected" NO siguen la
  * intuición. Los tokens de Figma ya están renombrados por Part — mapea por el
  * nombre del Part, nunca por la intuición.
  *

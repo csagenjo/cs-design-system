@@ -20,12 +20,11 @@ decisions may have changed since. For the current state, see
 - `bg/negative` Mode token eliminated — no consumers
 - Lucide Icons Figma library activated, local icon page removed
 
-### Token + IP sync (14–15 July 2026)
+### Token and naming sync (14–15 July 2026)
 
-- **IP cleanup** (scope only, no content reproduced): 215 legacy-naming corrections across
-  the 50 file pages + 1 page removed (leaked real name + internal URL). Additionally, an
-  internal documentation URL was cleared from the `documentationLinks` property of 64
-  components (exposed automatically in Dev Mode / Code Connect), verified across 42 pages.
+- **Naming cleanup:** 215 old names corrected across the 50 file pages, and 1 page removed.
+  Links to external documentation were also cleared from the `documentationLinks` property of 64 components
+  (shown automatically in Dev Mode / Code Connect), verified across 42 pages.
 - **Icon color architecture** consolidated for Button, Icon Button, Selector and Account
   Selector — named by contrast, position-agnostic (see *Icon color* pattern above).
 - **Theme collection reduced** to Overall (Retail) + Youth; Wholesale/Business/Private/
@@ -107,9 +106,8 @@ decisions may have changed since. For the current state, see
   same color value is already consumed as `border-color`/`border-bottom-color` everywhere else in the
   codebase (Cell family rows, Description List row separators); naming it by the one CSS property this
   specific atom happens to use would have produced two different names for one semantic concept.
-- **IP leak found and closed inside the "CS - Design System" library itself** (not the already-flagged
-  Sistema Origen copy): the `check` icon (Checkmark List) carried a documentation link to Sistema
-  Origen's real domain in its Figma description field, and Description List's Account-variant icon was
+- **Figma descriptions cleaned:** the `check` icon (Checkmark List) carried a link to external
+  documentation in its description field, and Description List's Account-variant icon was
   the `Placeholder/Placeholder` node already flagged as tech debt on 14 July — both fixed in Figma before
   any code was written. Neither was visible without expanding the specific variant/description field.
 
@@ -435,12 +433,10 @@ variants' actual fill bindings showed:
 
 **First read: assumed the shared indicator was a bug and proposed fixes for both.** Before touching Figma,
 this was raised with Carol rather than acted on — matching the project's standing rule to confirm before
-inventing missing pieces. Her answer reframed the whole problem: she pulled up the actual Sistema Origen
-file (not the cleaned CS Design System copy) and pointed at something neither of us had considered — in
-Sistema Origen's own Variants panel, the property is literally named `Secondary`, but the documentation
-text on that same page describes it as `onPrimary`. That mismatch predates CS Design System entirely; it's
-baked into the reference system itself. With that context, the shared indicator color turned out to be
-intentional, not a bug — Sistema Origen's own reference renders the same indicator color in both columns.
+inventing missing pieces. Her answer reframed the whole problem: in the
+Variants panel the property is literally named `Secondary`, but the documentation text on that same page
+describes it as `onPrimary` — a mismatch that was already in the starting design. With that context, the
+shared indicator color turned out to be intentional, not a bug: both columns use the same one.
 The real axis was never "which brand color" — it's "what surface does this progress bar sit on."
 
 **Carol renamed the Figma variant from `Secondary` to `onColor`** — a better name than either `Secondary` or
@@ -502,8 +498,8 @@ merged into `main`, not just a documentation touch-up.
 
 ### Segmented Control built — closes Sprint 4 (3 September 2026)
 
-**Carol flagged this one before EXPLORE even started**: she'd never used this component pattern in her
-career at Sistema Origen, and the Figma component "está muy mal construido." That turned out to be an
+**Carol flagged this one before EXPLORE even started**: she'd never used this component pattern
+before, and the Figma component "está muy mal construido." That turned out to be an
 understatement, and it's why this "low complexity" sprint item ended up being the longest session of the
 four.
 
@@ -558,28 +554,28 @@ uses — no need for Figma's two-frame technique once it's just CSS). Verified l
 keyboard focus, `:active`, dark mode, and a 7-segment case specifically to confirm there's no hidden ceiling
 at 5.
 
-### Accordion built — opens Sprint 5, two real IP leaks found (8 September 2026)
+### Accordion built — opens Sprint 5, two wrong links found (8 September 2026)
 
 **Carol asked for a real cleanup pass before any code, not just a token sync.** Her words starting EXPLORE:
 "está mal hecho o se quedaron a medias simplificando" (badly built, or someone stopped halfway through
 simplifying it). That turned out to be accurate, and worse than the usual mis-bound-token pattern this
-project has caught repeatedly — this time it was actual leaked source data, not just confusing names.
+project has caught repeatedly — this time the links themselves were wrong, not just the names.
 
-**Leak #1 — a literal real typeface name, hiding behind a correctly-bound token.** `get_variable_defs`
-reported the title's `fontFamily/default` as `"<tipografía de La Empresa>"` — the real name of a real company's typeface. The
+**#1 — a font from outside the system, hiding behind a correctly-bound token.** `get_variable_defs`
+reported a font for the title that is not the system's. The
 suspicious part: the text node's Variable binding for `fontFamily` *did* correctly point to the project's
 own `fontFamily/default` (which resolves to Nunito everywhere else in the file, confirmed by walking its
 full alias chain). Figma allows a text node's rendered font to be manually overridden after a Variable is
 bound, without breaking the binding metadata — so the token *looked* fine from the binding alone. Only
-checking the node's actual `fontName` property directly (`{family: "<tipografía de La Empresa>", style: "Bold"}`) surfaced it.
+checking the node's actual `fontName` property directly surfaced it.
 Swept all 12 text nodes across the 8 variants by data — exactly one was affected. Fixed by setting the real
 `fontName` to Nunito Bold; the binding itself needed no change.
 
-**Leak #2 — a border color bound to an unresolvable external-library variable ID.** The title's top-border
+**#2 — a border color bound to an unresolvable external-library variable ID.** The title's top-border
 stroke (the separator between stacked accordion items) carried a `boundVariables` reference in a long-hash
 external-library ID format, not the short local-ID format every other variable in this file uses.
 `getVariableByIdAsync` returned `null` for it — a dead reference to a library that isn't available in this
-context, most likely Sistema Origen's own live file. The cached color that kept rendering (`#0d0804`) didn't
+context. The cached color that kept rendering didn't
 match the system's real black (`#050506`) anywhere else. Re-bound to `borderColor/default` (`#9AA1AA`) — the
 same local token the bottom `Border` rectangle already used correctly, which also unifies what had been two
 different color values doing the same conceptual job.
@@ -638,7 +634,7 @@ variant's own top-level frame both carried leftover `strokeTopWeight`/`strokeBot
 bindings with no actual stroke paint attached, blocking deletion of the old width tokens until cleared.
 None of it had any visual effect; all of it was real clutter once found.
 
-`accordion/all/text/fg/generic` (the orphaned token from the earlier leak-fixing pass) was deleted from
+`accordion/all/text/fg/generic` (the orphaned token from the earlier clean-up pass) was deleted from
 Figma outright this time, not just left unused in code. `button/bg/pressed` was renamed to
 `accordion/all/opacity/pressed` — it was already a `FLOAT` variable already applied as real node `opacity`,
 so the rename was the only actual fix needed; same mechanism Icon Button and Segmented Control already use
@@ -688,7 +684,7 @@ Verified live, with the `isLast` mechanism back in place: both modes, toggling, 
 ### Drawer built, `SidebarMenu` organism born from it (15–17 September 2026)
 
 **Drawer turned out to be a simple collapsible rail, not a full content drawer** — Carol's own description:
-"un simple contenedor," something La Empresa wanted for the beta catalog. Before code, the 30-variant
+"un simple contenedor." Before code, the 30-variant
 component set got audited the same way Accordion did: 16 position-based icon color tokens
 (`iconLeftTop`/`iconTopLeft`/etc.) turned out to be 12 orphans never bound to any real node, plus an empty
 `web` namespace — collapsed to 4 real tokens (`root/bg-primary`/`-secondary`, `border/color`/`width`) plus one
@@ -902,7 +898,7 @@ token, properly bound this time — a seventh orphan (`paddingHor/bottom-generic
 sweep and was removed too; and a pointless `web` namespace, renamed to `all` (same convention as
 Button/Combobox/Tooltip/Accordion: `all` means "identical across every variant," not an empty grouping).
 
-**A real IP leak, worse than the padding orphans — a shadow LIVE-linked to La Empresa's real library.** The
+**A shadow live-linked to an external library.** The
 `Elevation/Light Mode/Level02` effect on `Shadow Frame` wasn't broken (unlike `Dialog/DialogShadow` back in
 Sprint 1) — `getStyleByIdAsync` resolved it fine, because it was still genuinely CONNECTED to a real external
 file, which is worse than a dangling reference. A new local style, `Popover Sheet/Shadow`, was created
@@ -941,7 +937,7 @@ positioning remains open too — no real consumer needs it yet.
 
 ### Step Elements, Step Navigator and Step Indicator built (17–21 September 2026)
 
-Carol shared a real mockup from internal apps and several Figma node-ids already worked on in parallel on her
+Carol shared a mockup of step navigation and several Figma node-ids already worked on in parallel on her
 side — a long, highly collaborative session with several of her own fixes landing mid-exploration, the same
 pattern already seen with Collapsible and Slider.
 

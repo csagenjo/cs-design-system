@@ -1,7 +1,7 @@
 # Layouts
 
 The seven page layouts of the CS Design System. Layouts 1–6 are back-office
-screens (La Plataforma); layout 7 is a content page (article or case study).
+screens; layout 7 is a content page (article or case study).
 This is the base for step 5 of the project (the layout-generation agent): the
 agent reads `docs/component-index.md` to pick pieces and this file to place
 them on a page.

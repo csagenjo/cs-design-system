@@ -6,9 +6,7 @@
  *
  * Indicador de progreso lineal. `variant` decide sobre qué SUPERFICIE va el
  * progress bar, no un color de marca alternativo — el indicator es siempre
- * el mismo color en las dos variantes, a propósito (confirmado contra
- * Sistema Origen, donde ambas columnas de referencia usan el mismo color de
- * indicator).
+ * el mismo color en las dos variantes, a propósito.
  *
  * `onColor` — probado a mano contra 7 superficies reales: track + indicator
  * funcionan sobre `bg/surface/*` de saturación media o subtle (primary,
