@@ -23221,6 +23221,166 @@
       }
     }
   },
+  "layout": {
+    "all": {
+      "bg": {
+        "generic": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9803921580314636,
+              0.9843137264251709,
+              0.9843137264251709
+            ],
+            "alpha": 1,
+            "hex": "#FAFBFB"
+          },
+          "$description": "Page canvas, layouts 1–6",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:33251:6126",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--ds-layout-bg-generic)"
+            },
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:b897779607b2f2b0e3d7f18d1c7f0976ac4da7e8/-1:-1",
+              "targetVariableName": "bg/page",
+              "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
+              "targetVariableSetName": "Mode"
+            }
+          }
+        }
+      },
+      "paddingVer": {
+        "workArea": {
+          "generic": {
+            "$type": "number",
+            "$value": 24,
+            "$description": "Work area, top and bottom, layouts 1–6",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33251:6127",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "GAP"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--ds-layout-padding-ver-work-area-generic)"
+              },
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:f1567ece0943b2bd45be26f413636d3beae6884a/-1:-1",
+                "targetVariableName": "spacing/2xl",
+                "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+                "targetVariableSetName": "Device"
+              }
+            }
+          }
+        }
+      },
+      "paddingHor": {
+        "workArea": {
+          "generic": {
+            "$type": "number",
+            "$value": 16,
+            "$description": "Work area, sides, layouts 1–6",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33251:6128",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "GAP"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--ds-layout-padding-hor-work-area-generic)"
+              },
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:6562dd3d68aa323469c94a4e8e9b4c2c7adb607b/-1:-1",
+                "targetVariableName": "spacing/xl",
+                "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+                "targetVariableSetName": "Device"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dashboard": {
+      "gap": {
+        "generic": {
+          "$type": "number",
+          "$value": 24,
+          "$description": "Between tiles and between columns, layouts 5 and 6",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:33251:6129",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "GAP"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--ds-layout-dashboard-gap-generic)"
+            },
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:927b3682e716a4769e7db0e1f7ae724ef0bc4c49/-1:-1",
+              "targetVariableName": "layout/gutter",
+              "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+              "targetVariableSetName": "Device"
+            }
+          }
+        }
+      },
+      "paddingHor": {
+        "generic": {
+          "$type": "number",
+          "$value": 8,
+          "$description": "Content sides on Tablet and Mobile = Page Title padding",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:33251:6130",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "GAP"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--ds-layout-dashboard-padding-hor-generic)"
+            },
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:79fa87d22d5983b8c82cd33cfc2156ea890cdeee/-1:-1",
+              "targetVariableName": "spacing/md",
+              "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+              "targetVariableSetName": "Device"
+            }
+          }
+        }
+      },
+      "desktop": {
+        "paddingHor": {
+          "generic": {
+            "$type": "number",
+            "$value": 16,
+            "$description": "Content sides on Desktop = Page Title padding",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:33251:6131",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "GAP"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--ds-layout-dashboard-desktop-padding-hor-generic)"
+              },
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:6562dd3d68aa323469c94a4e8e9b4c2c7adb607b/-1:-1",
+                "targetVariableName": "spacing/xl",
+                "targetVariableSetId": "VariableCollectionId:2e90023edd11d08667d2082e8797df614232065d/-1:-1",
+                "targetVariableSetName": "Device"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "$extensions": {
     "com.figma.modeName": "Mode 1"
   }
