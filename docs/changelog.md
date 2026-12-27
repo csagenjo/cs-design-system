@@ -29,7 +29,8 @@ abierta está en `docs/tech-debt.md`.
 - **Filtros en Grid.** Un hueco opcional para los filtros y botones de todo el dashboard, en código (`filters`) y en Figma (slot `Filters`, `Show filters` apagado por defecto).
 - **Escaneo.** Cada ejemplo de las plantillas va en su página (`a11y.html?template=<id>`), porque trae su `<main>`; `npm run a11y` las recorre a 1440, 800 y 375.
 - **Menú lateral a todo el alto.** En las tres plantillas llega hasta abajo, como en Figma (antes, plegado, medía 85): `_LayoutFrame` anula el `height: 100%` del Drawer, que sin alto definido en el padre se quedaba en su contenido, y lo estira el flex. Único cambio visual en BasicLayout, desde 1024.
-- **Sigue abierto en Figma.** Tarjetas (`Cards`) rellenadas a mano, y Drawer vacío como menú lateral: no tiene slot `Content` para meter las filas.
+- **Slot `Content` en el Drawer de Figma.** Las 30 variantes lo tienen, oculto en Collapsed; el código no cambia (es `children`). El menú lateral se rellena ya dentro de las plantillas y los dos ejemplos de la página Sidebar Menu usan el slot. El slot reserva el borde (`drawer/all/borderWidth/generic`), porque en Figma el trazo va por dentro y las filas lo tapaban.
+- **Sigue abierto en Figma.** Tarjetas (`Cards`) rellenadas a mano.
 
 ## Sprints
 

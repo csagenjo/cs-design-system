@@ -5105,7 +5105,7 @@ A text field that filters a list as the user types and picks one value (text) or
 ## Drawer
 
 **Group:** Layout
-**Figma:** 🟢 Drawer page → `Drawer` (Color × Style × State × Anchor × Icon Placement; Show Divider) with the nested `.Drawer Toggle` (Anchor × State) · blocks *.Drawer Toggle* and *Drawer — Toggle states* (examples) under the Drawer table · frame *Drawer — How to use & Accessibility* (03/11)
+**Figma:** 🟢 Drawer page → `Drawer` (Color × Style × State × Anchor × Icon Placement; Show Divider; slot Content) with the nested `.Drawer Toggle` (Anchor × State) · blocks *.Drawer Toggle* and *Drawer — Toggle states* (examples) under the Drawer table · frame *Drawer — How to use & Accessibility* (03/11)
 **Code:** `src/components/Drawer.jsx`
 **Tokens:** `--ds-drawer-*` (`drawer/all/*`)
 
@@ -5124,6 +5124,7 @@ A side or top panel that can collapse to a rail; the frame of Sidebar Menu.
 - State → Collapsed · Expanded (Dismissable) · Default (Standard)
 - Anchor → Left (vertical rail) · Top (horizontal bar) · Color → Primary (default background) · Secondary (page background)
 - Icon Placement → Top / Bottom (Left anchor) · Left / Right (Top anchor) · No Icon · Show Divider
+- Content (slot) → the free content, like `children` in code. It only reserves the border; the padding is yours. Collapsed hides it and keeps what is inside. It doesn't grow: make the Drawer tall enough
 - Toggle (nested `.Drawer Toggle`, exposed) → State Initial · Hover · Pressed · Focus; change only its State and icon, never its size
 
 **Behaviour**
@@ -5312,7 +5313,7 @@ The side navigation of a back-office app, up to three levels.
 - Mobile and tablet (< 1024 px): it is also the menu of Top Navigation Collapsed — the same sections, opened from the menu button in a modal panel (see TopNavigation)
 
 **Composition (no component of its own)**
-- Drawer (Dismissable, Left) + Headline (title) + List View rows; Parent rows with children carry a chevron
+- Drawer (Dismissable, Left) with the Headline (title) and the List View rows inside its Content slot; Parent rows with children carry a chevron
 - Max 8 Parent items (the collapsed rail shows them all); Child / Grand son without a fixed limit — group by task, balance branches, avoid a single child
 
 **Behaviour**

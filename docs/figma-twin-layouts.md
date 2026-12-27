@@ -108,7 +108,7 @@ Layout · Basic                     vertical · fill layout/all/bg/generic · wi
 
 The side menu is a **Drawer** instance: Sidebar Menu is a composition in Figma
 (Drawer + Headline + List View rows, page "🟢 Sidebar Menu"), not a component.
-Drawer has no `Content` slot today, so the rows are laid over it in each screen.
+The title and the rows go in the `Content` slot of the Drawer.
 The section help of each group is the **Helper** component.
 
 ### Properties
