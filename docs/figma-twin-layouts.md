@@ -1,6 +1,6 @@
 # Figma twins of the layout pieces
 
-Input for **Phase 1**: build in Figma (file `QiWDJdMPB5pfY3vHy9CqZv`) the
+Input for **Phase 1**: build in Figma the
 components that exist today only in code. For each piece: properties, slots,
 nested instances, auto layout, tokens and measures, in Figma terms, plus the
 mapping to the React props (for Code Connect).

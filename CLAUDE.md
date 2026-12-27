@@ -3,7 +3,7 @@
 Instructions for AI agents working in this repo. React component library with
 its twin in Figma; Figma is the source of truth.
 
-Repo: https://github.com/csagenjo/cs-design-system · Figma fileKey `QiWDJdMPB5pfY3vHy9CqZv`
+Repo: https://github.com/csagenjo/cs-design-system · Figma fileKey: in `CLAUDE.local.md` (not in the repo; if it is missing, ask for it)
 
 ## 1. Read first
 
