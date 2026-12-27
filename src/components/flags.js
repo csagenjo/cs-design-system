@@ -4,8 +4,8 @@
  *
  * A diferencia de icons.js (wrapper de lucide-react, iconos de un color vía
  * currentColor), estas son 201 banderas reales exportadas 1:1 desde el
- * component set `CountryFlag` de Figma (node `30831:2867`, fileKey
- * `QiWDJdMPB5pfY3vHy9CqZv`) — arte multicolor real, no iconos de trazo.
+ * component set `CountryFlag` de Figma (node `30831:2867`)
+ * — arte multicolor real, no iconos de trazo.
  * Cada valor es el SVG completo (markup crudo, tal cual lo exporta Figma vía
  * `node.exportAsync({format:'SVG_STRING'})`), viewBox `0 0 22 16`.
  * Se consumen a través de `CountryFlag.jsx`, NUNCA directamente.
