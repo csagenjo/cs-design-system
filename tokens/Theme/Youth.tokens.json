@@ -7122,6 +7122,48 @@
           "targetVariableSetName": "Base"
         }
       }
+    },
+    "4xl-mobile": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33277:67",
+        "com.figma.hiddenFromPublishing": true,
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:f273650e7579c4165aa3bdd71fe3f5e6a2024b25/-1:-1",
+          "targetVariableName": "dimension/600",
+          "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+          "targetVariableSetName": "Base"
+        }
+      }
+    },
+    "4xl-tablet": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33277:68",
+        "com.figma.hiddenFromPublishing": true,
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:f273650e7579c4165aa3bdd71fe3f5e6a2024b25/-1:-1",
+          "targetVariableName": "dimension/600",
+          "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+          "targetVariableSetName": "Base"
+        }
+      }
+    },
+    "4xl-desktop": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:33277:69",
+        "com.figma.hiddenFromPublishing": true,
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:f273650e7579c4165aa3bdd71fe3f5e6a2024b25/-1:-1",
+          "targetVariableName": "dimension/600",
+          "targetVariableSetId": "VariableCollectionId:2d562e18013b2fcdc353ac14cd46293a4d110e8a/-1:-1",
+          "targetVariableSetName": "Base"
+        }
+      }
     }
   },
   "sizing": {

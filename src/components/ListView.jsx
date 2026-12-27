@@ -21,6 +21,10 @@
  * padding 16 arriba/derecha/abajo; header → descripción → detalle 4. Los
  * divisores van por dentro (no suman alto), como el stroke INSIDE de Figma.
  *
+ * Sangría (27/12): el consumidor puede cambiar el padding izquierdo con la
+ * variable CSS `--ds-list-view-padding-start` (SidebarMenu); la fila sigue
+ * ocupando todo el ancho.
+ *
  * CONTROL DE SELECCIÓN (28/10, decisión de Carol): con `control` = 'checkbox' |
  * 'radio' | 'switch' la fila ES ese control (role checkbox / radio / switch +
  * aria-checked, Espacio/Enter lo cambian vía onClick). El Checkbox / Radio /
@@ -56,7 +60,7 @@ const css = `
   width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 0 0 0 var(--ds-list-view-padding-generic);
+  padding: 0 0 0 var(--ds-list-view-padding-start, var(--ds-list-view-padding-generic)); /* sobreescribible: sangría del menú lateral */
   background: var(--ds-list-view-bg-generic);
   border: 0 solid var(--_dc);
   cursor: pointer;

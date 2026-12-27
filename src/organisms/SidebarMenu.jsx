@@ -1,6 +1,6 @@
 /**
  * SidebarMenu — Organismo
- * CS Design System · v1.0
+ * CS Design System · v1.3 (27/12/2026: sangría dentro de la fila)
  *
  * Menú lateral de navegación para back-office — hasta 3
  * niveles de profundidad (Parent → Child → Gran son). Compone `Drawer`
@@ -26,9 +26,9 @@
  * title-padding-*`, 16/16/8, token real desde Figma).
  *
  * Tercer átomo instanciado además de Drawer/ListView (documentado en Figma
- * como "3 instanced components"). El indent por nivel del árbol también es
- * un token real, `--ds-sidebar-menu-indent-step` (16px) — Parent=0, Child=
- * 1×step, Gran son=2×step — no un literal hardcodeado en el JS.
+ * como "3 instanced components"). La sangría de cada nivel va dentro de la
+ * fila (27/12), por token: Parent 16 (el de ListView), Child 32 y Gran son 48
+ * (`--ds-sidebar-menu-padding-row-*`). Hover, foco y ribbon llegan al borde.
  *
  * `items` — árbol real, no una lista plana con indentación manual:
  *   [{ id, label, children?: [{ id, label, children?: [{ id, label }] }] }]
@@ -80,7 +80,9 @@ const css = `
   padding: var(--ds-sidebar-menu-padding-top-title) var(--ds-sidebar-menu-padding-title-horizontal) var(--ds-sidebar-menu-padding-bottom-title);
 }
 .ds-sidebar-menu__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.ds-sidebar-menu__row  { padding-left: var(--ds-sidebar-menu-indent, 0px); }
+/* La sangría va dentro de la fila: hover, foco y ribbon ocupan todo el ancho */
+.ds-sidebar-menu__row--child    { --ds-list-view-padding-start: var(--ds-sidebar-menu-padding-row-child); }
+.ds-sidebar-menu__row--grandson { --ds-list-view-padding-start: var(--ds-sidebar-menu-padding-row-grandson); }
 .ds-sidebar-menu__chevron {
   display:    flex;
   color:      var(--ds-sidebar-menu-fg-chevron-primary);
@@ -131,6 +133,9 @@ function SidebarMenuList({ items, level, listId, selectedId, expandedIds, onSele
   );
 }
 
+// Tres niveles con tratamiento propio; del 4º en adelante, como el 3º.
+const ROW_LEVEL = { 1: '', 2: 'ds-sidebar-menu__row--child', 3: 'ds-sidebar-menu__row--grandson' };
+
 function SidebarMenuNode({ item, level, selectedId, expandedIds, onSelect, onToggleExpand }) {
   const hasChildren = !!item.children?.length;
   const isSelected = item.id === selectedId;
@@ -139,7 +144,7 @@ function SidebarMenuNode({ item, level, selectedId, expandedIds, onSelect, onTog
 
   return (
     <li>
-      <div className="ds-sidebar-menu__row" style={{ '--ds-sidebar-menu-indent': `calc((${level} - 1) * var(--ds-sidebar-menu-indent-step))` }}>
+      <div className={`ds-sidebar-menu__row ${ROW_LEVEL[Math.min(level, 3)]}`}>
         <ListView
           header={item.label}
           leftPanel={false}
