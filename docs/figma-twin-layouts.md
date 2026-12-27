@@ -100,14 +100,16 @@ with frame and slot only, no content.
 Layout · Basic                     vertical · fill layout/all/bg/generic · width 1440 / 800 / 375 · height Hug (min 900)
 ├─ Top Navigation (instance)       width Fill (not fixed 1280) · Desktop on Desktop, Collapsed on Tablet / Mobile
 └─ Body                            horizontal · align Top · width Fill
-   ├─ Sidebar Menu (instance)      Desktop only · width 72 collapsed / 240 open · height Fill
+   ├─ Drawer (instance)            Desktop only · width 72 collapsed / 240 open · height Fill
    └─ Work area                    vertical · padding 24 top/bottom, 16 left/right · width Fill
       ├─ Page Title (instance)     width Fill · Device follows the variant · Nav=Breadcrumb on Desktop
       └─ Content (slot)            vertical · gap 24 · padding left/right 16 (Desktop) / 8 (Tablet, Mobile) · width Fill
 ```
 
-The side menu is **Sidebar Menu** (which nests Drawer), not a bare Drawer as in
-the trial frames. The section help of each group is the **Helper** component.
+The side menu is a **Drawer** instance: Sidebar Menu is a composition in Figma
+(Drawer + Headline + List View rows, page "🟢 Sidebar Menu"), not a component.
+Drawer has no `Content` slot today, so the rows are laid over it in each screen.
+The section help of each group is the **Helper** component.
 
 ### Properties
 
@@ -118,7 +120,7 @@ the trial frames. The section help of each group is the **Helper** component.
 | Show description | Boolean | | false | `pageTitle.description` (needs the Description layer of Page Title, section 3) |
 | Top Navigation | Instance (exposed) | | | `topNavigation` |
 | Page Title | Instance (exposed) | | | `pageTitle` (title, breadcrumb, actions) |
-| Sidebar Menu | Instance (exposed) | | | `sidebar` (title, items) |
+| Drawer | Instance (exposed) | | | `sidebar` (title, items) |
 | Content | Slot | Preferred instances: **Content Group** only | | `children` (1–7) |
 
 Valid variants: Desktop × (Collapsed · Expanded · None) + Tablet + Mobile =
@@ -150,7 +152,7 @@ cards and title line up.
 
 | Part | Collapsed menu | Expanded menu |
 |---|---|---|
-| Sidebar Menu | x 0, w 72 | x 0, w 240 |
+| Drawer (side menu) | x 0, w 72 | x 0, w 240 |
 | Work area | x 72, w 1368 | x 240, w 1200 |
 | Page Title | x 88, w 1336 (title text at x 104) | x 256, w 1168 |
 | Content slot | x 88, w 1336 | x 256, w 1168 |
@@ -159,9 +161,7 @@ cards and title line up.
 Top Navigation 56 high. Page Title with breadcrumb 152 (Desktop). Measured in
 code at 1440 (`?screen=tabs`, 10/12): every row of the table matches.
 
-Known difference, from before this work: in code the Sidebar Menu is as tall
-as its content (85 collapsed), not the full height of the page as the trial
-frames draw it. Decide in Phase 1 which one is right and align the other.
+The side menu fills the height of the page, in Figma and in code (since 27/12).
 
 ### What changes from the trial frames
 
@@ -171,7 +171,7 @@ frames draw it. Decide in Phase 1 which one is right and align the other.
 | Content padding 24, card 8 px off the title | 16, card edge = title edge |
 | Card fixed height 772, Button Bar absolute on top of it | Hug; Button Bar inside a Content Group |
 | Top Navigation fixed 1280 | Fill |
-| Bare Drawer, fixed height 968 | Sidebar Menu, height Fill |
+| Drawer, fixed height 968 | Drawer, height Fill |
 | Background `bg/page` | `layout/all/bg/generic` |
 
 ---
