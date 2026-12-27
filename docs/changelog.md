@@ -27,6 +27,7 @@ abierta está en `docs/tech-debt.md`.
 - **Esqueleto común.** Sale de BasicLayout a `_LayoutFrame` (interno). BasicLayout no cambia ni de API ni de aspecto.
 - **Proporción.** Main & Related usa tres columnas iguales y Main ocupa dos, como Figma, en lugar de `2fr 1fr`.
 - **Filtros en Grid.** Un hueco opcional para los filtros y botones de todo el dashboard, en código (`filters`) y en Figma (slot `Filters`, `Show filters` apagado por defecto).
+- **Divider sin margen.** El `<hr>` llevaba el margen por defecto del navegador (9 arriba y abajo), que no está en Figma. En el Drawer y el menú lateral, el contenido sube 18.
 - **Escaneo.** Cada ejemplo de las plantillas va en su página (`a11y.html?template=<id>`), porque trae su `<main>`; `npm run a11y` las recorre a 1440, 800 y 375.
 - **Menú lateral a todo el alto.** En las tres plantillas llega hasta abajo, como en Figma (antes, plegado, medía 85): `_LayoutFrame` anula el `height: 100%` del Drawer, que sin alto definido en el padre se quedaba en su contenido, y lo estira el flex. Único cambio visual en BasicLayout, desde 1024.
 - **Slot `Content` en el Drawer de Figma.** Las 30 variantes lo tienen, oculto en Collapsed; el código no cambia (es `children`). El menú lateral se rellena ya dentro de las plantillas y los dos ejemplos de la página Sidebar Menu usan el slot. El slot reserva el borde (`drawer/all/borderWidth/generic`), porque en Figma el trazo va por dentro y las filas lo tapaban.
