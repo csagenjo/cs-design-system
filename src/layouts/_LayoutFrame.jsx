@@ -44,6 +44,9 @@ const css = `
   min-width: 0;
   padding: var(--ds-layout-padding-ver-work-area-generic) var(--ds-layout-padding-hor-work-area-generic);
 }
+/* El menú llega hasta abajo, como en Figma. El Drawer lleva height: 100%, que sin un
+   alto definido en el padre se queda en su contenido; con auto lo estira el flex. */
+.ds-layout-frame .ds-layout-frame__sidebar { height: auto; }
 @media (max-width: 1023px) {
   .ds-layout-frame .ds-layout-frame__sidebar { display: none; }
 }

@@ -7159,7 +7159,7 @@ Known gaps: none.
 
 **Group:** Page structure (template, `src/layouts/`)
 **Figma:** no template component yet. Frames "Basic - Form" (32918:31176) and "Basic - Form Expanded" (32918:32347) on page "Basic - 1st trial"; measures taken from "Supplier form · Cards · With errors" (32927:2024). Phase 1: `docs/figma-twin-layouts.md`
-**Code:** `src/layouts/BasicLayout.jsx` (template, v1; composes TopNavigation, SidebarMenu and PageTitle through the internal `_LayoutFrame`, shared with the dashboard templates)
+**Code:** `src/layouts/BasicLayout.jsx` (template, v1.1; composes TopNavigation, SidebarMenu and PageTitle through the internal `_LayoutFrame`, shared with the dashboard templates)
 **Tokens:** `--ds-layout-bg-generic`, `--ds-layout-padding-*-work-area-generic` (`layout/all/*`) · `--ds-layout-basic-*` (`layout/basic/*`, pending in Figma)
 
 Layout 1 · Basic (`docs/layouts.md`): details and forms. Frame and slots

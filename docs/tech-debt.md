@@ -17,7 +17,6 @@ técnica". Al cerrar un punto: se borra de aquí y se apunta en el changelog.
 - **Área de foco de Button / Icon Button en otros componentes.** Las instancias crecieron 8 px (08/10). Revisar cada padre (TopNavigation, PageTitle…; InlineNotification revisado 10/11; Collapsible revisado 12/11: el área la pone el Button anidado y no hay gap que restar: Figma ya cuenta el área en el Button Container); si un gap se diseñó con el botón pegado al borde, restar 4 en el token del padre, nunca quitar el área.
 - **Drawer: icono + título en la misma fila del toggle.** Hoy el título de SidebarMenu va como primera línea del contenido.
 - **Tamaño 19 fuera de escala.** body/md pasó a 20 (17/11), pero `typography/fontSize/19` sigue en label/lg, headline/sm (móvil), headline/xs (desktop), subheadline/sm y title/md. Llevarlos a la escala de 4 (20) en la tanda 2 o 3 de la rejilla de 8.
-- **Menú lateral más corto que en Figma en las plantillas (27/12).** Plegado mide 85 de alto y abierto lo que ocupan sus filas; en Figma el Drawer llega hasta abajo. Viene de BasicLayout: `.ds-drawer--anchor-left` lleva `height: 100%` y el contenedor no tiene alto definido. Afecta a las tres plantillas.
 - **SidebarMenu: límites conocidos.** Colapsado oculta el árbol entero (sin vista solo iconos con tooltip) y no tiene slot de pie (perfil, salir, versión).
 
 ## Tokens
