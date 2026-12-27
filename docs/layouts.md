@@ -6,10 +6,11 @@ This is the base for step 5 of the project (the layout-generation agent): the
 agent reads `docs/component-index.md` to pick pieces and this file to place
 them on a page.
 
-Status (26/12/2026): layout 1 · Basic is built in code (`BasicLayout` +
-`ContentGroup`) and still has to become a component in Figma; layouts 5, 6
-and 7 are templates in Figma, not built in code; layouts 2–4 are analysis only. Gaps are
-listed at the end.
+Status (27/12/2026): layout 1 · Basic is built in code (`BasicLayout` +
+`ContentGroup`) and still has to become a component in Figma; layouts 5 and 6
+are built in Figma and in code (`DashboardGridLayout`, `DashboardMainLayout`);
+layout 7 is a template in Figma, not built in code; layouts 2–4 are analysis
+only. Gaps are listed at the end.
 
 Templates live in `src/layouts/` (one per layout) and only hold the frame and
 its slots, never content. Their Figma twins are specified in
@@ -27,6 +28,9 @@ see below):
 | Page header | PageTitle | Breadcrumb on Desktop (`nav={{ type: 'breadcrumb' }}`). Title is always Headline level 1. Optional description of one line, never two (`description`; if it doesn't fit it ends with "…") |
 | Content | the layout below | With the side menu shown, the content shrinks to the available width; it never goes under the menu |
 | Canvas | `layout/all/bg/generic` (→ bg/page) | Work area 24 top and bottom (`layout/all/paddingVer/workArea/generic`), 16 on the sides (`…/paddingHor/workArea/generic`) |
+
+In code the skeleton is the internal `src/layouts/_LayoutFrame.jsx`, shared by
+BasicLayout and the two dashboards.
 
 Never show the side menu and the filters panel at the same time.
 
@@ -114,17 +118,25 @@ A task split into steps.
 
 A start page made of tiles of the same size, each independent of the others.
 
-Status (26/12/2026): **template in Figma, not built in code.** Page
-"Dashboard", `Layout · Dashboard (Grid)` (33254:1251): Device = Desktop ·
-Tablet · Mobile, Side menu = Collapsed · Expanded · None (Desktop only).
-Slot `Content`, which holds the `Tiles` grid.
+Status (27/12/2026): **built in Figma and in code** as **DashboardGridLayout**
+(`src/layouts/DashboardGridLayout.jsx`). Figma: page "Dashboard",
+`Layout · Dashboard (Grid)` (33254:1251): Device = Desktop · Tablet · Mobile,
+Side menu = Collapsed · Expanded · None (Desktop only), Show filters (off by
+default). Slots `Filters` and `Content`, which holds the `Tiles` grid.
 
-- 3 columns on Desktop, 2 on Tablet and 1 on Mobile.
+- Optional filters area, full width between the page title and the tiles: the
+  fields and buttons that apply to the whole dashboard (`filters`), together in
+  one ContentGroup with its ButtonBar (Clear, Apply). A control of one tile
+  goes inside that tile.
+- 3 columns on Desktop (from 1024), 2 on Tablet (from 768) and 1 on Mobile.
+- The tiles of a row have the same height in code: the tallest one decides. In
+  Figma each tile hugs its content.
 - Gap `layout/dashboard/gap/generic` (→ `layout/gutter`). Side padding
   `layout/dashboard/desktop/paddingHor/generic` on Desktop and
   `layout/dashboard/paddingHor/generic` below, so the tiles line up with the
   page title.
-- One topic per tile. Each tile is a Card with Headline + content: LinkList
+- One topic per tile. Each tile is a ContentGroup (in Figma, a Cards
+  filled by hand until that component exists): LinkList
   (shortcuts), BadgeHighlight (status), AmountView or counters.
 - If one tile needs more room than the others, the layout is 6, not 5.
 
@@ -132,19 +144,21 @@ Slot `Content`, which holds the `Tiles` grid.
 
 One main area to work in, with optional filters and related information.
 
-Status (26/12/2026): **template in Figma, not built in code.** Page
-"Dashboard", `Layout · Dashboard (Main & Related)` (33254:3487): the
-properties of layout 5, plus Related column = Shown · Hidden and Show filters.
+Status (27/12/2026): **built in Figma and in code** as **DashboardMainLayout**
+(`src/layouts/DashboardMainLayout.jsx`). Figma: page "Dashboard",
+`Layout · Dashboard (Main & Related)` (33254:3487): the properties of layout 5,
+plus Related column = Shown · Hidden.
 Slots `Filters`, `Main` and `Related`.
 
 - Desktop: main column 2/3 (optional filters on top + main area), related
-  column 1/3 (Cards with related information or shortcuts). With Related
-  hidden, the main column takes the full width.
+  column 1/3 (Cards with related information or shortcuts): three equal
+  columns, and Main spans two, so Related is as wide as a tile of layout 5.
+  With Related hidden, the main column takes the full width.
 - Tablet and Mobile: one column, in the order filters, main, related.
 - Exactly one piece in Main. Filters and related can be hidden; the main area
   is always shown.
-- These filters are part of the page. The floating filters panel belongs to
-  layout 2.
+- These filters are part of the page and only act on the main area. The
+  floating filters panel belongs to layout 2.
 - Same gap and padding tokens as layout 5.
 
 Layouts 5 and 6 share one guide in Figma, *Layout · Dashboard — How to use &
@@ -266,7 +280,7 @@ content (`Section · Our approach`).
 | 2 | Content group, repeated in 4 layouts | **Closed (10/12) in code:** `ContentGroup` organism. Pending as a Figma component |
 | 3 | Table header: rows per page + count | Part of a table container organism, or a prop of Table |
 | 4 | Loading skeleton for tables | New atom (Skeleton) |
-| 5 | Layout grids: Basic stack, 3-column grid, 2/3 + 1/3 | **Closed (10/12):** templates in code, one per layout in `src/layouts/` (`BasicLayout` first). The 3-column grid and 2/3 + 1/3 are templates in Figma (26/12), pending in code |
+| 5 | Layout grids: Basic stack, 3-column grid, 2/3 + 1/3 | **Closed (10/12):** templates in code, one per layout in `src/layouts/` (`BasicLayout` first). The 3-column grid and 2/3 + 1/3, in Figma (26/12) and in code (27/12): `DashboardGridLayout`, `DashboardMainLayout` |
 | 6 | PageTitle has no description prop | **Closed (10/12) in code:** `description`, one line with an ellipsis. Pending in the Figma component |
 | 7 | Article: Back bar over the Hero (absolute under TopNavigation) | **Resolved in Figma (10/12):** `Article · Back bar` (33235:75). Pending in code |
 | 8 | Article: facts grid "At a glance" (3 / 2 / 1 columns, label + value) | **Out of the system (10/12):** portfolio content, not part of the template |

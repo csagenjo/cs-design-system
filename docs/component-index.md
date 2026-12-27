@@ -139,7 +139,9 @@ Media (Image, Video, ShapeMedia, Hero, MediaCard, ContentBlock, ErrorAndEmptySta
 | Collapsible · CollapsibleIconButton | Expand / Collapse trigger | Showing more of one block in place | Several sections (AccordionGroup) |
 | Drawer | Side or top panel that collapses | Secondary panels and the sidebar | Modals (Dialog) |
 | ContentGroup | Card with a header (h2 + help, Show/Hide or one Button), a content slot and an optional notification + ButtonBar | Each block of a back-office page: a form section, a detail, a table group, the closing actions | Editorial sections of a content page (ContentBlock) · a raised panel without header (Card) · sections that open one at a time (AccordionGroup) |
-| BasicLayout *(template)* | Page frame of layout 1 · Basic: TopNavigation, collapsed SidebarMenu, PageTitle and a stack of up to 7 content groups | Details and forms in a back-office app | Reports with filters, dashboards, step processes (layouts 2–6) · content pages (layout 7) |
+| BasicLayout *(template)* | Page frame of layout 1 · Basic: TopNavigation, collapsed SidebarMenu, PageTitle and a stack of up to 7 content groups | Details and forms in a back-office app | Dashboards (DashboardGridLayout, DashboardMainLayout) · reports with a filters panel, searches and step processes (layouts 2–4, not built yet) · content pages (layout 7) |
+| DashboardGridLayout *(template)* | Page frame of layout 5 · Dashboard (Grid): the same skeleton, an optional area for the filters and buttons of the whole dashboard, and a grid of equal tiles (3 / 2 / 1 columns) | A start page or overview with several topics of the same weight | One topic that needs more room than the rest (DashboardMainLayout) · details and forms (BasicLayout) |
+| DashboardMainLayout *(template)* | Page frame of layout 6 · Dashboard (Main & Related): the same skeleton, one main area with optional filters on top, and an optional related column (1/3) | One table or list to work with, and context around it | Several topics of the same weight (DashboardGridLayout) · details and forms (BasicLayout) · a report with a floating filters panel (layout 2) |
 
 ## Foundations
 

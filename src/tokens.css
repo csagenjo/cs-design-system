@@ -2204,10 +2204,11 @@
   --ds-content-group-gap-action-generic:      var(--ds-spacing-xl);  /* 16 — contentGroup/all/gap/action/generic: cabecera ↔ Collapsible/Button */
 
   /* ══════════════════════════════════════════════════════════════════════════
-     COMPONENT TOKENS — Layouts (layout/all/*, layout/basic/*) — 10/12/2026
+     COMPONENT TOKENS — Layouts (layout/all/*, layout/basic/*, layout/dashboard/*) — 10/12/2026
      Plantillas de página (src/layouts/). `all` = esqueleto común de los
-     layouts 1–6; `basic` = layout 1. Medidas de "Supplier form · Cards"
-     (32927:2024). PENDIENTE de crear en Figma (colección Component) y exportar.
+     layouts 1–6; `basic` = layout 1, medidas de "Supplier form · Cards"
+     (32927:2024): layout/basic/* PENDIENTE de crear en Figma (colección
+     Component) y exportar. `dashboard` = layouts 5 y 6 (27/12).
      No confundir con los Device layout/margin|gutter|… (--ds-layout-margin…).
      ══════════════════════════════════════════════════════════════════════════ */
   --ds-layout-bg-generic:                       var(--ds-bg-page);     /* layout/all/bg/generic — lienzo de la página */
@@ -2216,6 +2217,9 @@
   --ds-layout-basic-gap-generic:                var(--ds-spacing-2xl); /* 24 — layout/basic/gap/generic: entre content groups */
   --ds-layout-basic-padding-hor-generic:        var(--ds-spacing-md);  /* 8  — layout/basic/paddingHor/generic (Mobile/Tablet) = padding de PageTitle compact */
   --ds-layout-basic-desktop-padding-hor-generic: var(--ds-spacing-xl); /* 16 — layout/basic/desktop/paddingHor/generic = padding de PageTitle desktop: card y título alineados */
+  --ds-layout-dashboard-gap-generic:             var(--ds-layout-gutter); /* 24 · T/D 32 — layout/dashboard/gap/generic: entre tarjetas, columnas y filtros */
+  --ds-layout-dashboard-padding-hor-generic:     var(--ds-spacing-md);    /* 8  — layout/dashboard/paddingHor/generic (Mobile/Tablet) = padding de PageTitle compact */
+  --ds-layout-dashboard-desktop-padding-hor-generic: var(--ds-spacing-xl); /* 16 — layout/dashboard/desktop/paddingHor/generic = padding de PageTitle desktop */
 
   /* ══════════════════════════════════════════════════════════════════════════
      COMPONENT TOKENS — Image (image/all/*)

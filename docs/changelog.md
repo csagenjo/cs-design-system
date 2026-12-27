@@ -21,6 +21,15 @@ abierta está en `docs/tech-debt.md`.
 - `docs/architecture.md` describe solo el estado actual. El diario de construcción (junio – septiembre) pasa a `docs/history/build-log.md`.
 - `docs/token-architecture.md`: recuentos, paleta, tipografía y line-heights al día. `npm run tokens:check` avisa cuando los recuentos no cuadran.
 
+### Layouts 5 y 6 · Dashboard en código (27/12/2026)
+
+- **Qué entra.** `DashboardGridLayout` y `DashboardMainLayout` en `src/layouts/`, con los tres tokens `--ds-layout-dashboard-*`. Cierra la deuda "Layouts 5 y 6 sin construir en código" y el hueco 5 de `docs/layouts.md`.
+- **Esqueleto común.** Sale de BasicLayout a `_LayoutFrame` (interno). BasicLayout no cambia ni de API ni de aspecto.
+- **Proporción.** Main & Related usa tres columnas iguales y Main ocupa dos, como Figma, en lugar de `2fr 1fr`.
+- **Filtros en Grid.** Un hueco opcional para los filtros y botones de todo el dashboard, en código (`filters`) y en Figma (slot `Filters`, `Show filters` apagado por defecto).
+- **Escaneo.** Cada ejemplo de las plantillas va en su página (`a11y.html?template=<id>`), porque trae su `<main>`; `npm run a11y` las recorre a 1440, 800 y 375.
+- **Sigue abierto en Figma.** Tarjetas (`Cards`) rellenadas a mano y Drawer vacío como menú lateral.
+
 ## Sprints
 
 ### 🔴 Sprint 1 — ✅ Completo (24/08/2026)

@@ -34,6 +34,9 @@ npm run a11y -- --strict          # exit 1 if anything fails (for CI)
   `src/components` and `src/organisms` with all its variants and states, one
   `<section data-component>` each. Built with its own config
   (`vite.a11y.config.js` → `dist-a11y/`), separate from the app.
+- **Dashboard templates:** each example is a page of its own
+  (`a11y.html?template=<id>`, `src/__a11y/Templates.jsx`), because a template
+  brings its own `<main>` and h1. The scan covers them at 1440, 800 and 375.
 - **Scan:** `scripts/a11y-scan.mjs` runs axe-core (WCAG 2.0–2.2 A/AA +
   best practice) in light and dark mode and prints the failures by rule and
   component. Colour-contrast results on disabled elements are listed as exempt.

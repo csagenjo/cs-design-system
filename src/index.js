@@ -113,3 +113,5 @@ export * from './organisms/TopNavigation.jsx';
 
 // Plantillas de página
 export * from './layouts/BasicLayout.jsx';
+export * from './layouts/DashboardGridLayout.jsx';
+export * from './layouts/DashboardMainLayout.jsx';
