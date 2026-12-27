@@ -13514,8 +13514,8 @@
               "FRAME_FILL"
             ],
             "com.figma.aliasData": {
-              "targetVariableId": "VariableID:baa9b71cc7d41dc149e23ff19c52666a96e0faa2/-1:-1",
-              "targetVariableName": "bg/default",
+              "targetVariableId": "VariableID:051f82dc661894599e600e53f8b88f24f9a243c6/-1:-1",
+              "targetVariableName": "bg/container",
               "targetVariableSetId": "VariableCollectionId:a39aec7a703dc806c600ccbb12e84a02b5e0e7d7/-1:-1",
               "targetVariableSetName": "Mode"
             }

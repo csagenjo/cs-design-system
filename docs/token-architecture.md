@@ -168,8 +168,8 @@ Dos familias que no se mezclan. **Elevación** = dónde se apoya el contenido (d
 | Token | Light | Dark | Rol |
 |---|---|---|---|
 | `bg/page` | neutral/50 `#FAFBFB` | black `#050506` | lienzo de la pantalla (lo más hundido) |
-| `bg/default` | white | neutral/900 `#161719` | superficie base: inputs, tablas, tabs, list view |
-| `bg/container` | white | neutral/800 `#292C31` | lo que flota: Card, Popover Sheet, Dialog, Drawer primary, Top Navigation, Bottom Sheet/Navigation, pickers |
+| `bg/default` | white | neutral/900 `#161719` | superficie base: inputs, tablas, tabs |
+| `bg/container` | white | neutral/800 `#292C31` | lo que flota: Card, Popover Sheet, Dialog, Drawer primary, Top Navigation, Bottom Sheet/Navigation, pickers, y las filas que van dentro (List View, Selector) |
 
 - En dark cada escalón es más claro (page → default 1,14:1 · → container 1,45:1): la elevación se ve por el color, la sombra no hace falta (es negra y sobre negro no se ve).
 - En light la escalera es casi plana (page n50 frente a blanco = 1,04:1) **a propósito**: con `bg/page` = neutral/100 el texto de marca 500 (fg/primary, secondary, tertiary, warning) baja a 4,35:1 sobre la página. Decisión de Carol (11/11): mantener n50; en light la Card Basic se separa por su sombra.

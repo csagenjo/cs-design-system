@@ -1912,7 +1912,7 @@
      tamaño configurable (escala Icon.jsx: 2xs 20/xs 24/sm 32/md 40/lg 48/3xl 64
      — Figma expone 6 pasos que mapean 1:1, salvo el 2xl=56 que no está en Figma).
      ══════════════════════════════════════════════════════════════════════════ */
-  --ds-list-view-bg-generic:          var(--ds-bg-default);        /* #FFFFFF / #050506 dark */
+  --ds-list-view-bg-generic:          var(--ds-bg-container);      /* #FFFFFF / #292C31 dark — 27/12: era bg-default, más oscuro que el Drawer y el Bottom Sheet que la contienen */
   --ds-list-view-bg-hover:            var(--ds-bg-hover-primary);  /* #BDE8FF / #016398 dark */
   --ds-list-view-bg-disabled:         var(--ds-bg-disabled);
   --ds-list-view-opacity-pressed:     var(--ds-opacity-pressed);   /* listView/all/opacity/pressed (antes bg/pressed) */
