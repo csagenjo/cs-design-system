@@ -1,6 +1,6 @@
 /**
  * BasicLayout — Plantilla de página
- * CS Design System · v1 (10/12/2026)
+ * CS Design System · v1.1 (27/12/2026: menú lateral a todo el alto; v1 10/12)
  *
  * Layout 1 · Basic (docs/layouts.md): detalles y formularios. Solo marco y
  * huecos, nada de contenido. El esqueleto común de los layouts 1–6 es `_LayoutFrame`:
