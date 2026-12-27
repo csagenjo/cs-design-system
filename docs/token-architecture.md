@@ -9,10 +9,10 @@
 | Colección | Tokens | Modos |
 |---|---|---|
 | Base | 189 | 1 |
-| Theme | 613 | Overall (Retail) · Youth |
+| Theme | 616 | Overall (Retail) · Youth |
 | Mode | 135 | Light · Dark |
-| Component | 984 | 1 |
-| Device | 120 | Mobile · Tablet · Desktop |
+| Component | 986 | 1 |
+| Device | 121 | Mobile · Tablet · Desktop |
 <!-- /tokens:counts -->
 
 Los recuentos de las secciones de auditoría son los del día de cada auditoría.
@@ -962,7 +962,7 @@ Re-enlace en Figma: ~1.600 nodos de texto + 121 overrides de instancia. **Lecci�
 | Token | Mobile | Tablet | Desktop | Uso |
 |---|---|---|---|---|
 | `spacing/2xs · xs · sm · md · lg` | 2 · 4 · 6 · 8 · 12 | = | = | padding/gap de componentes |
-| `spacing/xl · 2xl · 3xl` | 16 · 24 · 32 | = | = | padding/gap de componentes |
+| `spacing/xl · 2xl · 3xl · 4xl` | 16 · 24 · 32 · 48 | = | = | padding/gap de componentes |
 | `layout/margin` | 16 | 24 | 32 | margen de página: padding horizontal de Top/Bottom Navigation, padding del flydown |
 | `layout/gutter` | 24 | 32 | 32 | separación entre bloques grandes: gap Logo↔Tabs, gap entre columnas del flydown |
 | `layout/section` | 48 | 64 | 80 | (23/11) padding vertical de las secciones de página: Hero y Content Block. Entre dos secciones quedan 96 / 128 / 160 |
@@ -1060,9 +1060,9 @@ color: #286371;
 
 **Drawer** — 16 tokens de icono por posición (`iconLeftTop`/`iconTopLeft`/etc.) resultaron ser 12 orphans sin `boundVariables` en ningún nodo real, más un namespace `web` vacío. Colapsados a 4 tokens reales (`drawer/all/root/bg-primary/-secondary`, `border/color`/`width`) + 1 nuevo (`icon/fg/generic`, no existía pese a que 12 iconos lo necesitaban). Radio de esquina (8px) se quedó literal — confirmado por dato que solo pinta en el borde opuesto al anclaje, no es una Variable en Figma.
 
-**Sidebar Menu** — primer organismo con tokens de ESPACIADO propios, no de color: `sidebarMenu/all/title/padding/horizontal-top-bottom` (16/16/8) y `sidebarMenu/all/indent/step` (16px). Sin tokens de color propios a propósito — Drawer/Headline/ListView ya aportan los suyos, añadir uno propio habría sido duplicar sin necesidad.
+**Sidebar Menu** — primer organismo con tokens de ESPACIADO propios, no de color: `sidebarMenu/all/title/padding/horizontal-top-bottom` (16/16/8) y `sidebarMenu/all/indent/step` (16px; sin uso desde el 27/12, lo sustituyen `sidebarMenu/all/padding/row/child` 32 y `/grandson` 48). Sin tokens de color propios a propósito — Drawer/Headline/ListView ya aportan los suyos, añadir uno propio habría sido duplicar sin necesidad.
 
-**Lección real de la API de Figma:** `setBoundVariable('x', variable)` falla (`Unknown field: 'x'`) — Figma no permite enlazar la posición de un nodo a una variable, solo propiedades como padding/gap/tamaño/radio. El indent por nivel del árbol (Parent/Child/Gran son) no se pudo aplicar como token sobre coordenadas sueltas — la solución real fue anidar frames por nivel con `paddingLeft` enlazado al mismo token (`Gran son` = 2 niveles de nesting = 2×step). Aplica a cualquier futuro componente que necesite "indentación por profundidad" como token real, no solo a Sidebar Menu.
+**Lección real de la API de Figma:** `setBoundVariable('x', variable)` falla (`Unknown field: 'x'`) — Figma no permite enlazar la posición de un nodo a una variable, solo propiedades como padding/gap/tamaño/radio. El indent por nivel del árbol (Parent/Child/Gran son) no se pudo aplicar como token sobre coordenadas sueltas — la solución real fue anidar frames por nivel con `paddingLeft` enlazado al mismo token (`Gran son` = 2 niveles de nesting = 2×step). Aplica a cualquier futuro componente que necesite "indentación por profundidad" como token real, no solo a Sidebar Menu. **27/12: en Sidebar Menu ya no se anida.** El padding izquierdo de una instancia sí se puede cambiar y enlazar a un token, así que la sangría va dentro de cada List View y la fila ocupa todo el ancho.
 
 ---
 

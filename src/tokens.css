@@ -311,6 +311,7 @@
   --ds-spacing-xl-2xl: 20px; /* 10/11: paso intermedio (Theme spacing/xl-2xl-* → dimension/250) — Drawer Toggle */
   --ds-spacing-2xl: 24px;
   --ds-spacing-3xl: 32px;
+  --ds-spacing-4xl: 48px; /* 27/12: spacing/4xl (Theme spacing/4xl-* → dimension/600) — filas Gran son del menú lateral */
 
   /* spacing/* es IGUAL en los 3 modos: padding y gap de componentes — un
      control mide lo mismo en móvil y escritorio (tamaño táctil, Figma = código).
@@ -2110,7 +2111,9 @@
   --ds-sidebar-menu-padding-title-horizontal: var(--ds-spacing-xl);
   --ds-sidebar-menu-padding-top-title:        var(--ds-spacing-xl);
   --ds-sidebar-menu-padding-bottom-title:     var(--ds-spacing-md);
-  --ds-sidebar-menu-indent-step:              var(--ds-spacing-xl); /* por nivel: Parent=0, Child=1×step, Gran son=2×step */
+  --ds-sidebar-menu-padding-row-child:        var(--ds-spacing-3xl); /* 32 — sangría DENTRO de la fila (27/12): hover, foco y ribbon llegan al borde. Parent = padding de List View (16) */
+  --ds-sidebar-menu-padding-row-grandson:     var(--ds-spacing-4xl); /* 48 — también a partir del 4º nivel */
+  --ds-sidebar-menu-indent-step:              var(--ds-spacing-xl); /* sin uso desde el 27/12 (tampoco en Figma): lo sustituyen padding/row/* */
   --ds-sidebar-menu-fg-chevron-primary:       var(--ds-fg-icon-primary); /* teal #4BA9C0 fijo — pedido explícito de Carol 17/09, el chevron heredaba negro del texto de la fila */
 
   /* ══════════════════════════════════════════════════════════════════════════

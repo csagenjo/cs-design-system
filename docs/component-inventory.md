@@ -5327,7 +5327,8 @@ The side navigation of a back-office app, up to three levels.
 - Choosing a page, Escape or the scrim closes the whole panel; focus goes back to the menu button
 
 **Sizing**
-- Drawer 72 collapsed / 240 expanded · title padding 16 / 16 / 8 · indent 16 per level
+- Drawer 72 collapsed / 240 expanded · title padding 16 / 16 / 8 · every row is full width: hover, focus and the ribbon reach the edge of the menu
+- Indent = left padding of the row: Parent 16 (List View's own) · Child 32 (`sidebarMenu/all/padding/row/child`) · Grand son 48 (`…/row/grandson`)
 
 ### Developers · React
 
