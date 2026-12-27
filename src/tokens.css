@@ -2103,7 +2103,7 @@
      Sprint 5, deuda numerada aparte. Organismo que compone Drawer + Headline
      (h6, Default) + ListView — cero átomo nuevo. Sin tokens de color propios
      (Drawer/Headline/ListView ya aportan los suyos) — solo espaciado: padding
-     del título y paso de indentación por nivel del árbol (Parent/Child/Gran
+     del título y sangría de las filas por nivel del árbol (Parent/Child/Gran
      son). Máximo recomendado 8 items en el nivel Parent — ver dev-warn en
      SidebarMenu.jsx — sin límite duro en Child/Gran son (recomendaciones de
      arquitectura de información, no un número, ver CLAUDE.md §9).
@@ -2113,7 +2113,6 @@
   --ds-sidebar-menu-padding-bottom-title:     var(--ds-spacing-md);
   --ds-sidebar-menu-padding-row-child:        var(--ds-spacing-3xl); /* 32 — sangría DENTRO de la fila (27/12): hover, foco y ribbon llegan al borde. Parent = padding de List View (16) */
   --ds-sidebar-menu-padding-row-grandson:     var(--ds-spacing-4xl); /* 48 — también a partir del 4º nivel */
-  --ds-sidebar-menu-indent-step:              var(--ds-spacing-xl); /* sin uso desde el 27/12 (tampoco en Figma): lo sustituyen padding/row/* */
   --ds-sidebar-menu-fg-chevron-primary:       var(--ds-fg-icon-primary); /* teal #4BA9C0 fijo — pedido explícito de Carol 17/09, el chevron heredaba negro del texto de la fila */
 
   /* ══════════════════════════════════════════════════════════════════════════
