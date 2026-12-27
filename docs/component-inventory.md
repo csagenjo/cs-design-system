@@ -48,9 +48,9 @@ Rules that apply to every entry:
 | Steps | Node, StepHor, StepVer (Step Elements) · StepNavigator, SubstepNavigator · StepIndicatorLarge, StepIndicatorSmall |
 | Layout | Drawer (+ its toggle) · Card · Divider (see Data) |
 | Overlays | Dialog, DialogSimple, ErrorAndEmptyState, Scrim · PopoverSheet · BottomSheet |
-| Page structure | Accordion, AccordionGroup · Collapsible, CollapsibleIconButton · ContentGroup · BasicLayout (template, `src/layouts/`) |
+| Page structure | Accordion, AccordionGroup · Collapsible, CollapsibleIconButton · ContentGroup · BasicLayout, DashboardGridLayout, DashboardMainLayout (templates, `src/layouts/`) |
 | Foundations | Icon · VisuallyHidden, LiveRegion (+ `announce`) |
-| Internal parts | Not for direct use — use the component named in brackets. `_inputBase` (common input box and `injectStyles`; use any Input) · `_requiredMark` (FieldLabel `required`) · `_choiceGroup`, `_radioGroupContext`, `_checkboxGroupContext` (RadioGroup / CheckboxGroup) · `_dialogBase`, `_useModal`, `_focus` (Dialog / DialogSimple / ErrorAndEmptyState / Drawer / BottomSheet) · `_rovingFocus` (`useRovingFocus`, `useListbox`: keyboard for Tabs, SegmentedControl, pickers, Combobox) · `_popoverDismiss`, `_floating` (close and flip of PopoverSheet, Combobox and pickers) · `_pickerPanel`, `_usePickerListbox` (Combobox / CountryPicker / CurrencyPicker) · `_sliderKnob` (Slider / RangeSlider / SteppedSlider) · `_stepStatus`, `_stepAppearance` (Steps family) · `_devWarn` (dev-only console warnings) · `icons.js` (Icon) · `flags` (CountryFlag) |
+| Internal parts | Not for direct use — use the component named in brackets. `_inputBase` (common input box and `injectStyles`; use any Input) · `_requiredMark` (FieldLabel `required`) · `_choiceGroup`, `_radioGroupContext`, `_checkboxGroupContext` (RadioGroup / CheckboxGroup) · `_dialogBase`, `_useModal`, `_focus` (Dialog / DialogSimple / ErrorAndEmptyState / Drawer / BottomSheet) · `_rovingFocus` (`useRovingFocus`, `useListbox`: keyboard for Tabs, SegmentedControl, pickers, Combobox) · `_popoverDismiss`, `_floating` (close and flip of PopoverSheet, Combobox and pickers) · `_pickerPanel`, `_usePickerListbox` (Combobox / CountryPicker / CurrencyPicker) · `_sliderKnob` (Slider / RangeSlider / SteppedSlider) · `_stepStatus`, `_stepAppearance` (Steps family) · `_devWarn` (dev-only console warnings) · `_LayoutFrame` (skeleton of the page templates; use BasicLayout, DashboardGridLayout or DashboardMainLayout) · `icons.js` (Icon) · `flags` (CountryFlag) |
 
 ---
 
@@ -7117,11 +7117,12 @@ import { ContentGroup } from './organisms/ContentGroup';
 
 **Pick it when**
 - Placing content on layouts 1–4: one group per block, up to 7 per page
+- A tile, the filters, the main piece or a related card of a dashboard (layouts 5 and 6)
 - The page needs its closing actions: `<ContentGroup buttonBar={…} />`
 
 **Don't pick it when**
 - A case study or article section → ContentBlock (editorial, not back office)
-- A tile of a dashboard grid → Card
+- A raised panel without a header → Card
 
 **Composition rules**
 - Title always h2; headings inside the content start at h3
@@ -7158,8 +7159,8 @@ Known gaps: none.
 
 **Group:** Page structure (template, `src/layouts/`)
 **Figma:** no template component yet. Frames "Basic - Form" (32918:31176) and "Basic - Form Expanded" (32918:32347) on page "Basic - 1st trial"; measures taken from "Supplier form · Cards · With errors" (32927:2024). Phase 1: `docs/figma-twin-layouts.md`
-**Code:** `src/layouts/BasicLayout.jsx` (template, v1; composes TopNavigation, SidebarMenu and PageTitle)
-**Tokens:** `--ds-layout-bg-generic`, `--ds-layout-padding-*-work-area-generic` (`layout/all/*`), `--ds-layout-basic-*` (`layout/basic/*`), pending in Figma
+**Code:** `src/layouts/BasicLayout.jsx` (template, v1; composes TopNavigation, SidebarMenu and PageTitle through the internal `_LayoutFrame`, shared with the dashboard templates)
+**Tokens:** `--ds-layout-bg-generic`, `--ds-layout-padding-*-work-area-generic` (`layout/all/*`) · `--ds-layout-basic-*` (`layout/basic/*`, pending in Figma)
 
 Layout 1 · Basic (`docs/layouts.md`): details and forms. Frame and slots
 only, no content.
@@ -7202,7 +7203,8 @@ import { BasicLayout } from './layouts/BasicLayout';
 - A detail or form page (layout 1)
 
 **Don't pick it when**
-- Filters, dashboards or step processes → layouts 2–6 (not built yet)
+- An overview or start page → DashboardGridLayout or DashboardMainLayout
+- Reports with a filters panel, searches or step processes → layouts 2–4 (not built yet)
 - A case study or article → layout 7
 
 **Composition rules**
@@ -7224,3 +7226,167 @@ Known gaps: none.
 
 **Check before shipping**
 - One BasicLayout per page: it brings the page's only `<main>`
+
+---
+
+## DashboardGridLayout
+
+**Group:** Page structure (template, `src/layouts/`)
+**Figma:** 🟢 Dashboard page → `Layout · Dashboard (Grid)` (33254:1251) · guide *Layout · Dashboard — How to use & Accessibility* (33254:3488)
+**Code:** `src/layouts/DashboardGridLayout.jsx` (template, v1; skeleton from `_LayoutFrame`)
+**Tokens:** `--ds-layout-dashboard-*` (`layout/dashboard/*`) · `--ds-layout-bg-generic`, `--ds-layout-padding-*-work-area-generic` (`layout/all/*`)
+
+Layout 5 · Dashboard (Grid) (`docs/layouts.md`): a start page made of tiles of
+the same size, each independent of the others. Frame and slots only, no content.
+
+## How to use
+
+### Designers · Figma
+
+**Properties**
+- Device → Desktop · Tablet · Mobile
+- Side menu → Collapsed · Expanded · None (Desktop only)
+- Show filters → turns on the Filters slot (off by default)
+
+**Slots**
+- Filters (optional): the filters and buttons that apply to the whole dashboard, full width above the tiles
+- Content: the Tiles grid, one card per topic
+
+**Sizing**
+- 3 columns on Desktop, 2 on Tablet, 1 on Mobile · gap 32 (24 on Mobile), also between the filters and the tiles · 16 in from the work area on Desktop, 8 below: the tiles line up with the page title
+
+**Not for**
+- One topic that needs more room than the others, or one table or list to work with: **DashboardMainLayout**
+- A form or a detail: BasicLayout
+
+### Developers · React
+
+```jsx
+import { DashboardGridLayout } from './layouts/DashboardGridLayout';
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `topNavigation` | TopNavigation props | `{}` | |
+| `sidebar` | SidebarMenu props | — | As in BasicLayout: no menu without it; `collapsed` / `onToggleCollapse` optional |
+| `pageTitle` | `{ title, description?, breadcrumb?, breadcrumbLabel?, actions?, nav? }` | `{}` | As in BasicLayout |
+| `filters` | node | — | Fields and buttons of the whole dashboard, usually one ContentGroup with a `buttonBar` (Clear, Apply). Without it there is no gap |
+| `children` | tiles | | Direct children, no wrappers, so they stretch to the height of their row |
+| `className`, `style` | | | |
+
+- 2 columns from 768, 3 from 1024
+- The tiles of a row have the same height: the tallest one decides
+
+### AI agents · Claude Code
+
+**Pick it when**
+- The brief asks for an overview or start page with several topics of the same weight
+
+**Don't pick it when**
+- One main table or list with context around it → DashboardMainLayout
+- A report to narrow down with a filters panel → layout 2 (not built yet)
+
+**Composition rules**
+- One ContentGroup per topic, in the order of the brief, the most urgent first
+- `filters` only for what changes every tile; a control of one tile goes inside that tile
+
+## Accessibility
+
+### Developers · React
+
+**Semantics**
+- One `<main>` (the work area); the page h1 comes from PageTitle, and each ContentGroup is a `<section>` named by its h2
+- DOM order = visual order: filters, then the tiles row by row
+
+Known gaps: none.
+
+### AI agents · Claude Code
+
+**Check before shipping**
+- One template per page: it brings the page's only `<main>`
+- One h1 and an h2 per tile, no skipped levels
+
+---
+
+## DashboardMainLayout
+
+**Group:** Page structure (template, `src/layouts/`)
+**Figma:** 🟢 Dashboard page → `Layout · Dashboard (Main & Related)` (33254:3487) · guide *Layout · Dashboard — How to use & Accessibility* (33254:3488)
+**Code:** `src/layouts/DashboardMainLayout.jsx` (template, v1; skeleton from `_LayoutFrame`)
+**Tokens:** `--ds-layout-dashboard-*` (`layout/dashboard/*`) · `--ds-layout-bg-generic`, `--ds-layout-padding-*-work-area-generic` (`layout/all/*`)
+
+Layout 6 · Dashboard (Main & Related) (`docs/layouts.md`): one main area to
+work in, with optional filters and related information. Frame and slots only,
+no content.
+
+## How to use
+
+### Designers · Figma
+
+**Properties**
+- Device → Desktop · Tablet · Mobile
+- Side menu → Collapsed · Expanded · None (Desktop only)
+- Related column → Shown · Hidden
+- Show filters → turns the Filters slot on or off
+
+**Slots**
+- Filters (optional): the fields that narrow down the main area
+- Main: exactly one piece, such as a table or a list
+- Related (optional): cards with related information or shortcuts
+
+**Sizing**
+- Desktop: 3 equal columns, Main takes 2 and Related 1, so Related is as wide as a tile of the Grid layout. With Related hidden, Main takes the full width · Tablet and Mobile: one column
+- Gap 32 (24 on Mobile) · 16 in from the work area on Desktop, 8 below
+
+**Not for**
+- Several topics of the same weight: **DashboardGridLayout**
+- A form or a detail: BasicLayout · a report with the floating filters panel: layout 2
+
+### Developers · React
+
+```jsx
+import { DashboardMainLayout } from './layouts/DashboardMainLayout';
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `topNavigation` | TopNavigation props | `{}` | |
+| `sidebar` | SidebarMenu props | — | As in BasicLayout: no menu without it; `collapsed` / `onToggleCollapse` optional |
+| `pageTitle` | `{ title, description?, breadcrumb?, breadcrumbLabel?, actions?, nav? }` | `{}` | As in BasicLayout |
+| `filters` | node | — | Above `main`, in the same column |
+| `main` | node | — | Required: one piece. Missing → dev warning |
+| `related` | node | — | One or more cards. Without it, no `<aside>` and one full-width column |
+| `relatedLabel` | string | `'Related information'` | Accessible name of the `<aside>` |
+| `className`, `style` | | | |
+
+- Two columns from 1024
+- A wide table never widens the columns, but Table has no scroll of its own: if its cells don't fit, wrap it in a scroll container, or the page scrolls sideways
+
+### AI agents · Claude Code
+
+**Pick it when**
+- One main table or list, with context or shortcuts around it
+
+**Don't pick it when**
+- Several topics of the same weight → DashboardGridLayout
+
+**Composition rules**
+- Exactly one piece in `main`; if two compete for it, stop and ask
+- No filters or nothing related in the brief → leave the prop out
+
+## Accessibility
+
+### Developers · React
+
+**Semantics**
+- One `<main>` (the work area) and, inside it, an `<aside>` named by `relatedLabel`
+- DOM order = visual order: filters, main, related; nothing is reordered with CSS
+
+Known gaps: none.
+
+### AI agents · Claude Code
+
+**Check before shipping**
+- One template per page: it brings the page's only `<main>`
+- One h1 and an h2 per card, no skipped levels
+- The main table can be read at 375
